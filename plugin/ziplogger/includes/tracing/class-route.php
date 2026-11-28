@@ -174,6 +174,48 @@ final class Route {
 	}
 
 	/**
+	 * Whether a request is wp-admin traffic: an admin screen, the admin heartbeat, or an AJAX or REST call
+	 * made by a wp-admin screen (its referrer is under the admin URL). Front-end AJAX and REST, including
+	 * WooCommerce's, are not.
+	 *
+	 * @param string $context Context from request_context().
+	 * @return bool
+	 */
+	public static function admin_traffic( $context ) {
+		if ( self::ADMIN === $context ) {
+			return true;
+		}
+		if ( self::AJAX === $context ) {
+			$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- compared only; nothing is changed or output.
+			return 'heartbeat' === $action || self::referred_by_admin();
+		}
+		if ( self::REST === $context ) {
+			return self::referred_by_admin();
+		}
+		return false;
+	}
+
+	/**
+	 * Whether the Referer header points into wp-admin on this site.
+	 *
+	 * @return bool
+	 */
+	private static function referred_by_admin() {
+		$referer = isset( $_SERVER['HTTP_REFERER'] ) && is_string( $_SERVER['HTTP_REFERER'] ) ? $_SERVER['HTTP_REFERER'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- compared only, never output or stored.
+		if ( '' === $referer || ! function_exists( 'admin_url' ) ) {
+			return false;
+		}
+		$admin = wp_parse_url( admin_url() );
+		$from  = wp_parse_url( $referer );
+		if ( ! is_array( $admin ) || ! is_array( $from ) || empty( $from['host'] ) || empty( $admin['host'] ) ) {
+			return false;
+		}
+		$admin_path = isset( $admin['path'] ) ? rtrim( $admin['path'], '/' ) . '/' : '/wp-admin/';
+		$from_path  = isset( $from['path'] ) ? $from['path'] : '/';
+		return strtolower( $from['host'] ) === strtolower( $admin['host'] ) && 0 === strpos( $from_path . ( '/' === substr( $from_path, -1 ) ? '' : '/' ), $admin_path );
+	}
+
+	/**
 	 * A page-type route for public pages (single:post, archive, search ...), never the URL.
 	 *
 	 * @return string

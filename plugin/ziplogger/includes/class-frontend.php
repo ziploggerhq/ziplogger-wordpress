@@ -166,6 +166,7 @@ final class Frontend {
 				'selectors'     => self::lines( $s['analytics']['interaction_selectors'] ),
 				'identify'      => (bool) $s['analytics']['identify'],
 				'sampleRate'    => (int) $s['analytics']['sample_rate'],
+				'rum'           => $analytics_on && ! empty( $s['analytics']['rum'] ),
 			),
 			'replay'      => array(
 				'sampleRate'    => (int) $s['replay']['sample_rate'],

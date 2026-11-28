@@ -203,9 +203,9 @@ final class Tracer {
 		if ( empty( $s['tracing']['server_spans'] ) && empty( $s['tracing']['outbound_spans'] ) ) {
 			return false;
 		}
-		// The plugin's own visitor-context endpoint is called on every sampled page view; tracing it would
-		// only trace ourselves.
-		if ( isset( $_REQUEST['action'] ) && 'ziplogger_context' === $_REQUEST['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- read only to name the request; nothing is changed or output.
+		// The plugin's own visitor-context endpoint is called on every sampled page view, and its dashboard
+		// panels on every wp-admin dashboard view; tracing them would only trace ourselves.
+		if ( isset( $_REQUEST['action'] ) && in_array( $_REQUEST['action'], array( 'ziplogger_context', 'ziplogger_panel' ), true ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- read only to name the request; nothing is changed or output.
 			return false;
 		}
 		return true;
@@ -473,6 +473,9 @@ final class Tracer {
 		$this->finished = true;
 		try {
 			if ( ! $this->sampled || $this->excluded ) {
+				return;
+			}
+			if ( ! empty( $this->settings['tracing']['skip_admin'] ) && Route::admin_traffic( Route::request_context() ) ) {
 				return;
 			}
 			$docs     = array();

@@ -51,6 +51,7 @@ final class Settings_Schema {
 				'interaction_selectors' => '',
 				'identify'              => false,
 				'sample_rate'           => 100,
+				'rum'                   => false,
 			),
 			'replay'                => array(
 				'enabled'        => false,
@@ -74,6 +75,7 @@ final class Settings_Schema {
 				'db_query_count'  => true,
 				'db_timing'       => false,
 				'browser'         => false,
+				'skip_admin'      => true,
 			),
 			'woocommerce'           => array(
 				'enabled'            => false,

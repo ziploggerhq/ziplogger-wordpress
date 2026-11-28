@@ -24,7 +24,12 @@ test('the main bundle does not contain the recorder (rrweb loads lazily, only fo
   const text = readFileSync(main, 'utf8');
   assert.ok(!/rrweb/i.test(text.replace(/@ziplogger[^\s]*/g, '')) || text.length < 90000);
   assert.ok(!text.includes('FullSnapshot') && !text.includes('mutationObserver'.toLowerCase() + 'x'), 'no recorder internals');
-  assert.ok(statSync(main).size < statSync(recorder).size, 'the recorder is the big one');
+  // rrweb's own class names and options: present in the recorder, never in the main bundle.
+  const rec = readFileSync(recorder, 'utf8');
+  for (const marker of ['rr-block', 'maskTextClass', 'blockClass']) {
+    assert.ok(rec.includes(marker), `recorder contains ${marker}`);
+    assert.ok(!text.includes(marker), `main bundle has no ${marker}`);
+  }
 });
 
 test('no secret, no server key, no eval, no look-behind in what ships', () => {

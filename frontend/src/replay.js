@@ -74,6 +74,25 @@ export function replayOptions(cfg) {
   };
 }
 
+/** sessionStorage key for replay chunks the previous page could not finish sending. */
+export const OUTBOX_KEY = 'zl_replay_outbox';
+const OUTBOX_MAX_CHARS = 2500000; // well under the usual 5 MB sessionStorage quota
+const OUTBOX_MAX_AGE_MS = 10 * 60 * 1000;
+
+/** gzip a string when the browser can (CompressionStream); otherwise the string itself. */
+function gzip(win, text) {
+  const CS = win.CompressionStream || globalThis.CompressionStream;
+  const Res = win.Response || globalThis.Response;
+  const Blob_ = win.Blob || globalThis.Blob;
+  if (typeof CS !== 'function' || typeof Res !== 'function' || typeof Blob_ !== 'function') return Promise.resolve(text);
+  try {
+    const stream = new Blob_([text]).stream().pipeThrough(new CS('gzip'));
+    return new Res(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); }, function () { return text; });
+  } catch (e) {
+    return Promise.resolve(text);
+  }
+}
+
 /**
  * @param {object} ctx { win, doc, cfg, client, consent, identity, navigation, ownFetch, loadRecorder,
  *                       context():Promise<{loggedIn,replayAllowed}>, hint():boolean, onState(state,reason) }
@@ -130,14 +149,88 @@ export function createReplay(ctx) {
     if (discard) discarding = true;
     running = false;
     if (controller) {
-      try { controller.stop(); } catch (e) { /* ignore */ }
+      try { controller.stop(discard ? { discard: true } : undefined); } catch (e) { /* ignore */ }
     }
     if (discard) {
       // The SDK records { session, sampling decision, next sequence } in sessionStorage as it stops.
       // After a withdrawal nothing of the recording may stay on the device.
       try { win.sessionStorage.removeItem('zl_replay'); } catch (e) { /* storage blocked */ }
+      clearOutbox();
     }
     set('stopped', why);
+  }
+
+  // ---- outbox: chunks a page navigation would otherwise lose ----------------------------------
+  //
+  // A full page load cancels every request still in flight. The SDK sends its last chunk with
+  // keepalive, but only when the compressed chunk is 60 KB or less, and a page's opening snapshot is
+  // usually bigger. Without this, every page's first chunk was lost on a normal click-through and the
+  // replay jumped over whole pages. So on pagehide every chunk not yet acknowledged is written to
+  // sessionStorage (same tab, same origin, gone when the tab closes), and the next page sends it. The
+  // server dedupes on (session, sequence, content), so a chunk that did get through is answered
+  // "duplicate" and nothing is stored twice.
+  //
+  // This reads SDK fields marked private (_pending, _buffer, _flush, _payload, _url). The SDK version is
+  // pinned in package.json and test/replay.test.mjs fails if an upgrade changes them.
+
+  function clearOutbox() {
+    try { win.sessionStorage.removeItem(OUTBOX_KEY); } catch (e) { /* storage blocked */ }
+  }
+
+  function readOutbox() {
+    try {
+      const raw = win.sessionStorage.getItem(OUTBOX_KEY);
+      if (!raw) return null;
+      const box = JSON.parse(raw);
+      if (!box || !Array.isArray(box.entries) || typeof box.url !== 'string') return null;
+      if (!(Number(box.at) > Date.now() - OUTBOX_MAX_AGE_MS)) return null;
+      return box;
+    } catch (e) { return null; }
+  }
+
+  function saveOutbox() {
+    if (!controller || discarding || !ctx.consent.allows('replay')) return;
+    if (controller._recording && controller._buffer && controller._buffer.length) controller._flush(false, true);
+    const pending = Array.isArray(controller._pending) ? controller._pending : [];
+    if (!pending.length) return;
+    const prior = readOutbox();
+    const entries = prior ? prior.entries.slice() : [];
+    let size = 0;
+    for (let i = 0; i < entries.length; i++) size += entries[i].text.length;
+    for (let i = 0; i < pending.length; i++) {
+      const chunk = pending[i];
+      if (chunk.epoch !== undefined && chunk.epoch !== controller._discardEpoch) continue;
+      const text = controller._payload(chunk);
+      if (size + text.length > OUTBOX_MAX_CHARS) break; // keep the earliest chunks whole; drop the rest
+      entries.push({ seq: chunk.seq, text: text });
+      size += text.length;
+    }
+    if (!entries.length) return;
+    try {
+      win.sessionStorage.setItem(OUTBOX_KEY, JSON.stringify({ at: Date.now(), url: controller._url, entries: entries }));
+    } catch (e) { /* storage full or blocked: the chunks are lost, as they were before */ }
+  }
+
+  let sendingOutbox = false;
+  function sendOutbox() {
+    if (sendingOutbox) return;
+    const box = readOutbox();
+    clearOutbox();
+    if (!box || !box.entries.length) return;
+    sendingOutbox = true;
+    const key = ctx.client._apiKey;
+    let chain = Promise.resolve();
+    box.entries.forEach(function (entry) {
+      chain = chain.then(function () {
+        if (discarding || !ctx.consent.allows('replay')) return null;
+        return gzip(win, entry.text).then(function (body) {
+          const headers = { 'Content-Type': 'application/json', 'X-Api-Key': key };
+          if (typeof body !== 'string') headers['Content-Encoding'] = 'gzip';
+          return ctx.ownFetch(box.url, { method: 'POST', headers: headers, body: body });
+        }).catch(function () { return null; }); // a chunk that cannot be sent now is not retried forever
+      });
+    });
+    chain.then(function () { sendingOutbox = false; }, function () { sendingOutbox = false; });
   }
 
   /** Re-check every condition and start or stop accordingly. Safe to call as often as needed. */
@@ -149,6 +242,9 @@ export function createReplay(ctx) {
       else set('idle', 'consent');
       return;
     }
+    // Chunks the previous page could not finish sending. Sent even if THIS page is excluded: they
+    // were recorded on a page that was not.
+    sendOutbox();
     if (ctx.cfg.page && ctx.cfg.page.replay === false) { if (running) halt('page', false); else set('idle', 'page'); return; }
     if (pathExcluded()) { if (running) halt('path', false); else set('idle', 'path'); return; }
 
@@ -176,6 +272,9 @@ export function createReplay(ctx) {
       });
     }).catch(function () { running = false; set('idle', 'error'); });
   });
+
+  // Leaving the page: what is still unsent goes to the outbox, and the next page sends it.
+  win.addEventListener('pagehide', function () { try { saveOutbox(); } catch (e) { /* never break unload */ } });
 
   // Leaving for an excluded page, or a change of who is logged in, must be noticed at once.
   ctx.navigation.subscribe(function () { evaluate(); });

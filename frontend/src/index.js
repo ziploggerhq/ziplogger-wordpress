@@ -16,6 +16,7 @@ import { installTracing } from './tracing.js';
 import { createAnalytics, maskEndpointIds } from './analytics.js';
 import { createReplay, replayOptions } from './replay.js';
 import { createCommerce } from './commerce.js';
+import { attachRum } from '@ziplogger/browser/rum';
 import { safePath, safeUrl, randomHex, scrubText, scrubStack, cleanProperties, guard, truncate } from './util.js';
 
 export const VERSION = '1.0.2';
@@ -90,6 +91,9 @@ export function boot(win, doc, override) {
       anonymousId: first.anonymousId || 'anon_unset',
       sessionId: first.sessionId,
       sessionReplay: m.replay ? replayOptions(cfg) : undefined,
+      // SDK 0.8 release-health sessions would send a request on every page load, outside the consent
+      // categories. Not part of the plugin.
+      trackSessions: false,
     });
     client.setIdentity(first);
   } catch (e) {
@@ -209,6 +213,21 @@ export function boot(win, doc, override) {
     commerce = createCommerce({ win: win, doc: doc, cfg: cfg, analytics: analytics, consent: consent, identity: identity.current });
   }
 
+  // Browser RUM (ZipLogger's RUM page): the SDK's own collector, sent as analytics events, so it needs
+  // analytics consent and follows the analytics sampling rate. Addresses are reduced to host + templated
+  // path by the SDK; the route is the plugin's own safe path.
+  let rum = null;
+  if (m.analytics && cfg.analytics && cfg.analytics.rum === true) {
+    try {
+      rum = attachRum(client, {
+        enabled: true,
+        hasConsent: consent.allows('analytics'),
+        sampleRate: Math.max(0, Math.min(1, (Number(cfg.analytics.sampleRate) || 0) / 100)),
+        getRoute: currentPath,
+      });
+    } catch (e) { rum = null; }
+  }
+
   if (m.replay && ownFetch && navigation) {
     replay = createReplay({
       win: win,
@@ -230,6 +249,7 @@ export function boot(win, doc, override) {
   consent.onChange(function (category, allowed) {
     identity.sync();
     if (category === 'analytics') {
+      if (rum) { try { rum.setConsent(allowed); } catch (e) { /* ignore */ } }
       if (allowed) {
         if (analytics) { analytics.reset(); analytics.start(); }
         if (commerce) { commerce.sync(); commerce.page(); }
@@ -273,6 +293,7 @@ export function boot(win, doc, override) {
         modules: m,
         allowed: { browser: consent.allows('browser'), analytics: consent.allows('analytics'), replay: consent.allows('replay'), commerce: consent.allows('commerce') },
         replay: replay ? replay.state() : { state: 'off', reason: '' },
+        rum: rum ? rum.state : 'off',
         persistedIds: identity.persisted(),
         dropped: client ? client.dropped : 0,
       };

@@ -237,6 +237,70 @@ class Test_Tracing extends ZL_TestCase {
 		$this->assertNull( $this->start() );
 	}
 
+	public function test_the_plugins_own_dashboard_panels_are_not_traced() {
+		$this->turn_on( array( 'skip_admin' => false ) );
+		$_REQUEST['action'] = 'ziplogger_panel';
+		$this->assertNull( $this->start() );
+	}
+
+	public function test_skip_admin_is_on_by_default() {
+		$this->assertTrue( \ZipLogger\WordPress\Settings_Schema::defaults()['tracing']['skip_admin'] );
+	}
+
+	public function test_wp_admin_screens_are_not_traced_unless_skip_admin_is_off() {
+		set_current_screen( 'dashboard' );
+		try {
+			$this->turn_on();
+			$this->start()->finish();
+			$this->assertSame( array(), $this->queued_spans(), 'Admin screen skipped by default.' );
+
+			Tracer::reset();
+			$this->turn_on( array( 'skip_admin' => false ) );
+			$this->start()->finish();
+			$this->assertCount( 1, $this->queued_spans(), 'Traced when the setting is off.' );
+		} finally {
+			set_current_screen( 'front' );
+		}
+	}
+
+	public function test_admin_ajax_and_rest_are_told_apart_from_front_end_calls() {
+		$admin = admin_url( 'post.php?post=1&action=edit' );
+		$front = home_url( '/shop/' );
+		add_filter( 'wp_doing_ajax', '__return_true' );
+		try {
+			$_REQUEST['action'] = 'heartbeat';
+			$this->assertTrue( Route::admin_traffic( Route::AJAX ), 'The heartbeat is admin traffic wherever it comes from.' );
+			$_REQUEST['action'] = 'woocommerce_add_to_cart';
+			unset( $_SERVER['HTTP_REFERER'] );
+			$this->assertFalse( Route::admin_traffic( Route::AJAX ), 'No referrer: a visitor.' );
+			$_SERVER['HTTP_REFERER'] = $front;
+			$this->assertFalse( Route::admin_traffic( Route::AJAX ), 'Called from a shop page.' );
+			$_SERVER['HTTP_REFERER'] = $admin;
+			$this->assertTrue( Route::admin_traffic( Route::AJAX ), 'Called from the post editor.' );
+			$this->assertTrue( Route::admin_traffic( Route::REST ) );
+			$_SERVER['HTTP_REFERER'] = 'https://evil.example/wp-admin/';
+			$this->assertFalse( Route::admin_traffic( Route::REST ), 'Another host is not this site\'s admin.' );
+			$_SERVER['HTTP_REFERER'] = home_url( '/wp-adminx/' );
+			$this->assertFalse( Route::admin_traffic( Route::REST ), 'Prefix match is per path segment.' );
+			$this->assertFalse( Route::admin_traffic( Route::FRONTEND ) );
+			$this->assertFalse( Route::admin_traffic( Route::CRON ) );
+
+			// End to end: an AJAX call from wp-admin writes no span; the same call from the shop does.
+			$_SERVER['HTTP_REFERER'] = $admin;
+			$this->turn_on();
+			$this->start()->finish();
+			$this->assertSame( array(), $this->queued_spans() );
+			Tracer::reset();
+			$_SERVER['HTTP_REFERER'] = $front;
+			$this->turn_on();
+			$this->start()->finish();
+			$this->assertCount( 1, $this->queued_spans() );
+		} finally {
+			remove_filter( 'wp_doing_ajax', '__return_true' );
+			unset( $_SERVER['HTTP_REFERER'] );
+		}
+	}
+
 	// ---------------------------------------------------------------------------------------------
 	// Sampling.
 	// ---------------------------------------------------------------------------------------------

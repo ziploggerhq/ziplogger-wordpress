@@ -33,6 +33,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public static function handle() {
+		\ZipLogger\WordPress\Tracing\Tracer::exclude(); // The plugin's own dashboard reads are not part of the site's traffic.
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You are not allowed to see this.', 'ziplogger-error-monitoring-session-replay' ) ), 403 );
 		}

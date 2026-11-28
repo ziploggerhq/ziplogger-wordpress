@@ -125,6 +125,11 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 == Changelog ==
 
 = 1.0.2 =
+* Session replay no longer skips pages. When a visitor clicked through to another page, the recording of the page they left was often cut off, because the browser cancels unfinished uploads on navigation. Unsent parts are now kept in the tab's session storage and sent by the next page. Withdrawing replay consent deletes them.
+* WooCommerce: adding a product from its own product page no longer counts a second `product_viewed` when the page reloads.
+* Tracing: new "Skip wp-admin" option, on by default. wp-admin screens, the admin heartbeat, and AJAX and REST calls made from wp-admin are no longer traced, so traces show what visitors do. The plugin's own dashboard requests are never traced.
+* Analytics: new "Browser RUM" option, off by default. It fills ZipLogger's Browser RUM page with page loads, Core Web Vitals, request timings, the slowest page assets and main-thread blocking. It is sent as analytics events and needs analytics consent.
+* Updated the bundled ZipLogger browser SDK to 0.8.0 and web-vitals to 6.2.3.
 * The settings screen shows the ZipLogger logo next to its title.
 * The browser script reports its real version: 1.0.1 still said 1.0.0 in `ZipLoggerWP.status()` and the `ziplogger:ready` event.
 
@@ -139,7 +144,7 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 == Upgrade Notice ==
 
 = 1.0.2 =
-ZipLogger logo on the settings screen, and the browser script reports its correct version. No settings change.
+Session replay no longer loses pages on navigation, no duplicate product views after add-to-cart, wp-admin is no longer traced (new "Skip wp-admin" option, on), and an optional Browser RUM switch.
 
 = 1.0.1 =
 Shows logs discarded by a ZipLogger drop rule, and links the documentation at ziplogger.dev. No settings change.

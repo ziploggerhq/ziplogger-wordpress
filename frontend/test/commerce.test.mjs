@@ -199,3 +199,44 @@ test('a broken store or missing jQuery never throws into the page', () => {
   t.env.win.jQuery = () => { throw new Error('boom'); };
   assert.doesNotThrow(() => t.c.start());
 });
+
+test('the reload after a product page add-to-cart is not a second product view', () => {
+  const html = '<body><form class="cart"><button type="submit" name="add-to-cart" value="77" class="single_add_to_cart_button">Add</button></form></body>';
+  const product = { type: 'product', commerce: { product: { id: '77' } } };
+  const first = setup({ html, page: product });
+  first.c.start();
+  const btn = first.env.doc.querySelector('.single_add_to_cart_button');
+  btn.addEventListener('click', (e) => e.preventDefault());
+  btn.click();
+  assert.deepEqual(first.calls.map((x) => x.name), ['product_viewed', 'product_added_to_cart']);
+  const marker = first.env.win.sessionStorage.getItem('zl_wc_added');
+  assert.ok(marker);
+  assert.deepEqual(Object.keys(JSON.parse(marker)).sort(), ['id', 'until'], 'only the product id and an expiry');
+
+  // The form posts back to the same product page.
+  const reloaded = setup({ html, page: product });
+  reloaded.env.win.sessionStorage.setItem('zl_wc_added', marker);
+  reloaded.c.start();
+  assert.deepEqual(reloaded.calls, []);
+  assert.equal(reloaded.env.win.sessionStorage.getItem('zl_wc_added'), null, 'the marker is used once');
+
+  // Another product, or an expired marker, is a real view.
+  const other = setup({ html, page: { type: 'product', commerce: { product: { id: '78' } } } });
+  other.env.win.sessionStorage.setItem('zl_wc_added', marker);
+  other.c.start();
+  assert.equal(other.calls.length, 1);
+  const later = setup({ html, page: product });
+  later.env.win.sessionStorage.setItem('zl_wc_added', JSON.stringify({ id: '77', until: Date.now() - 1 }));
+  later.c.start();
+  assert.equal(later.calls.length, 1);
+});
+
+test('no marker is left without analytics consent', () => {
+  const html = '<body><form class="cart"><button type="submit" name="add-to-cart" value="77" class="single_add_to_cart_button">Add</button></form></body>';
+  const s = setup({ html, page: { type: 'product', commerce: { product: { id: '77' } } }, allowAnalytics: false });
+  s.c.start();
+  const btn = s.env.doc.querySelector('.single_add_to_cart_button');
+  btn.addEventListener('click', (e) => e.preventDefault());
+  btn.click();
+  assert.equal(s.env.win.sessionStorage.getItem('zl_wc_added'), null);
+});

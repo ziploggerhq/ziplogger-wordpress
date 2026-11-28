@@ -14,6 +14,8 @@ import { guard } from './util.js';
 const MAX_AGE = 60 * 60 * 24 * 7; // The identity cookie lives a week: long enough to finish an order.
 const ID_RE = /^(anon_[0-9a-f]{20})?$/;
 const SESS_RE = /^(sess_[0-9a-f]{20})?$/;
+/** sessionStorage marker: "the add-to-cart form for this product was just submitted". */
+export const ADDED_KEY = 'zl_wc_added';
 
 /**
  * @param {object} ctx { win, doc, cfg, analytics, consent, identity():{anonymousId,sessionId} }
@@ -86,10 +88,28 @@ export function createCommerce(ctx) {
     ctx.analytics.track(name, props);
   }
 
+  // A product page's own add-to-cart form posts back to the same product page. That reload is not a
+  // second view, so the click leaves a short-lived marker and the reloaded page skips product_viewed.
+  function markAdded(id) {
+    if (!id || !ctx.consent.allows('analytics')) return;
+    try { win.sessionStorage.setItem(ADDED_KEY, JSON.stringify({ id: String(id), until: Date.now() + 60000 })); } catch (e) { /* storage blocked */ }
+  }
+
+  function reloadAfterAdd(id) {
+    try {
+      const raw = win.sessionStorage.getItem(ADDED_KEY);
+      if (!raw) return false;
+      win.sessionStorage.removeItem(ADDED_KEY);
+      const m = JSON.parse(raw);
+      return !!m && m.id === String(id) && Number(m.until) > Date.now();
+    } catch (e) { return false; }
+  }
+
   function viewProduct() {
     if (!c.productViews) return;
     const p = page.commerce && page.commerce.product;
     if (!p || !p.id) return;
+    if (reloadAfterAdd(p.id)) return;
     const props = { productId: p.id };
     const cur = currency();
     if (cur) props.currency = cur;
@@ -137,6 +157,7 @@ export function createCommerce(ctx) {
       const qtyInput = form.querySelector('input.qty');
       const n = parseInt((qtyInput && qtyInput.value) || '1', 10);
       if (fresh('add:' + id)) trackProduct('product_added_to_cart', id, n > 0 && n < 1000 ? n : 1);
+      if (page.commerce && page.commerce.product && page.commerce.product.id) markAdded(page.commerce.product.id);
       shopping();
     });
     doc.addEventListener('click', onClick, true);

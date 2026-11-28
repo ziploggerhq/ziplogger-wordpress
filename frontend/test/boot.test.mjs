@@ -269,3 +269,27 @@ test('plain HTTP is accepted for ANY host only when the server marked the endpoi
   const nonHttp = page({ endpoint: 'ftp://mock:5081', allowInsecureEndpoint: true });
   assert.equal(boot(nonHttp.env.win, nonHttp.env.doc), null);
 });
+
+test('Browser RUM: off unless switched on; when on, it waits for analytics consent', async () => {
+  const off = page({ modules: { analytics: true }, analytics: { sampleRate: 100 } });
+  const a = boot(off.env.win, off.env.doc);
+  assert.equal(a.status().rum, 'off');
+
+  const on = page({ modules: { analytics: true }, analytics: { sampleRate: 100, rum: true } });
+  const api = boot(on.env.win, on.env.doc);
+  assert.equal(api.status().rum, 'no_consent');
+  api.consent.grant('analytics');
+  assert.equal(api.status().rum, 'collecting');
+  api.consent.revoke('analytics');
+  assert.equal(api.status().rum, 'no_consent');
+});
+
+test('SDK release-health sessions are never sent, even with a release set', async () => {
+  const p = page({ modules: { analytics: true, browser: true }, release: '1.2.3', analytics: { sampleRate: 100, rum: true } });
+  const api = boot(p.env.win, p.env.doc);
+  api.consent.grant(['analytics', 'browser']);
+  p.env.win.dispatchEvent(new p.env.win.Event('pagehide'));
+  await api.flush();
+  await p.env.settle(20);
+  assert.equal(p.env.callsTo('/ingest/v1/sessions').length, 0);
+});

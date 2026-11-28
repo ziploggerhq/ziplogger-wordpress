@@ -8,7 +8,7 @@ const { WPClient } = await import('../src/client.js');
 const { createConsent } = await import('../src/consent.js');
 const { createIdentity } = await import('../src/identity.js');
 const { installNavigation } = await import('../src/navigation.js');
-const { createReplay, replayOptions, scrubReplayUrl, MANDATORY_BLOCK, MANDATORY_MASK, MANDATORY_EXCLUDED_PATHS } = await import('../src/replay.js');
+const { createReplay, replayOptions, scrubReplayUrl, MANDATORY_BLOCK, MANDATORY_MASK, MANDATORY_EXCLUDED_PATHS, OUTBOX_KEY } = await import('../src/replay.js');
 
 const GUEST = { loggedIn: false, replayAllowed: true, userRef: null };
 
@@ -267,4 +267,88 @@ test('uploads carry no query string in the address and the ingest key only in th
     assert.ok(!bodyText(c).includes('SECRET'), 'query string values were scrubbed before upload');
     assert.ok(!c.url.includes('zk_'));
   }
+});
+
+/** Page one: a first chunk stuck in flight (a full-page navigation would cancel it) and a tail still buffered. */
+async function leavePageWithUnsentChunks() {
+  const s = setup();
+  env.respond((r) => {
+    if (r.url.endsWith('/ingest/v1/replay/config')) return new Response(JSON.stringify({ enabled: true, sampleRate: 1 }), { status: 200 });
+    if (r.url.endsWith('/ingest/v1/replay')) return new Promise(() => {}); // never answers
+    return new Response('{}', { status: 200 });
+  });
+  s.consent.grant('replay');
+  await env.settle(40);
+  for (let i = 0; i < 150; i++) s.recorder.emit({ type: 3, data: { first: i }, timestamp: Date.now() });
+  await env.settle(20);
+  for (let i = 0; i < 5; i++) s.recorder.emit({ type: 3, data: { tail: i }, timestamp: Date.now() });
+  env.win.dispatchEvent(new env.win.Event('pagehide'));
+  return { s, saved: env.win.sessionStorage.getItem(OUTBOX_KEY), sessionId: s.identity.current().sessionId };
+}
+
+test('the SDK internals the outbox relies on are still there (pinned SDK version)', async () => {
+  const s = setup();
+  s.consent.grant('replay');
+  await env.settle(40);
+  const c = s.client.sessionReplay;
+  assert.ok(Array.isArray(c._pending) && Array.isArray(c._buffer));
+  assert.equal(typeof c._flush, 'function');
+  assert.equal(typeof c._payload, 'function');
+  assert.match(c._url, /\/ingest\/v1\/replay$/);
+  assert.equal(typeof c._discardEpoch, 'number');
+});
+
+test('leaving the page saves every unacknowledged chunk, in order, to the outbox', async () => {
+  const { saved, sessionId } = await leavePageWithUnsentChunks();
+  assert.ok(saved, 'outbox written');
+  const box = JSON.parse(saved);
+  assert.match(box.url, /\/ingest\/v1\/replay$/);
+  assert.deepEqual(box.entries.map((e) => e.seq), [0, 1]);
+  assert.ok(box.entries[0].text.includes('"first"'));
+  assert.ok(box.entries[1].text.includes('"tail"'), 'the buffered tail was closed into a chunk first');
+  for (const e of box.entries) assert.equal(JSON.parse(e.text).sessionId, sessionId);
+  assert.ok(!saved.includes('zk_'), 'the ingest key is never stored');
+});
+
+test('the next page sends the outbox once replay consent stands, then clears it', async () => {
+  const { saved, sessionId } = await leavePageWithUnsentChunks();
+  const next = setup({ url: 'https://shop.example.test/blog/next' });
+  env.win.sessionStorage.setItem(OUTBOX_KEY, saved);
+  next.replay.evaluate();
+  await env.settle(30);
+  assert.equal(uploads().length, 0, 'nothing sent before consent');
+  next.consent.grant('replay');
+  await env.settle(60);
+  const resent = uploads().filter((c) => bodyText(c).includes('"tail"') || bodyText(c).includes('"first"'));
+  assert.equal(resent.length, 2);
+  for (const c of resent) {
+    assert.equal(JSON.parse(bodyText(c)).sessionId, sessionId);
+    assert.equal(c.headers.get('x-api-key'), 'zk_browser_public_key_for_tests');
+  }
+  assert.equal(env.win.sessionStorage.getItem(OUTBOX_KEY), null);
+});
+
+test('the outbox is sent even when the next page is excluded from recording', async () => {
+  const { saved } = await leavePageWithUnsentChunks();
+  const next = setup({ url: 'https://shop.example.test/checkout' });
+  env.win.sessionStorage.setItem(OUTBOX_KEY, saved);
+  next.consent.grant('replay');
+  await env.settle(60);
+  assert.equal(next.recorder.starts.length, 0, 'checkout itself is not recorded');
+  assert.equal(uploads().length, 2);
+});
+
+test('withdrawing replay consent deletes the outbox; an old outbox is ignored', async () => {
+  const { s, saved } = await leavePageWithUnsentChunks();
+  s.consent.revoke('replay');
+  assert.equal(env.win.sessionStorage.getItem(OUTBOX_KEY), null);
+
+  const next = setup({ url: 'https://shop.example.test/blog/next' });
+  const stale = JSON.parse(saved);
+  stale.at = Date.now() - 60 * 60 * 1000;
+  env.win.sessionStorage.setItem(OUTBOX_KEY, JSON.stringify(stale));
+  next.consent.grant('replay');
+  await env.settle(60);
+  assert.equal(uploads().filter((c) => bodyText(c).includes('"tail"')).length, 0);
+  assert.equal(env.win.sessionStorage.getItem(OUTBOX_KEY), null);
 });

@@ -196,6 +196,13 @@ final class Module_Specs {
 					'max'   => 100,
 					'help'  => __( 'Share of visitor sessions that send analytics. 100 tracks everyone.', 'ziplogger-error-monitoring-session-replay' ),
 				),
+				array(
+					'key'            => 'rum',
+					'type'           => 'checkbox',
+					'label'          => __( 'Browser RUM', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Also fill ZipLogger\'s Browser RUM page: page loads, Core Web Vitals, request timings, the slowest page assets and main-thread blocking', 'ziplogger-error-monitoring-session-replay' ),
+					'help'           => __( 'Sent as analytics events, so only with the analytics consent and within the sampling above, and each counts toward your event allowance (about 15 per page view). Asset and request addresses are reduced to host and path, with ids in the path replaced. The Web Vitals on the Browser monitoring tab are separate and stay as they are.', 'ziplogger-error-monitoring-session-replay' ),
+				),
 			),
 		);
 	}
@@ -363,6 +370,13 @@ final class Module_Specs {
 					'label'          => __( 'Browser to server', 'ziplogger-error-monitoring-session-replay' ),
 					'checkbox_label' => __( 'Trace this site\'s own fetch/XHR calls in the browser and link them to the server request', 'ziplogger-error-monitoring-session-replay' ),
 					'help'           => __( 'Adds a traceparent header to same-site requests (WordPress AJAX, REST, WooCommerce Store API). Spans are sent from the browser with the browser key. Page-load requests are not linked, because pages may be cached and must not contain a trace id.', 'ziplogger-error-monitoring-session-replay' ),
+				),
+				array(
+					'key'            => 'skip_admin',
+					'type'           => 'checkbox',
+					'label'          => __( 'Skip wp-admin', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Do not trace wp-admin screens, the admin heartbeat, or AJAX and REST calls made from wp-admin', 'ziplogger-error-monitoring-session-replay' ),
+					'help'           => __( 'On by default: admin traffic is mostly background polling that fills the trace list and uses ingest volume. Errors in wp-admin are still logged by the Server logs module. This plugin\'s own dashboard requests are never traced.', 'ziplogger-error-monitoring-session-replay' ),
 				),
 			),
 		);
