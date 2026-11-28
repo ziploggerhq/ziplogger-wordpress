@@ -1,5 +1,17 @@
 /* ZipLogger settings screen. Logical properties throughout so the layout mirrors correctly in RTL. */
 
+.ziplogger-wrap .ziplogger-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ziplogger-wrap .ziplogger-logo {
+	flex: none;
+	inline-size: 22px;
+	block-size: 32px;
+}
+
 .ziplogger-wrap .ziplogger-status {
 	display: flex;
 	align-items: flex-start;

@@ -101,3 +101,11 @@ test('the built recorder bundle exposes exactly one global: the recorder functio
   assert.deepEqual(added, ['__ziploggerRecord']);
   assert.equal(typeof dom.window.__ziploggerRecord, 'function');
 });
+
+test('the script reports the same version as the plugin header (1.0.1 shipped saying 1.0.0)', () => {
+  const php = readFileSync(new URL('../../plugin/ziplogger/ziplogger.php', import.meta.url), 'utf8');
+  const pluginVersion = php.match(/define\( 'ZIPLOGGER_VERSION', '([^']+)' \)/)[1];
+  const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+  assert.equal(src.match(/export const VERSION = '([^']+)'/)[1], pluginVersion, 'frontend/src/index.js VERSION');
+  assert.ok(readFileSync(main, 'utf8').includes('"' + pluginVersion + '"') || readFileSync(main, 'utf8').includes("'" + pluginVersion + "'"), 'built bundle carries ' + pluginVersion);
+});

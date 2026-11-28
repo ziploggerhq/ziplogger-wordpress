@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,10 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 == Changelog ==
 
+= 1.0.2 =
+* The settings screen shows the ZipLogger logo next to its title.
+* The browser script reports its real version: 1.0.1 still said 1.0.0 in `ZipLoggerWP.status()` and the `ziplogger:ready` event.
+
 = 1.0.1 =
 * Logs that a drop rule in your ZipLogger workspace discards are now counted: Diagnostics and the Overview show them as "not stored" next to Delivered, and "Send test event" says so when a rule dropped the test event. WP-CLI: `wp ziplogger status` has the count and `wp ziplogger test` warns the same way.
 * Documentation moved to https://ziplogger.dev/docs/ : linked from the settings screen and from the Plugins screen, together with the demo shop.
@@ -133,6 +137,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+ZipLogger logo on the settings screen, and the browser script reports its correct version. No settings change.
 
 = 1.0.1 =
 Shows logs discarded by a ZipLogger drop rule, and links the documentation at ziplogger.dev. No settings change.

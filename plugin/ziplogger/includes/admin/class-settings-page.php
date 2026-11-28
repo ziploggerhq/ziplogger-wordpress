@@ -591,7 +591,11 @@ final class Settings_Page {
 		$health   = Health::snapshot();
 
 		echo '<div class="wrap ziplogger-wrap">';
-		echo '<h1>' . esc_html__( 'ZipLogger', 'ziplogger-error-monitoring-session-replay' ) . '</h1>';
+		printf(
+			'<h1 class="ziplogger-title"><img class="ziplogger-logo" src="%1$s" width="22" height="32" alt="" />%2$s</h1>',
+			esc_url( ZIPLOGGER_URL . 'assets/images/logo.png' ),
+			esc_html__( 'ZipLogger', 'ziplogger-error-monitoring-session-replay' )
+		);
 		$this->render_notices();
 
 		echo '<nav class="nav-tab-wrapper ziplogger-tabs" aria-label="' . esc_attr__( 'ZipLogger sections', 'ziplogger-error-monitoring-session-replay' ) . '">';

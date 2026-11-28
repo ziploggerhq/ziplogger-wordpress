@@ -18,7 +18,7 @@ import { createReplay, replayOptions } from './replay.js';
 import { createCommerce } from './commerce.js';
 import { safePath, safeUrl, randomHex, scrubText, scrubStack, cleanProperties, guard, truncate } from './util.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.2';
 const ENDPOINT_RE = /^https:\/\/[^\s/]+/i;
 
 export function readConfig(doc) {
