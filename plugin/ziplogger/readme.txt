@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,10 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 == Changelog ==
 
+= 1.1.1 =
+* The settings screen now uses the look of the ZipLogger application: a header with the logo and the plugin version, underlined tabs, card-style panels and tables, state pills for the modules on the Overview tab, and the ZipLogger colours on buttons, checkboxes and focus outlines. Only this screen changes; the rest of the WordPress admin is untouched.
+* No setting, collected data or behaviour changes.
+
 = 1.1.0 =
 * Slow SQL queries: queries slower than a threshold (500 ms by default, "very slow" from 1,000 ms, at most 50 per request) are reported as database spans of the request, with their real duration, the plugin or theme that ran them, the route and, with WooCommerce, the shop operation (product, cart, checkout, order creation, order screens, Store API and REST). They appear in ZipLogger under APM, Queries.
 * Repeated query patterns: a query shape that one request runs 10 times or more, taking at least 20 ms together, is reported once, with its count and total time, so ZipLogger can flag potential N+1 problems.
@@ -154,6 +158,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+The settings screen has a new look that matches the ZipLogger application. No settings or behaviour change.
 
 = 1.1.0 =
 New: slow SQL query and N+1 monitoring under Tracing (off for existing sites until you switch it on). SQL values stay on your site unless your ZipLogger environment keeps full statements.

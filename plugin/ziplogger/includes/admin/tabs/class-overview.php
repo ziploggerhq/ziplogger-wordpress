@@ -67,7 +67,7 @@ final class Overview {
 				$icon       = 'dashicons-minus';
 			}
 			echo '<tr><th scope="row"><a href="' . esc_url( Settings_Page::url( $slug ) ) . '">' . esc_html( 'logs' === $module ? $tabs['logs'] : $tabs[ $module ] ) . '</a></th>';
-			echo '<td><span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span> ' . esc_html( $state_text );
+			echo '<td><span class="ziplogger-pill ziplogger-pill--' . esc_attr( $state ) . '"><span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span> ' . esc_html( $state_text ) . '</span>';
 			if ( $summary[ $module ]['blockers'] && 'off' !== $state ) {
 				echo '<br /><span class="description">' . esc_html( implode( ' ', $summary[ $module ]['blockers'] ) ) . '</span>';
 			}

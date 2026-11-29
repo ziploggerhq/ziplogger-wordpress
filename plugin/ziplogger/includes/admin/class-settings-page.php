@@ -592,10 +592,13 @@ final class Settings_Page {
 
 		echo '<div class="wrap ziplogger-wrap">';
 		printf(
-			'<h1 class="ziplogger-title"><img class="ziplogger-logo" src="%1$s" width="22" height="32" alt="" />%2$s</h1>',
+			'<h1 class="ziplogger-title"><img class="ziplogger-logo" src="%1$s" width="22" height="32" alt="" />%2$s <span class="ziplogger-version">%3$s</span></h1>',
 			esc_url( ZIPLOGGER_URL . 'assets/images/logo.png' ),
-			esc_html__( 'ZipLogger', 'ziplogger-error-monitoring-session-replay' )
+			esc_html__( 'ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+			esc_html( ZIPLOGGER_VERSION )
 		);
+		// WordPress moves notices to this marker, so they land under the header band and not inside it.
+		echo '<hr class="wp-header-end" />';
 		$this->render_notices();
 
 		echo '<nav class="nav-tab-wrapper ziplogger-tabs" aria-label="' . esc_attr__( 'ZipLogger sections', 'ziplogger-error-monitoring-session-replay' ) . '">';
