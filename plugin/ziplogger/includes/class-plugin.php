@@ -64,6 +64,8 @@ final class Plugin {
 		}
 
 		add_action( 'switch_blog', array( '\ZipLogger\WordPress\Settings', 'reset_cache' ) );
+		// The SQL text mode is remembered per site and per destination: never carry one site's answer to another.
+		add_action( 'switch_blog', array( '\ZipLogger\WordPress\Queries\Sql_Text_Mode', 'reset' ), 10, 0 );
 		add_action( Scheduler::HOOK_DELIVER, array( $this, 'run_delivery' ) );
 		add_action( Scheduler::HOOK_WATCHDOG, array( $this, 'run_watchdog' ) );
 

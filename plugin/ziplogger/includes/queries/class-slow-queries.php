@@ -45,6 +45,13 @@ final class Slow_Queries {
 	const TRIM_EVERY     = 200;
 
 	/**
+	 * A repeated shape is reported only when its executions cost at least this much together (ms). ZipLogger never
+	 * flags a cheaper pattern (its N+1 rule has the same floor), and reporting one would keep the whole request
+	 * whatever the trace sampling: ordinary pages repeat cheap lookups all the time.
+	 */
+	const REPEAT_FLOOR_MS = 20.0;
+
+	/**
 	 * The instance for this request.
 	 *
 	 * @var Slow_Queries|null
@@ -117,6 +124,13 @@ final class Slow_Queries {
 	 * @var bool
 	 */
 	private $done = false;
+
+	/**
+	 * Set while a query is being recorded: a query run from inside that (there should be none) is not observed.
+	 *
+	 * @var bool
+	 */
+	private $busy = false;
 
 	/**
 	 * Start observing this request, if the setting is on and the tracer runs. Called at plugin load, right after
@@ -233,9 +247,10 @@ final class Slow_Queries {
 	 */
 	public function observe( $data, $query = '', $seconds = 0.0, $callstack = '', $start = 0.0 ) {
 		unset( $callstack );
-		if ( $this->done ) {
+		if ( $this->done || $this->busy ) {
 			return $data;
 		}
+		$this->busy = true;
 		try {
 			$this->note( (string) $query, (float) $seconds * 1000, (float) $start );
 			if ( $this->owns_log && ++$this->since_trim >= self::TRIM_EVERY ) {
@@ -247,6 +262,7 @@ final class Slow_Queries {
 		} catch ( \Throwable $e ) {
 			unset( $e ); // Observing must never break the query it observes.
 		}
+		$this->busy = false;
 		return $data;
 	}
 
@@ -373,7 +389,7 @@ final class Slow_Queries {
 		$repeat_min = (int) $this->settings['repeat_min_calls'];
 		$repeated   = array();
 		foreach ( $this->groups as $g ) {
-			if ( $g['n'] >= $repeat_min && $g['n'] - $g['slow_n'] > 0 && null !== $g['sql'] ) {
+			if ( $g['n'] >= $repeat_min && $g['n'] - $g['slow_n'] > 0 && null !== $g['sql'] && $g['total'] >= self::REPEAT_FLOOR_MS ) {
 				$repeated[] = $g;
 			}
 		}

@@ -131,7 +131,7 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 = 1.1.0 =
 * Slow SQL queries: queries slower than a threshold (500 ms by default, "very slow" from 1,000 ms, at most 50 per request) are reported as database spans of the request, with their real duration, the plugin or theme that ran them, the route and, with WooCommerce, the shop operation (product, cart, checkout, order creation, order screens, Store API and REST). They appear in ZipLogger under APM, Queries.
-* Repeated query patterns: a query shape that one request runs 10 times or more is reported once, with its count and total time, so ZipLogger can flag potential N+1 problems.
+* Repeated query patterns: a query shape that one request runs 10 times or more, taking at least 20 ms together, is reported once, with its count and total time, so ZipLogger can flag potential N+1 problems.
 * SQL privacy: the plugin follows your ZipLogger environment's "SQL text in traces" setting, shown read-only in the new Tracing section. Until ZipLogger reports Full, values are replaced with `?` on your site before anything is sent.
 * On for new installs; sites upgrading from 1.0.x keep it off until it is switched on under Tracing, Slow SQL queries. Requests with slow queries are sent whatever the trace sampling, and wp-admin requests with slow queries are sent even with "Skip wp-admin" on, so a slow order screen shows up. The plugin's own dashboard requests are still never traced.
 * Timing uses WordPress's own query log (SAVEQUERIES). If your site does not define it, the plugin turns it on for the requests it observes and empties it as it goes; a site that sets it to false is respected.

@@ -220,11 +220,12 @@ final class Sql_Normalizer {
 	 * @return string
 	 */
 	public static function group_key( $sql ) {
-		$s = substr( (string) $sql, 0, 2000 );
-		$s = preg_replace( '/\'(?:[^\'\\\\]|\\\\.)*\'|"(?:[^"\\\\]|\\\\.)*"|\b\d+(?:\.\d+)?\b/s', '?', $s );
-		$s = is_string( $s ) ? preg_replace( '/\(\s*\?(?:\s*,\s*\?)*\s*\)/', '(?)', $s ) : '';
-		$s = is_string( $s ) ? preg_replace( '/\s+/', ' ', $s ) : '';
-		return md5( strtolower( trim( (string) $s ) ) );
+		$raw = substr( (string) $sql, 0, 2000 );
+		$s   = preg_replace( '/\'(?:[^\'\\\\]|\\\\.)*\'|"(?:[^"\\\\]|\\\\.)*"|\b\d+(?:\.\d+)?\b/s', '?', $raw );
+		$s   = is_string( $s ) ? preg_replace( '/\(\s*\?(?:\s*,\s*\?)*\s*\)/', '(?)', $s ) : null;
+		$s   = is_string( $s ) ? preg_replace( '/\s+/', ' ', $s ) : null;
+		// A failed regular expression (a PCRE limit) groups the statement by itself, never with unrelated ones.
+		return md5( is_string( $s ) ? strtolower( trim( $s ) ) : 'raw:' . $raw );
 	}
 
 	/**

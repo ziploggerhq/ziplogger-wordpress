@@ -143,12 +143,19 @@ final class Attribution {
 		if ( function_exists( 'get_theme_root' ) ) {
 			$themes[] = $dir( get_theme_root() );
 		}
-		if ( function_exists( 'get_theme_roots' ) ) {
-			foreach ( (array) get_theme_roots() as $root ) {
+		// Extra theme directories (register_theme_directory()), from WordPress's own list. Not get_theme_roots(): with
+		// more than one directory it reads, and may write, a transient, and this runs inside the filter of a query
+		// WordPress has not finished handling yet.
+		global $wp_theme_directories;
+		if ( is_array( $wp_theme_directories ) ) {
+			foreach ( $wp_theme_directories as $root ) {
 				if ( is_string( $root ) && '' !== $root ) {
-					$themes[] = $dir( 0 === strpos( $root, '/' ) && defined( 'WP_CONTENT_DIR' ) && ! is_dir( $root ) ? WP_CONTENT_DIR . $root : $root );
+					$themes[] = $dir( $root );
 				}
 			}
+		}
+		if ( defined( 'WP_CONTENT_DIR' ) ) {
+			$themes[] = $dir( WP_CONTENT_DIR . '/themes' );
 		}
 		self::$roots = array(
 			'self'    => defined( 'ZIPLOGGER_DIR' ) ? $dir( ZIPLOGGER_DIR ) : '',

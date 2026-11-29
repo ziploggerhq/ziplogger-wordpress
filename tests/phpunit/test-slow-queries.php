@@ -288,6 +288,60 @@ class Test_Slow_Queries extends ZL_TestCase {
 		$this->assertEqualsWithDelta( 20.0, self::attrs( $agg[0] )['ziplogger.db.max_ms'], 0.001 );
 	}
 
+	public function test_a_cheap_repeated_shape_is_not_reported_and_does_not_keep_the_request() {
+		// Ordinary pages repeat cheap lookups; reporting them would record every request whatever the trace sampling.
+		$spans = $this->request(
+			static function ( $o ) {
+				for ( $i = 0; $i < 60; $i++ ) {
+					$o->note( 'SELECT option_value FROM wp_options WHERE option_name = ' . $i, 0.3, 0 ); // 18 ms together.
+				}
+			}
+		);
+		$this->assertSame( array(), $spans );
+		$this->assertSame( array(), $this->queued_spans(), 'Sampling is 0%: nothing about this request is sent.' );
+		$this->assertSame( 20.0, Slow_Queries::REPEAT_FLOOR_MS, 'The same floor as the N+1 rule in ZipLogger (RepeatRule.FloorMs).' );
+	}
+
+	public function test_a_query_run_while_one_is_being_recorded_is_not_observed() {
+		$this->turn_on();
+		$this->tracer();
+		$observer = $this->observer();
+		$inner    = 0;
+		Attribution::$frames = null;
+		add_filter(
+			'theme_root',
+			$probe = static function ( $root ) use ( $observer, &$inner ) {
+				// Attribution resolves the theme root while a slow query is recorded: a query from in there is ignored.
+				$observer->observe( array(), 'SELECT SLEEP(9)', 9.0, '', 0.0 );
+				++$inner;
+				return $root;
+			}
+		);
+		$observer->observe( array(), 'SELECT SLEEP(1)', 1.0, '', 0.0 );
+		remove_filter( 'theme_root', $probe );
+		$this->assertGreaterThan( 0, $inner );
+		$this->assertSame( 1, $observer->totals()['count'] );
+	}
+
+	public function test_attribution_reads_extra_theme_directories_without_touching_the_database() {
+		global $wp_theme_directories, $wpdb;
+		$saved                = $wp_theme_directories;
+		$extra                = wp_normalize_path( WP_CONTENT_DIR ) . '/more-themes';
+		$wp_theme_directories = array( wp_normalize_path( WP_CONTENT_DIR ) . '/themes', $extra );
+		Attribution::reset();
+		$before = $wpdb->num_queries;
+		$origin = Attribution::from_frames( array( array( 'file' => $extra . '/storefront/functions.php' ) ) );
+		$after  = $wpdb->num_queries;
+		$wp_theme_directories = $saved;
+		Attribution::reset();
+		$this->assertSame( 'theme:storefront', $origin );
+		$this->assertSame( $before, $after, 'It runs inside the filter of a query WordPress has not finished handling.' );
+	}
+
+	public function test_the_remembered_mode_is_forgotten_when_the_blog_changes() {
+		$this->assertNotFalse( has_action( 'switch_blog', array( '\ZipLogger\WordPress\Queries\Sql_Text_Mode', 'reset' ) ) );
+	}
+
 	public function test_identical_and_differently_valued_queries_group_while_different_shapes_do_not() {
 		$a = Sql_Normalizer::group_key( "SELECT * FROM wp_posts WHERE ID = 1 AND post_status = 'publish'" );
 		$b = Sql_Normalizer::group_key( "select *   from wp_posts where ID = 99812 and post_status = 'draft'" );
@@ -305,7 +359,7 @@ class Test_Slow_Queries extends ZL_TestCase {
 		$observer = $this->observer();
 		for ( $t = 0; $t < Slow_Queries::MAX_GROUPS + 50; $t++ ) {
 			for ( $i = 0; $i < 3; $i++ ) {
-				$observer->note( "SELECT * FROM wp_table_{$t} WHERE id = {$i}", 1.0, 0 );
+				$observer->note( "SELECT * FROM wp_table_{$t} WHERE id = {$i}", 10.0, 0 );
 			}
 		}
 		$this->assertSame( ( Slow_Queries::MAX_GROUPS + 50 ) * 3, $observer->totals()['count'], 'Every query counts in the totals.' );

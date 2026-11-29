@@ -9,8 +9,10 @@ potential N+1 flags. The server side is documented in the ZipLogger repository, 
 
 * **Slow queries**, one span each with the real start and duration: at or over the *slow* threshold (default
   500 ms), marked *very slow* from the second threshold (default 1,000 ms), at most 50 per request.
-* **Repeated patterns**: every query shape a request runs at least 10 times becomes one span with the number of
-  executions (`ziplogger.db.calls`), the slowest one (`ziplogger.db.max_ms`) and their summed time. ZipLogger
+* **Repeated patterns**: every query shape a request runs at least 10 times, where those runs take at least 20 ms
+  together, becomes one span with the number of
+  executions (`ziplogger.db.calls`), the slowest one (`ziplogger.db.max_ms`) and their summed time. Cheaper
+  repeats are not reported at all, so an ordinary page that repeats fast lookups sends nothing. ZipLogger
   flags a *potential N+1* only when the repeats also cost real time (by default at least 100 ms, or a quarter of
   the request's database time), so a cheap cache lookup per item is never flagged.
 * **Attribution**: the first plugin, must-use plugin, theme or drop-in in the call stack of the query
