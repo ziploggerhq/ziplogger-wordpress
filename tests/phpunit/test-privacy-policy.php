@@ -53,6 +53,9 @@ class Test_Privacy_Policy extends ZL_TestCase {
 
 		$this->configure( array( 'enabled' => true, 'tracing' => array( 'enabled' => true ) ) );
 		$this->assertStringContainsString( 'trace identifier', Privacy_Policy::content() );
+		$this->assertStringNotContainsString( 'slow because of the database', Privacy_Policy::content() );
+		$this->configure( array( 'enabled' => true, 'tracing' => array( 'enabled' => true, 'slow_queries' => true ) ) );
+		$this->assertStringContainsString( 'values in those queries', Privacy_Policy::content() );
 
 		$this->configure( array( 'enabled' => true, 'woocommerce' => array( 'enabled' => true ) ) );
 		$text = Privacy_Policy::content();

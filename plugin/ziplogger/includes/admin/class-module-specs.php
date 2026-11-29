@@ -378,7 +378,109 @@ final class Module_Specs {
 					'checkbox_label' => __( 'Do not trace wp-admin screens, the admin heartbeat, or AJAX and REST calls made from wp-admin', 'ziplogger-error-monitoring-session-replay' ),
 					'help'           => __( 'On by default: admin traffic is mostly background polling that fills the trace list and uses ingest volume. Errors in wp-admin are still logged by the Server logs module. This plugin\'s own dashboard requests are never traced.', 'ziplogger-error-monitoring-session-replay' ),
 				),
+				array(
+					'key'    => '_slow_queries',
+					'type'   => 'section',
+					'label'  => __( 'Slow SQL queries', 'ziplogger-error-monitoring-session-replay' ),
+					'help'   => __( 'Reports database queries slower than the threshold, and query patterns a single request repeats many times (often an N+1 problem), as database spans of the request. They appear in ZipLogger under APM, Queries, with the plugin or theme that ran them. Requests with something to report are always sent, whatever the sampling above; wp-admin requests too, so slow order screens show up.', 'ziplogger-error-monitoring-session-replay' ),
+					'status' => array( self::class, 'slow_query_status' ),
+				),
+				array(
+					'key'            => 'slow_queries',
+					'type'           => 'checkbox',
+					'label'          => __( 'Slow query monitoring', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Report slow queries and repeated query patterns', 'ziplogger-error-monitoring-session-replay' ),
+					'help'           => __( 'Measuring needs WordPress\'s query log (SAVEQUERIES). If your site does not define it, the plugin turns it on for the requests it observes and keeps its memory flat. Cost: a few milliseconds on pages with hundreds of queries; see the plugin documentation for measurements.', 'ziplogger-error-monitoring-session-replay' ),
+				),
+				array(
+					'key'   => 'slow_query_ms',
+					'type'  => 'number',
+					'label' => __( 'Slow query threshold', 'ziplogger-error-monitoring-session-replay' ),
+					'unit'  => 'ms',
+					'min'   => 10,
+					'max'   => 60000,
+					'step'  => 10,
+					'help'  => __( 'Queries at least this slow are reported one by one, with their real duration. Default 500 ms.', 'ziplogger-error-monitoring-session-replay' ),
+				),
+				array(
+					'key'   => 'very_slow_query_ms',
+					'type'  => 'number',
+					'label' => __( 'Very slow query threshold', 'ziplogger-error-monitoring-session-replay' ),
+					'unit'  => 'ms',
+					'min'   => 10,
+					'max'   => 120000,
+					'step'  => 10,
+					'help'  => __( 'Slow queries at least this slow are marked as very slow. Default 1,000 ms; never lower than the slow threshold.', 'ziplogger-error-monitoring-session-replay' ),
+				),
+				array(
+					'key'   => 'slow_query_max',
+					'type'  => 'number',
+					'label' => __( 'Maximum captured queries', 'ziplogger-error-monitoring-session-replay' ),
+					'min'   => 1,
+					'max'   => 200,
+					'help'  => __( 'Slow queries reported per request. Beyond it they are still counted in the request\'s totals and patterns, not sent one by one. Default 50.', 'ziplogger-error-monitoring-session-replay' ),
+				),
+				array(
+					'key'   => 'repeat_min_calls',
+					'type'  => 'number',
+					'label' => __( 'Repeated pattern', 'ziplogger-error-monitoring-session-replay' ),
+					'unit'  => __( 'executions', 'ziplogger-error-monitoring-session-replay' ),
+					'min'   => 3,
+					'max'   => 1000,
+					'help'  => __( 'A query shape run at least this many times in one request is reported once, with its count and total time. ZipLogger flags a potential N+1 only when the repeats also cost real time. Default 10.', 'ziplogger-error-monitoring-session-replay' ),
+				),
+				array(
+					'key'   => 'slow_query_sample',
+					'type'  => 'number',
+					'label' => __( 'Requests observed', 'ziplogger-error-monitoring-session-replay' ),
+					'unit'  => '%',
+					'min'   => 1,
+					'max'   => 100,
+					'help'  => __( 'Share of requests whose queries are timed. 100 observes every request; lower it on very busy sites to reduce the overhead.', 'ziplogger-error-monitoring-session-replay' ),
+				),
 			),
+		);
+	}
+
+	/**
+	 * Status lines under the Slow SQL queries heading: what the ZipLogger environment keeps of SQL text (set there,
+	 * not here), and whether this site lets the plugin time queries.
+	 *
+	 * @return array[]
+	 */
+	public static function slow_query_status() {
+		$state = \ZipLogger\WordPress\Queries\Sql_Text_Mode::state();
+		switch ( $state['mode'] ) {
+			case 'full':
+				$mode = __( 'Full: statements are sent as your site ran them (up to 8 KB), including the values in them. Set by an administrator of your ZipLogger workspace, who acknowledged that statements can contain personal data. Query parameters are never sent.', 'ziplogger-error-monitoring-session-replay' );
+				break;
+			case 'normalized':
+				$mode = __( 'Normalized: every value in a statement (numbers, strings, lists) is replaced with ? on this site before anything is sent, and ZipLogger normalizes again on its side. Statements that cannot be normalized with certainty are not sent at all.', 'ziplogger-error-monitoring-session-replay' );
+				break;
+			case 'off':
+				$mode = __( 'Off: ZipLogger keeps no SQL text. The plugin sends the normalized shape (no values) only so ZipLogger can group identical queries; ZipLogger keeps a one-way fingerprint, the operation and the table name, and discards the text.', 'ziplogger-error-monitoring-session-replay' );
+				break;
+			default:
+				$mode = __( 'Not reported yet (ZipLogger reports it on the first trace delivery). Until then the plugin behaves as Off: no values leave the site.', 'ziplogger-error-monitoring-session-replay' );
+		}
+		if ( $state['at'] > 0 ) {
+			/* translators: %s: date and time. */
+			$mode .= ' ' . sprintf( __( '(reported %s)', 'ziplogger-error-monitoring-session-replay' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $state['at'] ) );
+		}
+		switch ( \ZipLogger\WordPress\Queries\Slow_Queries::log_state() ) {
+			case 'site_disabled':
+				$log = __( 'Not possible: this site defines SAVEQUERIES as false (usually in wp-config.php), so WordPress does not time queries. Remove that line to use slow query monitoring.', 'ziplogger-error-monitoring-session-replay' );
+				break;
+			case 'site_enabled':
+				$log = __( 'This site already defines SAVEQUERIES as true (usually for debugging), so WordPress keeps every query in memory; the plugin reads the timings and leaves the log alone.', 'ziplogger-error-monitoring-session-replay' );
+				break;
+			default:
+				$log = __( 'Available: the plugin turns WordPress\'s query log on for the requests it observes and empties it as it goes.', 'ziplogger-error-monitoring-session-replay' );
+		}
+		return array(
+			array( __( 'SQL text in ZipLogger', 'ziplogger-error-monitoring-session-replay' ), $mode ),
+			array( __( 'Query timing', 'ziplogger-error-monitoring-session-replay' ), $log ),
+			array( __( 'Change what is kept', 'ziplogger-error-monitoring-session-replay' ), __( 'In ZipLogger: Settings, Data, SQL text in traces (workspace administrators only). This plugin cannot keep more than that setting allows.', 'ziplogger-error-monitoring-session-replay' ) ),
 		);
 	}
 

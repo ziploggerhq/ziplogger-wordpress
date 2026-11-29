@@ -151,7 +151,12 @@ final class Transport {
 			self::$in_flight = false;
 		}
 
-		return $this->classify( $response, (int) $event_count, $redactor, $signal );
+		$result = $this->classify( $response, (int) $event_count, $redactor, $signal );
+		if ( Signal::TRACES === $signal && ! is_wp_error( $response ) && $result->is_success() ) {
+			// What the destination environment keeps of SQL text (see Queries\Sql_Text_Mode).
+			Queries\Sql_Text_Mode::remember( (string) wp_remote_retrieve_header( $response, 'x-ziplogger-sql-text' ) );
+		}
+		return $result;
 	}
 
 	/**

@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,7 @@ The service address is `https://app.ziplogger.ai` unless you enter your own (sel
 * **Server logs** (from your web server, in the background, with your server key): PHP warnings, uncaught exceptions and fatal errors: the message, severity, time, a file path relative to WordPress, a stack trace without function arguments, the site's host name, an identifier of the request, and the WordPress, PHP and plugin versions. Optional collectors add plugin and theme changes, update results, failed-login reason codes (never user names, passwords or IP addresses) and failing outbound HTTP calls (host, method, status and duration only). Passwords, keys, tokens, cookies and request contents are removed before sending (best effort).
 * **Server events** (from your web server, with your server key): if the WooCommerce module is on, order created, payment completed or failed, status changed and refunded: the amount and currency, number of items, product identifiers or SKUs (your choice), payment method identifier, how the order was created, whether the customer was a guest, and a reference that is not the order number. Never names, addresses, email addresses, phone numbers, order keys or payment details. Custom events that your own code sends with ziplogger_track().
 * **Tracing** (from your web server, with your server key; and from the browser if you enable that): request spans with the method, a route name (never the URL), status, duration, number of database queries and memory use, and outbound request spans with host, method, status and duration.
+* **Slow SQL queries** (part of tracing, with your server key): database queries slower than your threshold and query shapes a request repeats many times, with their duration, the plugin or theme that ran them, the route, the database type and version, and the active theme. SQL text follows the setting of your ZipLogger environment: until ZipLogger reports that it keeps full statements, every value in a statement is replaced with `?` on your site before anything is sent. Query parameters are never sent.
 * **Browser monitoring** (sent by the visitor's browser with your browser key, on the visitor's pages): JavaScript errors and failing or slow requests (sanitized message and stack; the page path without its query string; the host, method, status and duration of requests), page-load timing and Core Web Vitals. Nothing is stored on the visitor's device.
 * **Analytics** (sent by the visitor's browser, by default only after the visitor consents): page views, client-side navigation, the interactions you allowlist and custom events, tied together by a random identifier stored in the visitor's browser. Optionally a one-way pseudonym of a signed-in user.
 * **Session replay** (sent by the visitor's browser, only for a sample of sessions and only after the visitor consents): a recording of the page in which all text and form fields are masked; payment and password fields, and the sign-in, account, cart and checkout pages, are never recorded.
@@ -88,6 +89,10 @@ Your site is unaffected. Events wait in the local queue, are retried with increa
 
 The plugin gives you the controls (consent gating, masking, exclusions, retention) and documents exactly what is collected. Whether your use is lawful is for you and your advisers to decide.
 
+= Does slow query monitoring send my SQL statements? =
+
+Only what your ZipLogger environment's "SQL text in traces" setting allows, which a workspace administrator chooses in ZipLogger (Off by default). Until ZipLogger has reported that setting, and whenever it is Off or Normalized, the plugin replaces every value in a statement (numbers, strings, lists) with `?` on your site, so no values leave it; statements it cannot normalize with certainty are sent without text. Only with Full are statements sent as run (up to 8,000 bytes). The setting is shown read-only under Tracing, Slow SQL queries. Details: `docs/SLOW-QUERIES.md` in the public source repository.
+
 = Does it record passwords or payment details? =
 
 No. Password, one-time-code and payment fields are never recorded in replays, and no form contents, request bodies, cookies or authorization headers are collected anywhere. Payment iframes are cross-origin, which browsers do not allow any script to record.
@@ -124,6 +129,13 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 == Changelog ==
 
+= 1.1.0 =
+* Slow SQL queries: queries slower than a threshold (500 ms by default, "very slow" from 1,000 ms, at most 50 per request) are reported as database spans of the request, with their real duration, the plugin or theme that ran them, the route and, with WooCommerce, the shop operation (product, cart, checkout, order creation, order screens, Store API and REST). They appear in ZipLogger under APM, Queries.
+* Repeated query patterns: a query shape that one request runs 10 times or more is reported once, with its count and total time, so ZipLogger can flag potential N+1 problems.
+* SQL privacy: the plugin follows your ZipLogger environment's "SQL text in traces" setting, shown read-only in the new Tracing section. Until ZipLogger reports Full, values are replaced with `?` on your site before anything is sent.
+* On for new installs; sites upgrading from 1.0.x keep it off until it is switched on under Tracing, Slow SQL queries. Requests with slow queries are sent whatever the trace sampling, and wp-admin requests with slow queries are sent even with "Skip wp-admin" on, so a slow order screen shows up. The plugin's own dashboard requests are still never traced.
+* Timing uses WordPress's own query log (SAVEQUERIES). If your site does not define it, the plugin turns it on for the requests it observes and empties it as it goes; a site that sets it to false is respected.
+
 = 1.0.2 =
 * Session replay no longer skips pages. When a visitor clicked through to another page, the recording of the page they left was often cut off, because the browser cancels unfinished uploads on navigation. Unsent parts are now kept in the tab's session storage and sent by the next page. Withdrawing replay consent deletes them.
 * WooCommerce: adding a product from its own product page no longer counts a second `product_viewed` when the page reloads.
@@ -142,6 +154,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+New: slow SQL query and N+1 monitoring under Tracing (off for existing sites until you switch it on). SQL values stay on your site unless your ZipLogger environment keeps full statements.
 
 = 1.0.2 =
 Session replay no longer loses pages on navigation, no duplicate product views after add-to-cart, wp-admin is no longer traced (new "Skip wp-admin" option, on), and an optional Browser RUM switch.

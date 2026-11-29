@@ -78,6 +78,9 @@ final class Privacy_Policy {
 		}
 		if ( ! empty( $s['tracing']['enabled'] ) ) {
 			$parts[] = esc_html__( 'Requests to this site carry a random trace identifier, so that the site\'s owners can follow one request through the site. The identifier contains no personal information and is not stored on your device.', 'ziplogger-error-monitoring-session-replay' );
+			if ( ! empty( $s['tracing']['slow_queries'] ) ) {
+				$parts[] = esc_html__( 'When a page is slow because of the database, the timing of the slow queries and the part of the site that ran them are sent. The values in those queries (which can include what you entered, such as a search term or an email address) are replaced before they leave this site, unless the site\'s owners chose to keep complete queries in ZipLogger.', 'ziplogger-error-monitoring-session-replay' );
+			}
 		}
 		if ( ! empty( $s['woocommerce']['enabled'] ) ) {
 			$parts[] = esc_html__( 'When an order is placed, changes status or is refunded, its amount, currency, number of items, payment method and status are sent under a reference that is not the order number. Names, addresses, email addresses, phone numbers, order keys and payment details are never sent. If you have consented to analytics, a cookie named ziplogger_v (seven days) lets the order be counted together with your visit.', 'ziplogger-error-monitoring-session-replay' );

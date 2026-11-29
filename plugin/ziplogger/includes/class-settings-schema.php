@@ -65,17 +65,25 @@ final class Settings_Schema {
 				'max_megabytes'  => 20,
 			),
 			'tracing'               => array(
-				'enabled'         => false,
-				'server_spans'    => true,
-				'outbound_spans'  => true,
-				'sample_rate'     => 10,
-				'propagate_hosts' => '',
-				'service_name'    => '',
-				'record_path'     => false,
-				'db_query_count'  => true,
-				'db_timing'       => false,
-				'browser'         => false,
-				'skip_admin'      => true,
+				'enabled'            => false,
+				'server_spans'       => true,
+				'outbound_spans'     => true,
+				'sample_rate'        => 10,
+				'propagate_hosts'    => '',
+				'service_name'       => '',
+				'record_path'        => false,
+				'db_query_count'     => true,
+				'db_timing'          => false,
+				'browser'            => false,
+				'skip_admin'         => true,
+				// Slow SQL queries (docs/SLOW-QUERIES.md). On by default for new installs; an install whose tracing
+				// settings were saved by an older version keeps it off until someone ticks it (see normalize()).
+				'slow_queries'       => true,
+				'slow_query_ms'      => 500,
+				'very_slow_query_ms' => 1000,
+				'slow_query_max'     => 50,
+				'repeat_min_calls'   => 10,
+				'slow_query_sample'  => 100,
 			),
 			'woocommerce'           => array(
 				'enabled'            => false,
@@ -115,6 +123,14 @@ final class Settings_Schema {
 			foreach ( $d[ $module ] as $key => $fallback ) {
 				$out[ $module ][ $key ] = array_key_exists( $key, $given ) ? self::coerce( $module, $key, $given[ $key ], $fallback ) : $fallback;
 			}
+		}
+		// Upgrades: tracing settings saved before slow-query monitoring existed lack the key. Those sites keep their
+		// previous behaviour (no query log, nothing new sent) until an administrator turns it on.
+		if ( isset( $in['tracing'] ) && is_array( $in['tracing'] ) && $in['tracing'] && ! array_key_exists( 'slow_queries', $in['tracing'] ) ) {
+			$out['tracing']['slow_queries'] = false;
+		}
+		if ( $out['tracing']['very_slow_query_ms'] < $out['tracing']['slow_query_ms'] ) {
+			$out['tracing']['very_slow_query_ms'] = $out['tracing']['slow_query_ms'];
 		}
 		$out['on_destination_change'] = isset( $in['on_destination_change'] ) && in_array( $in['on_destination_change'], array( 'hold', 'retarget', 'discard' ), true ) ? $in['on_destination_change'] : 'hold';
 		return $out;
@@ -171,15 +187,22 @@ final class Settings_Schema {
 	 */
 	private static function int_in_range( $module, $key, $value, $fallback ) {
 		$ranges = array(
-			'slow_threshold_ms' => array( 200, 60000 ),
-			'perf_sample_rate'  => array( 0, 100 ),
-			'error_sample_rate' => array( 0, 100 ),
-			'max_errors_page'   => array( 1, 200 ),
-			'sample_rate'       => array( 0, 100 ),
-			'max_minutes'       => array( 1, 60 ),
-			'max_megabytes'     => array( 1, 50 ),
+			'slow_threshold_ms'  => array( 200, 60000 ),
+			'perf_sample_rate'   => array( 0, 100 ),
+			'error_sample_rate'  => array( 0, 100 ),
+			'max_errors_page'    => array( 1, 200 ),
+			'sample_rate'        => array( 0, 100 ),
+			'max_minutes'        => array( 1, 60 ),
+			'max_megabytes'      => array( 1, 50 ),
+			// Slow SQL queries: a threshold under 10 ms would turn most queries into spans; 200 spans per request and a
+			// pattern of 3 are the most the queue and ingestion are sized for.
+			'slow_query_ms'      => array( 10, 60000 ),
+			'very_slow_query_ms' => array( 10, 120000 ),
+			'slow_query_max'     => array( 1, 200 ),
+			'repeat_min_calls'   => array( 3, 1000 ),
+			'slow_query_sample'  => array( 1, 100 ),
 		);
-		$range  = isset( $ranges[ $key ] ) ? $ranges[ $key ] : array( 0, PHP_INT_MAX );
+		$range = isset( $ranges[ $key ] ) ? $ranges[ $key ] : array( 0, PHP_INT_MAX );
 		return is_numeric( $value ) ? (int) max( $range[0], min( $range[1], (int) $value ) ) : $fallback;
 	}
 
@@ -387,6 +410,10 @@ final class Settings_Schema {
 					$new[ $key ] = $label;
 				}
 			}
+		}
+		if ( 'tracing' === $module && isset( $new['very_slow_query_ms'], $new['slow_query_ms'] ) && $new['very_slow_query_ms'] < $new['slow_query_ms'] ) {
+			$new['very_slow_query_ms'] = $new['slow_query_ms'];
+			$errors[]                  = __( 'The very slow query threshold cannot be lower than the slow query threshold; it was set to the same value.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		return array(
 			'values' => $new,

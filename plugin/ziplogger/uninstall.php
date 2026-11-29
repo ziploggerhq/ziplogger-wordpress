@@ -48,6 +48,7 @@ if ( ! function_exists( 'ziplogger_uninstall_current_site' ) ) {
 		delete_option( 'ziplogger_read_key' );
 		delete_option( 'ziplogger_secret' );
 		delete_option( 'ziplogger_db_version' );
+		delete_option( 'ziplogger_sql_text_mode' );
 
 		// One-shot admin notices, keyed by user id. Deleted through the API so any object cache stays coherent.
 		$like  = $wpdb->esc_like( '_transient_ziplogger_notices_' ) . '%';

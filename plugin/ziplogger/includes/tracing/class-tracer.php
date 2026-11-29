@@ -148,6 +148,20 @@ final class Tracer {
 	private $excluded = false;
 
 	/**
+	 * Set when slow queries were captured: the request is recorded whatever sampling and the wp-admin switch said.
+	 *
+	 * @var bool
+	 */
+	private $kept = false;
+
+	/**
+	 * Database spans from the slow-query observer (their own cap, see add_query_child()).
+	 *
+	 * @var array[]
+	 */
+	private $query_children = array();
+
+	/**
 	 * Suspend depth (the plugin's own traffic is never traced).
 	 *
 	 * @var int
@@ -269,6 +283,42 @@ final class Tracer {
 		if ( null !== self::$instance ) {
 			self::$instance->excluded = true;
 		}
+	}
+
+	/**
+	 * Whether this request was excluded (it only delivers telemetry).
+	 *
+	 * @return bool
+	 */
+	public function excluded() {
+		return $this->excluded;
+	}
+
+	/**
+	 * Record this request whatever the sampling decision and the wp-admin switch: it ran slow queries or a
+	 * repeated query pattern, which is reported at 100%. A request excluded as telemetry delivery stays excluded.
+	 *
+	 * @return void
+	 */
+	public function keep() {
+		$this->kept    = true;
+		$this->sampled = true;
+	}
+
+	/**
+	 * Attach a database span from the slow-query observer. Bounded by the observer's own caps (slow queries per
+	 * request plus aggregates) and, as a backstop, by 250 here; it does not use the outbound-call cap.
+	 *
+	 * @param array $span OTLP span array.
+	 * @return bool
+	 */
+	public function add_query_child( array $span ) {
+		if ( count( $this->query_children ) >= 250 ) {
+			++$this->dropped_children;
+			return false;
+		}
+		$this->query_children[] = $span;
+		return true;
 	}
 
 	/**
@@ -475,7 +525,7 @@ final class Tracer {
 			if ( ! $this->sampled || $this->excluded ) {
 				return;
 			}
-			if ( ! empty( $this->settings['tracing']['skip_admin'] ) && Route::admin_traffic( Route::request_context() ) ) {
+			if ( ! $this->kept && ! empty( $this->settings['tracing']['skip_admin'] ) && Route::admin_traffic( Route::request_context() ) ) {
 				return;
 			}
 			$docs     = array();
@@ -490,7 +540,7 @@ final class Tracer {
 					'error' => $is_error,
 				);
 			}
-			foreach ( $this->children as $child ) {
+			foreach ( array_merge( $this->children, $this->query_children ) as $child ) {
 				$docs[] = array(
 					'span'  => $child,
 					'error' => isset( $child['status']['code'] ) && 2 === (int) $child['status']['code'],
@@ -616,7 +666,15 @@ final class Tracer {
 		if ( ! empty( $tracing['db_query_count'] ) && isset( $wpdb->num_queries ) ) {
 			$out['wordpress.db.query_count'] = (int) $wpdb->num_queries;
 		}
-		if ( ! empty( $tracing['db_timing'] ) ) {
+		$observer = class_exists( '\ZipLogger\WordPress\Queries\Slow_Queries' ) ? \ZipLogger\WordPress\Queries\Slow_Queries::current() : null;
+		if ( null !== $observer ) {
+			// The slow-query observer timed every query itself (it may have emptied the query log it owns).
+			$totals                            = $observer->totals();
+			$out['wordpress.db.total_ms']      = (int) round( $totals['ms'] );
+			$out['wordpress.db.timed_queries'] = (int) $totals['count'];
+			$out['wordpress.db.slow_queries']  = (int) $totals['slow'];
+			$out['wordpress.db.timing']        = 'ziplogger';
+		} elseif ( ! empty( $tracing['db_timing'] ) ) {
 			$queries = null !== self::$queries_source ? call_user_func( self::$queries_source ) : ( ( defined( 'SAVEQUERIES' ) && SAVEQUERIES && isset( $wpdb->queries ) ) ? $wpdb->queries : null );
 			if ( is_array( $queries ) && $queries ) {
 				$total   = 0.0;

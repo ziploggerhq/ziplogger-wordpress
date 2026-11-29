@@ -527,17 +527,21 @@ class Test_Tracing extends ZL_TestCase {
 		$this->assertArrayNotHasKey( 'wordpress.db.total_ms', self::attrs( $this->queued_spans()[0]['span'] ) );
 	}
 
-	public function test_without_savequeries_there_is_no_timing_and_this_plugin_never_enables_it() {
+	public function test_without_savequeries_there_is_no_timing_and_only_the_slow_query_observer_enables_it() {
 		$this->turn_on( array( 'db_timing' => true ) );
 		$this->start()->finish();
 		$a = self::attrs( $this->queued_spans()[0]['span'] );
-		$this->assertArrayNotHasKey( 'wordpress.db.total_ms', $a );
-		$this->assertArrayHasKey( 'wordpress.db.query_count', $a, 'The count is always available.' );
-		$sources = '';
-		foreach ( glob( ZIPLOGGER_DIR . 'includes/{,*/,*/*/}*.php', GLOB_BRACE ) as $file ) {
-			$sources .= (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! defined( 'SAVEQUERIES' ) ) { // Process-wide: another test may have started the slow-query observer.
+			$this->assertArrayNotHasKey( 'wordpress.db.total_ms', $a );
 		}
-		$this->assertDoesNotMatchRegularExpression( "/define\\(\\s*['\"]SAVEQUERIES/", $sources );
+		$this->assertArrayHasKey( 'wordpress.db.query_count', $a, 'The count is always available.' );
+		$defines = array();
+		foreach ( glob( ZIPLOGGER_DIR . 'includes/{,*/,*/*/}*.php', GLOB_BRACE ) as $file ) {
+			if ( preg_match( "/define\\(\\s*['\"]SAVEQUERIES/", (string) file_get_contents( $file ) ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+				$defines[] = basename( $file );
+			}
+		}
+		$this->assertSame( array( 'class-slow-queries.php' ), $defines, 'Only the slow-query observer, when its setting is on and the site left SAVEQUERIES undefined.' );
 	}
 
 	public function test_the_query_count_can_be_switched_off() {

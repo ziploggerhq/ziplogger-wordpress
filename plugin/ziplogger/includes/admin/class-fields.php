@@ -40,8 +40,9 @@ final class Fields {
 	/**
 	 * Render the rows of a module form from a field specification.
 	 *
-	 * Spec keys: key, type (checkbox|number|select|textarea|text|roles), label, help, and per type:
-	 * min/max/step/unit (number), options (select), rows (textarea), placeholder.
+	 * Spec keys: key, type (checkbox|number|select|textarea|text|roles|section), label, help, and per type:
+	 * min/max/step/unit (number), options (select), rows (textarea), placeholder, status (section: a callable
+	 * returning [label, value] lines shown under the heading).
 	 *
 	 * @param string  $module Module.
 	 * @param array[] $specs  Field specifications.
@@ -51,6 +52,22 @@ final class Fields {
 	public static function render_module_rows( $module, array $specs, array $values ) {
 		echo '<table class="form-table" role="presentation"><tbody>';
 		foreach ( $specs as $spec ) {
+			if ( 'section' === $spec['type'] ) {
+				// A sub-heading inside a module form, with optional status lines (label, value) from a callback.
+				echo '</tbody></table><h3 class="ziplogger-subsection">' . esc_html( $spec['label'] ) . '</h3>';
+				if ( ! empty( $spec['help'] ) ) {
+					echo '<p class="description">' . esc_html( $spec['help'] ) . '</p>';
+				}
+				if ( isset( $spec['status'] ) && is_callable( $spec['status'] ) ) {
+					echo '<dl class="ziplogger-effects">';
+					foreach ( (array) call_user_func( $spec['status'] ) as $line ) {
+						echo '<dt>' . esc_html( (string) $line[0] ) . '</dt><dd>' . esc_html( (string) $line[1] ) . '</dd>';
+					}
+					echo '</dl>';
+				}
+				echo '<table class="form-table" role="presentation"><tbody>';
+				continue;
+			}
 			$key   = $spec['key'];
 			$id    = self::id( $module, $key );
 			$name  = self::name( $module, $key );

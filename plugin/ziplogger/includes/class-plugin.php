@@ -73,6 +73,8 @@ final class Plugin {
 		Context_Endpoint::register();
 		// Server request spans and outbound HTTP spans (a no-op unless the tracing module is effective).
 		Tracing\Tracer::maybe_start();
+		// Slow SQL queries and repeated query patterns, as database spans of the request (needs the tracer).
+		Queries\Slow_Queries::maybe_start();
 		// WooCommerce order, payment and refund events, and the compatibility declarations.
 		Commerce\Integration::register();
 		// Suggested text for the site's privacy policy (Tools, Privacy).

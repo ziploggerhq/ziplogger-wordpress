@@ -3,7 +3,7 @@
   "bundles": {
     "ziplogger.min.js": {
       "bytes": 80060,
-      "sha256": "c8d0f9edad9459f933151776eb7b0001044e0c8e490516456a3eefb416cf9440",
+      "sha256": "6cae0b8d9b3eaccef8a87527a19721d0e67cee18a1623ea2bc079f276aebe78a",
       "source": "src/entry.js"
     },
     "ziplogger-recorder.min.js": {
