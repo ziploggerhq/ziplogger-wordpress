@@ -427,7 +427,7 @@ final class Module_Specs {
 					'unit'  => __( 'executions', 'ziplogger-error-monitoring-session-replay' ),
 					'min'   => 3,
 					'max'   => 1000,
-					'help'  => __( 'A query shape run at least this many times in one request is reported once, with its count and total time. ZipLogger flags a potential N+1 only when the repeats also cost real time. Default 10.', 'ziplogger-error-monitoring-session-replay' ),
+					'help'  => __( 'A query shape run at least this many times in one request, taking at least 20 ms together, is reported once, with its count and total time. ZipLogger flags a potential N+1 only when the repeats also cost real time. Default 10.', 'ziplogger-error-monitoring-session-replay' ),
 				),
 				array(
 					'key'   => 'slow_query_sample',
