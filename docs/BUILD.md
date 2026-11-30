@@ -65,7 +65,7 @@ Edit `frontend/src`, run `npm test` in `frontend` (unit tests in jsdom, plus che
 ```bash
 docker compose -f docker-compose.e2e.yml --profile tools run --rm -T -v "$PWD/plugin/ziplogger:/src" wpcli \
   wp i18n make-pot /src /src/languages/ziplogger-error-monitoring-session-replay.pot --slug=ziplogger-error-monitoring-session-replay --domain=ziplogger-error-monitoring-session-replay \
-  --package-name="ZipLogger: Error Monitoring & Session Replay" --headers='{"Report-Msgid-Bugs-To":"https://ziplogger.ai/"}' --exclude=languages,assets/js
+  --package-name="ZipLogger: Monitoring & Session Replay" --headers='{"Report-Msgid-Bugs-To":"https://ziplogger.ai/"}' --exclude=languages,assets/js
 ```
 
 The file records the generation time, so it changes on every run even when no string did; regenerate it when strings change, not on every build.

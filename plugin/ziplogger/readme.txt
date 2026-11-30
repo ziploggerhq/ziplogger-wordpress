@@ -1,10 +1,10 @@
-=== ZipLogger: Error Monitoring & Session Replay ===
+=== ZipLogger: Monitoring & Session Replay ===
 Contributors: ahaliav
 Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,7 +60,7 @@ The browser scripts bundle: the ZipLogger browser client (`@ziplogger/browser`, 
 
 == Installation ==
 
-1. In WordPress, go to Plugins, Add New, search for "ZipLogger", then install and activate "ZipLogger: Error Monitoring & Session Replay". (Or upload the plugin ZIP under Plugins, Add New, Upload Plugin.)
+1. In WordPress, go to Plugins, Add New, search for "ZipLogger", then install and activate "ZipLogger: Monitoring & Session Replay". (Or upload the plugin ZIP under Plugins, Add New, Upload Plugin.)
 2. Go to Settings, ZipLogger, Connection and paste a server API key (created in ZipLogger under Settings, API keys). Add a browser key (ingestion only) for browser modules, and optionally a read key for live dashboard panels.
 3. Press "Send test event".
 4. Switch on the modules you want, each on its own tab, and review "Privacy and consent".
@@ -129,6 +129,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 == Changelog ==
 
+= 1.1.2 =
+* The plugin is now called "ZipLogger: Monitoring & Session Replay". Only the name changes: no setting, collected data or behaviour changes.
+
 = 1.1.1 =
 * The settings screen now uses the look of the ZipLogger application: a header with the logo and the plugin version, underlined tabs, card-style panels and tables, state pills for the modules on the Overview tab, and the ZipLogger colours on buttons, checkboxes and focus outlines. Only this screen changes; the rest of the WordPress admin is untouched.
 * No setting, collected data or behaviour changes.
@@ -158,6 +161,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+The plugin has a shorter name, "ZipLogger: Monitoring & Session Replay". Nothing else changes.
 
 = 1.1.1 =
 The settings screen has a new look that matches the ZipLogger application. No settings or behaviour change.

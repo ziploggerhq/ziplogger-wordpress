@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ZipLogger: Error Monitoring & Session Replay 1.0.1\n"
+"Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.0.1\n"
 "Report-Msgid-Bugs-To: https://ziplogger.ai/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: ziplogger.php
-msgid "ZipLogger: Error Monitoring & Session Replay"
+msgid "ZipLogger: Monitoring & Session Replay"
 msgstr ""
 
 #. Plugin URI of the plugin
