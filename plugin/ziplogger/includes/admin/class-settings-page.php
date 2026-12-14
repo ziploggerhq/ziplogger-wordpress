@@ -306,17 +306,12 @@ final class Settings_Page {
 		$keys_changed = false;
 		$new_keys     = isset( $post['key'] ) && is_array( $post['key'] ) ? $post['key'] : array();
 		$remove       = isset( $post['remove_key'] ) && is_array( $post['remove_key'] ) ? $post['remove_key'] : array();
-		$labels       = array(
-			'server'  => __( 'server', 'ziplogger-error-monitoring-session-replay' ),
-			'browser' => __( 'browser', 'ziplogger-error-monitoring-session-replay' ),
-			'read'    => __( 'read', 'ziplogger-error-monitoring-session-replay' ),
-		);
 		foreach ( array_keys( Settings::KEY_KINDS ) as $kind ) {
 			if ( ! empty( $remove[ $kind ] ) ) {
 				Settings::remove_key( $kind );
 				$keys_changed = true;
 				/* translators: %s: server, browser or read. */
-				$notices[] = array( 'success', sprintf( __( 'The saved %s key was removed.', 'ziplogger-error-monitoring-session-replay' ), $labels[ $kind ] ) );
+				$notices[] = array( 'success', sprintf( __( 'The saved %s key was removed.', 'ziplogger-error-monitoring-session-replay' ), Settings::key_label( $kind ) ) );
 			} elseif ( isset( $new_keys[ $kind ] ) && is_string( $new_keys[ $kind ] ) && '' !== trim( $new_keys[ $kind ] ) ) {
 				$error = Settings::save_key( $kind, $new_keys[ $kind ] );
 				if ( '' !== $error ) {
@@ -324,7 +319,7 @@ final class Settings_Page {
 				} else {
 					$keys_changed = true;
 					/* translators: %s: server, browser or read. */
-					$notices[] = array( 'success', sprintf( __( 'The %s key was saved.', 'ziplogger-error-monitoring-session-replay' ), $labels[ $kind ] ) );
+					$notices[] = array( 'success', sprintf( __( 'The %s key was saved.', 'ziplogger-error-monitoring-session-replay' ), Settings::key_label( $kind ) ) );
 					if ( 0 !== strpos( trim( $new_keys[ $kind ] ), 'zk_' ) ) {
 						$notices[] = array( 'warning', __( 'ZipLogger keys normally start with "zk_". If sending fails, check that you copied the right key.', 'ziplogger-error-monitoring-session-replay' ) );
 					}

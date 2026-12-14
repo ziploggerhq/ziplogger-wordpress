@@ -37,8 +37,9 @@ if ( ! is_file( $source . '/ziplogger.php' ) ) {
 $epoch = getenv( 'SOURCE_DATE_EPOCH' );
 $epoch = false !== $epoch && ctype_digit( (string) $epoch ) ? (int) $epoch : 1788134400; // 2026-08-31, a fixed default.
 
-// Never ship these, even if they appear in the source tree.
-$excluded = array( '#(^|/)\.#', '#\.(log|orig|rej|swp|bak)$#', '#(^|/)(node_modules|tests|vendor-src)/#', '#Thumbs\.db$#' );
+// Never ship these, even if they appear in the source tree. Translation sources (.po) stay in the
+// repository: WordPress reads only the compiled .mo files, and the .po files would double the ZIP.
+$excluded = array( '#(^|/)\.#', '#\.(log|orig|rej|swp|bak)$#', '#(^|/)(node_modules|tests|vendor-src)/#', '#Thumbs\.db$#', '#^languages/[^/]+\.po$#' );
 
 $files = array();
 $it    = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $source, FilesystemIterator::SKIP_DOTS ) );

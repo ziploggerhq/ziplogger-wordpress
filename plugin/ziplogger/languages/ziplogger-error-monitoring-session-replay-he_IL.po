@@ -1,0 +1,2492 @@
+# Translation of ZipLogger: Monitoring & Session Replay into Hebrew.
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.2.0\n"
+"Report-Msgid-Bugs-To: https://ziplogger.ai/\n"
+"PO-Revision-Date: 2026-12-14 18:50+0000\n"
+"Last-Translator: ZipLogger\n"
+"Language-Team: Hebrew\n"
+"Language: he_IL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: ziplogger-error-monitoring-session-replay\n"
+
+#. Plugin Name of the plugin
+#: ziplogger.php:3
+msgid "ZipLogger: Monitoring & Session Replay"
+msgstr "ZipLogger: ניטור והקלטת סשנים"
+
+#. Plugin URI of the plugin
+#: ziplogger.php:4
+msgid "https://ziplogger.dev/plugin/"
+msgstr "https://ziplogger.dev/plugin/"
+
+#. Description of the plugin
+#: ziplogger.php:5
+msgid "Server and browser error monitoring, analytics, masked session replay, tracing and WooCommerce events for ZipLogger. Nothing is sent until you add a key and switch a module on."
+msgstr "ניטור שגיאות בשרת ובדפדפן, אנליטיקה, הקלטת סשנים עם מיסוך, טרייסינג ואירועי WooCommerce עבור ZipLogger. שום דבר לא נשלח עד שמוסיפים מפתח ומפעילים מודול."
+
+#. Author of the plugin
+#: ziplogger.php:9
+#: includes/admin/class-settings-page.php:100
+#: includes/admin/class-settings-page.php:101
+#: includes/admin/class-settings-page.php:592
+msgid "ZipLogger"
+msgstr "ZipLogger"
+
+#. Author URI of the plugin
+#: ziplogger.php:10
+msgid "https://ziplogger.ai/"
+msgstr "https://ziplogger.ai/"
+
+#: includes/admin/class-module-specs.php:59
+#: includes/admin/class-module-specs.php:68
+#: includes/admin/class-settings-page.php:47
+#: includes/admin/tabs/class-privacy.php:35
+msgid "Browser monitoring"
+msgstr "ניטור דפדפן"
+
+#: includes/admin/class-module-specs.php:60
+msgid "Reports JavaScript errors, unhandled promise rejections, failing network requests and (optionally) page performance from your visitors' browsers straight to ZipLogger, using the browser key. Nothing passes through your server."
+msgstr "מדווח ישירות ל-ZipLogger על שגיאות JavaScript, דחיות promise שלא טופלו, בקשות רשת שנכשלו ו(אופציונלית) ביצועי העמוד מהדפדפנים של המבקרים שלך, באמצעות מפתח הדפדפן. שום דבר לא עובר דרך השרת שלך."
+
+#: includes/admin/class-module-specs.php:61
+msgid "Error message and a sanitized stack trace, the page path (never the query string or fragment), the plugin version and a random per-page-view id. For requests: host, method, status and duration only. For performance: timings and Core Web Vitals numbers. No cookies are set and nothing is stored in the browser; identifiers live in memory for one page view. URLs, emails, tokens and IP-like values in messages are masked in the browser before sending."
+msgstr "הודעת השגיאה ו-stack trace מנוקה, נתיב העמוד (אף פעם לא מחרוזת השאילתה או המקטע), גרסת התוסף ומזהה אקראי לכל צפייה בעמוד. עבור בקשות: מארח, מתודה, סטטוס ומשך בלבד. עבור ביצועים: תזמונים וערכי Core Web Vitals. לא נשמרות עוגיות ושום דבר לא מאוחסן בדפדפן; המזהים נשמרים בזיכרון למשך צפייה אחת בעמוד. כתובות URL, כתובות אימייל, טוקנים וערכים שנראים כמו כתובות IP בהודעות ממוסכים בדפדפן לפני השליחה."
+
+#: includes/admin/class-module-specs.php:62
+msgid "One script (about 23 KB compressed, measured at build time; see assets/js/manifest.json), loaded once and cached. Data is sent in batches only when something is reported. Sampling below limits how many page views report performance."
+msgstr "סקריפט אחד (כ-23 KB בדחיסה, כפי שנמדד בזמן הבנייה; ראו assets/js/manifest.json), שנטען פעם אחת ונשמר במטמון. הנתונים נשלחים במקבצים רק כאשר יש משהו לדווח. הדגימה שלהלן מגבילה את מספר הצפיות בעמודים שמדווחות על ביצועים."
+
+#: includes/admin/class-module-specs.php:63
+msgid "Each report is one log entry in ZipLogger and counts toward your ingest volume. Errors are capped per page view."
+msgstr "כל דיווח הוא רשומת לוג אחת ב-ZipLogger ונספר במסגרת נפח הקליטה שלך. מספר השגיאות מוגבל לכל צפייה בעמוד."
+
+#: includes/admin/class-module-specs.php:69
+msgid "Load the monitoring script and report to ZipLogger"
+msgstr "טעינת סקריפט הניטור ודיווח ל-ZipLogger"
+
+#: includes/admin/class-module-specs.php:74
+msgid "JavaScript errors"
+msgstr "שגיאות JavaScript"
+
+#: includes/admin/class-module-specs.php:75
+msgid "Report uncaught errors and unhandled promise rejections"
+msgstr "דיווח על שגיאות שלא נתפסו ועל דחיות promise שלא טופלו"
+
+#: includes/admin/class-module-specs.php:80
+msgid "Error sampling"
+msgstr "דגימת שגיאות"
+
+#: includes/admin/class-module-specs.php:84
+msgid "Share of page views that report errors. 100 reports every error."
+msgstr "שיעור הצפיות בעמודים שמדווחות על שגיאות. 100 מדווח על כל שגיאה."
+
+#: includes/admin/class-module-specs.php:89
+msgid "Errors per page view"
+msgstr "שגיאות לכל צפייה בעמוד"
+
+#: includes/admin/class-module-specs.php:92
+msgid "A page stuck in an error loop reports at most this many distinct errors."
+msgstr "עמוד שנתקע בלולאת שגיאות מדווח לכל היותר על מספר זה של שגיאות שונות."
+
+#: includes/admin/class-module-specs.php:97
+msgid "Failed requests"
+msgstr "בקשות שנכשלו"
+
+#: includes/admin/class-module-specs.php:98
+msgid "Report fetch and XMLHttpRequest calls that fail or return a server error"
+msgstr "דיווח על קריאות fetch ו-XMLHttpRequest שנכשלות או מחזירות שגיאת שרת"
+
+#: includes/admin/class-module-specs.php:103
+msgid "Slow requests"
+msgstr "בקשות איטיות"
+
+#: includes/admin/class-module-specs.php:104
+msgid "Report a sample of slow fetch and XMLHttpRequest calls"
+msgstr "דיווח על מדגם של קריאות fetch ו-XMLHttpRequest איטיות"
+
+#: includes/admin/class-module-specs.php:109
+#: includes/admin/tabs/class-logs.php:78
+msgid "Slow request threshold"
+msgstr "סף לבקשה איטית"
+
+#: includes/admin/class-module-specs.php:118
+msgid "Navigation timing"
+msgstr "תזמוני ניווט"
+
+#: includes/admin/class-module-specs.php:119
+msgid "Report page-load timings (DNS, connection, server response, load)"
+msgstr "דיווח על תזמוני טעינת העמוד (DNS, חיבור, תגובת השרת, טעינה)"
+
+#: includes/admin/class-module-specs.php:124
+#: includes/admin/tabs/class-module.php:77
+msgid "Core Web Vitals"
+msgstr "Core Web Vitals"
+
+#: includes/admin/class-module-specs.php:125
+msgid "Report LCP, INP, CLS, FCP and TTFB (Google's web-vitals library)"
+msgstr "דיווח על LCP, INP, CLS, FCP ו-TTFB (ספריית web-vitals של Google)"
+
+#: includes/admin/class-module-specs.php:130
+msgid "Performance sampling"
+msgstr "דגימת ביצועים"
+
+#: includes/admin/class-module-specs.php:134
+msgid "Share of page views that report timings, vitals and slow requests. The choice is made once per page view."
+msgstr "שיעור הצפיות בעמודים שמדווחות על תזמונים, מדדי Vitals ובקשות איטיות. הבחירה נעשית פעם אחת לכל צפייה בעמוד."
+
+#: includes/admin/class-module-specs.php:147
+#: includes/admin/class-module-specs.php:156
+msgid "Product analytics"
+msgstr "אנליטיקת מוצר"
+
+#: includes/admin/class-module-specs.php:148
+msgid "Sends page views and the interactions you choose to ZipLogger as product-analytics events, and exposes a small JavaScript API for your own events."
+msgstr "שולח ל-ZipLogger צפיות בעמודים ואת האינטראקציות שבחרת, כאירועי אנליטיקת מוצר, ומספק API קטן ב-JavaScript עבור האירועים שלך."
+
+#: includes/admin/class-module-specs.php:149
+msgid "Event name, page path (no query string), timestamp, a random anonymous visitor id and a random session id. Nothing else is read from the page: not text, not form values, not every click. With \"identify\" on, logged-in users also get an opaque keyed hash of their WordPress user id - never an email address or username."
+msgstr "שם האירוע, נתיב העמוד (ללא מחרוזת שאילתה), חותמת זמן, מזהה מבקר אנונימי אקראי ומזהה סשן אקראי. שום דבר אחר לא נקרא מהעמוד: לא טקסט, לא ערכי טפסים ולא כל קליק. כאשר \"זיהוי\" מופעל, משתמשים מחוברים מקבלים גם גיבוב אטום עם מפתח של מזהה המשתמש שלהם ב-WordPress - אף פעם לא כתובת אימייל או שם משתמש."
+
+#: includes/admin/class-module-specs.php:150
+msgid "Small batches sent from the browser while the visitor browses, and when the page is hidden."
+msgstr "מקבצים קטנים שנשלחים מהדפדפן בזמן שהמבקר גולש, וכאשר העמוד מוסתר."
+
+#: includes/admin/class-module-specs.php:151
+msgid "Each event counts toward your ZipLogger event allowance. The visitor id is kept in your visitors' browser storage (localStorage) once the analytics consent policy allows it."
+msgstr "כל אירוע נספר במסגרת מכסת האירועים שלך ב-ZipLogger. מזהה המבקר נשמר באחסון הדפדפן של המבקרים שלך (localStorage) לאחר שמדיניות ההסכמה לאנליטיקה מאפשרת זאת."
+
+#: includes/admin/class-module-specs.php:157
+msgid "Send analytics events to ZipLogger"
+msgstr "שליחת אירועי אנליטיקה ל-ZipLogger"
+
+#: includes/admin/class-module-specs.php:162
+msgid "Page views"
+msgstr "צפיות בעמודים"
+
+#: includes/admin/class-module-specs.php:163
+msgid "Send an event when a page is viewed"
+msgstr "שליחת אירוע כאשר צופים בעמוד"
+
+#: includes/admin/class-module-specs.php:168
+msgid "Client-side navigation"
+msgstr "ניווט בצד הלקוח"
+
+#: includes/admin/class-module-specs.php:169
+msgid "Also count page changes made without a reload (History API)"
+msgstr "ספירה גם של מעברי עמוד שנעשים ללא טעינה מחדש (History API)"
+
+#: includes/admin/class-module-specs.php:174
+msgid "Interaction events"
+msgstr "אירועי אינטראקציה"
+
+#: includes/admin/class-module-specs.php:175
+msgid "Track clicks on the elements listed below and on elements with a data-ziplogger-event attribute"
+msgstr "מעקב אחר קליקים על הרכיבים שמפורטים להלן ועל רכיבים עם התכונה data-ziplogger-event"
+
+#: includes/admin/class-module-specs.php:180
+msgid "Tracked elements"
+msgstr "רכיבים במעקב"
+
+#: includes/admin/class-module-specs.php:182
+msgid "One CSS selector per line (up to 20). Only clicks on a matching element are tracked; the event carries the selector, never the element's text or values. Give an element data-ziplogger-event=\"name\" to name the event yourself."
+msgstr "סלקטור CSS אחד בכל שורה (עד 20). רק קליקים על רכיב תואם נרשמים; האירוע כולל את הסלקטור, אף פעם לא את הטקסט או הערכים של הרכיב. כדי לתת שם לאירוע בעצמך, יש להוסיף לרכיב data-ziplogger-event=\"name\"."
+
+#: includes/admin/class-module-specs.php:187
+msgid "Identify logged-in users"
+msgstr "זיהוי משתמשים מחוברים"
+
+#: includes/admin/class-module-specs.php:188
+msgid "Link a signed-in user's events with a pseudonymous id (a keyed hash, not their email or username)"
+msgstr "קישור האירועים של משתמש מחובר למזהה פסאודונימי (גיבוב עם מפתח, לא האימייל או שם המשתמש שלו)"
+
+#: includes/admin/class-module-specs.php:193
+#: includes/admin/class-module-specs.php:232
+#: includes/admin/class-module-specs.php:327
+msgid "Sampling"
+msgstr "דגימה"
+
+#: includes/admin/class-module-specs.php:197
+msgid "Share of visitor sessions that send analytics. 100 tracks everyone."
+msgstr "שיעור הסשנים של מבקרים ששולחים אנליטיקה. 100 עוקב אחר כולם."
+
+#: includes/admin/class-module-specs.php:202
+msgid "Browser RUM"
+msgstr "Browser RUM"
+
+#: includes/admin/class-module-specs.php:203
+msgid "Also fill ZipLogger's Browser RUM page: page loads, Core Web Vitals, request timings, the slowest page assets and main-thread blocking"
+msgstr "מילוי גם של עמוד Browser RUM ב-ZipLogger: טעינות עמודים, Core Web Vitals, תזמוני בקשות, משאבי העמוד האיטיים ביותר וחסימת התהליכון הראשי"
+
+#: includes/admin/class-module-specs.php:204
+msgid "Sent as analytics events, so only with the analytics consent and within the sampling above, and each counts toward your event allowance (about 15 per page view). Asset and request addresses are reduced to host and path, with ids in the path replaced. The Web Vitals on the Browser monitoring tab are separate and stay as they are."
+msgstr "נשלחים כאירועי אנליטיקה, ולכן רק בהסכמה לאנליטיקה ובמסגרת הדגימה שלמעלה, וכל אחד נספר במסגרת מכסת האירועים שלך (כ-15 לכל צפייה בעמוד). כתובות המשאבים והבקשות מצומצמות למארח ולנתיב, ומזהים בנתיב מוחלפים. מדדי Web Vitals בלשונית \"ניטור דפדפן\" נפרדים ונשארים כפי שהם."
+
+#: includes/admin/class-module-specs.php:217
+#: includes/admin/class-module-specs.php:226
+#: includes/admin/class-settings-page.php:49
+#: includes/admin/tabs/class-privacy.php:37
+#: includes/admin/tabs/class-privacy.php:59
+msgid "Session replay"
+msgstr "הקלטת סשנים"
+
+#: includes/admin/class-module-specs.php:218
+msgid "Records a sample of visitor sessions with ZipLogger's official replay recorder so you can watch what happened before an error. It is separate from every other module and off until you switch it on here."
+msgstr "מקליט מדגם של סשנים של מבקרים באמצעות מקליט הסשנים הרשמי של ZipLogger, כך שאפשר לצפות במה שקרה לפני שגיאה. המודול נפרד מכל מודול אחר וכבוי עד שמפעילים אותו כאן."
+
+#: includes/admin/class-module-specs.php:219
+msgid "A recording of the page as the visitor sees it: structure, clicks, scrolling and typing activity. All input values are masked and this cannot be turned off; password and payment fields are never recorded. By default all text is masked too. WordPress admin, login, account, cart, checkout and payment pages are never recorded, and you can add more exclusions. Cross-origin iframes (for example payment card fields hosted by your payment provider) cannot be recorded by any browser-side tool."
+msgstr "הקלטה של העמוד כפי שהמבקר רואה אותו: מבנה, קליקים, גלילה ופעילות הקלדה. כל ערכי הקלט ממוסכים ולא ניתן לבטל זאת; שדות סיסמה ותשלום אף פעם אינם מוקלטים. כברירת מחדל גם כל הטקסט ממוסך. עמודי הניהול של WordPress, התחברות, חשבון, עגלה, קופה ותשלום אף פעם אינם מוקלטים, וניתן להוסיף החרגות נוספות. iframes ממקור אחר (cross-origin), למשל שדות כרטיס תשלום שמתארחים אצל ספק התשלומים שלך, אינם ניתנים להקלטה על ידי שום כלי בצד הדפדפן."
+
+#: includes/admin/class-module-specs.php:220
+msgid "The recorder script (about 23 KB compressed, measured at build time) is downloaded only for sessions that are sampled in, consented and on an eligible page. Recordings upload in compressed chunks every few seconds."
+msgstr "סקריפט המקליט (כ-23 KB בדחיסה, כפי שנמדד בזמן הבנייה) מורד רק עבור סשנים שנכללו בדגימה, שניתנה עבורם הסכמה ושנמצאים בעמוד מתאים. ההקלטות מועלות במקטעים דחוסים כל כמה שניות."
+
+#: includes/admin/class-module-specs.php:221
+msgid "Replay is metered separately in ZipLogger (sessions and stored bytes). The limits below cap one session's length and size."
+msgstr "הקלטות הסשנים נמדדות בנפרד ב-ZipLogger (סשנים ובייטים מאוחסנים). המגבלות שלהלן מגבילות את האורך והגודל של סשן אחד."
+
+#: includes/admin/class-module-specs.php:227
+msgid "Record sampled sessions"
+msgstr "הקלטת סשנים שנדגמו"
+
+#: includes/admin/class-module-specs.php:236
+msgid "Share of sessions recorded, decided once per session."
+msgstr "שיעור הסשנים המוקלטים, נקבע פעם אחת לכל סשן."
+
+#: includes/admin/class-module-specs.php:241
+msgid "Mask all text"
+msgstr "מיסוך כל הטקסט"
+
+#: includes/admin/class-module-specs.php:242
+msgid "Replace all text on the page with placeholder characters in the recording (recommended)"
+msgstr "החלפת כל הטקסט בעמוד בתווים ממלאי מקום בהקלטה (מומלץ)"
+
+#: includes/admin/class-module-specs.php:243
+msgid "Turn this off only if every page you record shows public content. Input values stay masked either way."
+msgstr "יש לכבות זאת רק אם כל עמוד שמוקלט מציג תוכן ציבורי. ערכי הקלט נשארים ממוסכים בכל מקרה."
+
+#: includes/admin/class-module-specs.php:248
+msgid "Additionally mask"
+msgstr "מיסוך נוסף"
+
+#: includes/admin/class-module-specs.php:250
+msgid "CSS selectors (one per line) whose text is masked. Elements with data-ziplogger-mask are always masked."
+msgstr "סלקטורי CSS (אחד בכל שורה) שהטקסט שלהם ממוסך. רכיבים עם data-ziplogger-mask ממוסכים תמיד."
+
+#: includes/admin/class-module-specs.php:255
+msgid "Block completely"
+msgstr "חסימה מלאה"
+
+#: includes/admin/class-module-specs.php:257
+msgid "CSS selectors (one per line) that are replaced by an empty box. Elements with data-ziplogger-ignore are always blocked."
+msgstr "סלקטורי CSS (אחד בכל שורה) שמוחלפים בתיבה ריקה. רכיבים עם data-ziplogger-ignore חסומים תמיד."
+
+#: includes/admin/class-module-specs.php:262
+msgid "Never record these pages"
+msgstr "לא להקליט אף פעם את העמודים האלה"
+
+#: includes/admin/class-module-specs.php:264
+msgid "URL paths starting with \"/\" (one per line, * matches anything). Added to the built-in exclusions, which cannot be removed: wp-admin, login, registration, password reset, my account, cart, checkout, order pay and order received."
+msgstr "נתיבי URL שמתחילים ב-\"/\" (אחד בכל שורה, * תואם כל דבר). מתווספים להחרגות המובנות, שלא ניתן להסיר: wp-admin, התחברות, הרשמה, איפוס סיסמה, החשבון שלי, עגלה, קופה, תשלום הזמנה והזמנה התקבלה."
+
+#: includes/admin/class-module-specs.php:269
+msgid "Never record users with these roles"
+msgstr "לא להקליט אף פעם משתמשים עם התפקידים האלה"
+
+#: includes/admin/class-module-specs.php:270
+msgid "Logged-in users holding any of these roles are not recorded."
+msgstr "משתמשים מחוברים שיש להם אחד מהתפקידים האלה אינם מוקלטים."
+
+#: includes/admin/class-module-specs.php:275
+msgid "Longest recording"
+msgstr "משך הקלטה מרבי"
+
+#: includes/admin/class-module-specs.php:276
+msgid "minutes"
+msgstr "דקות"
+
+#: includes/admin/class-module-specs.php:283
+msgid "Largest recording"
+msgstr "גודל הקלטה מרבי"
+
+#: includes/admin/class-module-specs.php:287
+msgid "Uncompressed size after which a session stops recording."
+msgstr "גודל לא דחוס שלאחריו הקלטת הסשן נפסקת."
+
+#: includes/admin/class-module-specs.php:300
+msgid "Distributed tracing"
+msgstr "טרייסינג מבוזר"
+
+#: includes/admin/class-module-specs.php:301
+msgid "Records how long WordPress takes to answer requests, and the outbound HTTP calls it makes while doing so, as OpenTelemetry traces in ZipLogger. Requests that already carry a trace context from the browser are joined to it."
+msgstr "מתעד כמה זמן לוקח ל-WordPress לענות לבקשות, ואת קריאות ה-HTTP היוצאות שהוא מבצע בזמן הזה, כטרייסים של OpenTelemetry ב-ZipLogger. בקשות שכבר נושאות הקשר טרייס מהדפדפן מצורפות אליו."
+
+#: includes/admin/class-module-specs.php:302
+msgid "For a sampled request: method, a route template (for example \"single\" or \"/wc/v3/orders/(?P<id>)\"), response status, duration, the WordPress request type (front end, admin, REST, AJAX, cron) and a count of database queries. For outbound calls: host, method, status and duration - never the path or query string. The URL path of your own pages is added only if you switch that on below."
+msgstr "עבור בקשה שנדגמה: מתודה, תבנית נתיב (למשל \"single\" או \"/wc/v3/orders/(?P<id>)\"), סטטוס התגובה, משך, סוג הבקשה ב-WordPress (חזית האתר, ניהול, REST, AJAX, cron) ומספר שאילתות מסד הנתונים. עבור קריאות יוצאות: מארח, מתודה, סטטוס ומשך - אף פעם לא הנתיב או מחרוזת השאילתה. נתיב ה-URL של העמודים שלך מתווסף רק אם מפעילים זאת להלן."
+
+#: includes/admin/class-module-specs.php:303
+msgid "Spans are queued locally and sent by the same background job as logs. The trace header is added to outbound requests only for the hosts you list below, never to other third parties."
+msgstr "הספאנים נשמרים בתור מקומי ונשלחים על ידי אותה משימת רקע ששולחת את הלוגים. כותרת הטרייס מתווספת לבקשות יוצאות רק עבור המארחים שמפורטים להלן, אף פעם לא לצדדים שלישיים אחרים."
+
+#: includes/admin/class-module-specs.php:304
+msgid "Spans share your ZipLogger ingest volume with logs. Sampling controls how many requests produce a trace; the local queue keeps at most half of its capacity for spans."
+msgstr "הספאנים חולקים עם הלוגים את נפח הקליטה שלך ב-ZipLogger. הדגימה קובעת כמה בקשות מייצרות טרייס; התור המקומי שומר לכל היותר מחצית מהקיבולת שלו לספאנים."
+
+#: includes/admin/class-module-specs.php:309
+#: includes/admin/class-settings-page.php:50
+#: includes/admin/tabs/class-privacy.php:38
+msgid "Tracing"
+msgstr "טרייסינג"
+
+#: includes/admin/class-module-specs.php:310
+msgid "Send traces to ZipLogger"
+msgstr "שליחת טרייסים ל-ZipLogger"
+
+#: includes/admin/class-module-specs.php:315
+msgid "Request spans"
+msgstr "ספאנים של בקשות"
+
+#: includes/admin/class-module-specs.php:316
+msgid "One span per sampled WordPress request"
+msgstr "ספאן אחד לכל בקשת WordPress שנדגמה"
+
+#: includes/admin/class-module-specs.php:321
+msgid "Outbound calls"
+msgstr "קריאות יוצאות"
+
+#: includes/admin/class-module-specs.php:322
+msgid "A child span for each outbound wp_remote_*() call in a sampled request"
+msgstr "ספאן צאצא לכל קריאת wp_remote_*() יוצאת בבקשה שנדגמה"
+
+#: includes/admin/class-module-specs.php:331
+msgid "Share of requests that start a new trace. A request that arrives with a trace context follows the caller's sampling decision instead."
+msgstr "שיעור הבקשות שמתחילות טרייס חדש. בקשה שמגיעה עם הקשר טרייס פועלת במקום זאת לפי החלטת הדגימה של הגורם הקורא."
+
+#: includes/admin/class-module-specs.php:336
+msgid "Send trace headers to"
+msgstr "שליחת כותרות טרייס אל"
+
+#: includes/admin/class-module-specs.php:338
+msgid "Host names (one per line) that receive a W3C traceparent header on outbound requests. Empty means none. Only traceparent is sent, never baggage or cookies."
+msgstr "שמות מארחים (אחד בכל שורה) שמקבלים כותרת W3C traceparent בבקשות יוצאות. ריק פירושו אף אחד. נשלחת רק traceparent, אף פעם לא baggage או עוגיות."
+
+#: includes/admin/class-module-specs.php:343
+msgid "Service name"
+msgstr "שם השירות"
+
+#: includes/admin/class-module-specs.php:345
+msgid "How this site appears in ZipLogger traces. Defaults to the site label."
+msgstr "האופן שבו האתר הזה מופיע בטרייסים ב-ZipLogger. ברירת המחדל היא תווית האתר."
+
+#: includes/admin/class-module-specs.php:350
+msgid "URL path"
+msgstr "נתיב URL"
+
+#: includes/admin/class-module-specs.php:351
+msgid "Also record the request path (no query string)"
+msgstr "תיעוד גם של נתיב הבקשה (ללא מחרוזת שאילתה)"
+
+#: includes/admin/class-module-specs.php:352
+msgid "Paths can contain personal data such as member slugs. Off by default; the route template is always recorded."
+msgstr "נתיבים עלולים להכיל מידע אישי, כמו slugs של חברים. כבוי כברירת מחדל; תבנית הנתיב מתועדת תמיד."
+
+#: includes/admin/class-module-specs.php:357
+msgid "Database query count"
+msgstr "מספר שאילתות מסד הנתונים"
+
+#: includes/admin/class-module-specs.php:358
+msgid "Record how many queries WordPress ran (free: read from the database class, nothing is measured)"
+msgstr "תיעוד מספר השאילתות ש-WordPress הריץ (ללא עלות: נקרא ממחלקת מסד הנתונים, שום דבר לא נמדד)"
+
+#: includes/admin/class-module-specs.php:363
+msgid "Database timing (experimental)"
+msgstr "תזמון מסד הנתונים (ניסיוני)"
+
+#: includes/admin/class-module-specs.php:364
+msgid "On sampled requests only, also measure total query time"
+msgstr "בבקשות שנדגמו בלבד, מדידה גם של זמן השאילתות הכולל"
+
+#: includes/admin/class-module-specs.php:365
+msgid "Uses WordPress's query log on sampled requests, which has a real cost: it keeps every query in memory. Covers queries made through $wpdb after this plugin loads; earlier queries and direct database connections are not covered. Query text is never recorded."
+msgstr "משתמש בלוג השאילתות של WordPress בבקשות שנדגמו, ויש לכך עלות ממשית: הוא שומר כל שאילתה בזיכרון. מכסה שאילתות שבוצעו דרך $wpdb לאחר שהתוסף הזה נטען; שאילתות מוקדמות יותר וחיבורים ישירים למסד הנתונים אינם מכוסים. טקסט השאילתה אף פעם אינו מתועד."
+
+#: includes/admin/class-module-specs.php:370
+msgid "Browser to server"
+msgstr "מהדפדפן לשרת"
+
+#: includes/admin/class-module-specs.php:371
+msgid "Trace this site's own fetch/XHR calls in the browser and link them to the server request"
+msgstr "טרייסינג של קריאות fetch/XHR של האתר עצמו בדפדפן וקישורן לבקשת השרת"
+
+#: includes/admin/class-module-specs.php:372
+msgid "Adds a traceparent header to same-site requests (WordPress AJAX, REST, WooCommerce Store API). Spans are sent from the browser with the browser key. Page-load requests are not linked, because pages may be cached and must not contain a trace id."
+msgstr "מוסיף כותרת traceparent לבקשות לאותו אתר (WordPress AJAX, REST, WooCommerce Store API). הספאנים נשלחים מהדפדפן עם מפתח הדפדפן. בקשות טעינת עמוד אינן מקושרות, כי עמודים עשויים להישמר במטמון ואסור שיכילו מזהה טרייס."
+
+#: includes/admin/class-module-specs.php:377
+msgid "Skip wp-admin"
+msgstr "דילוג על wp-admin"
+
+#: includes/admin/class-module-specs.php:378
+msgid "Do not trace wp-admin screens, the admin heartbeat, or AJAX and REST calls made from wp-admin"
+msgstr "ללא טרייסינג של מסכי wp-admin, של ה-heartbeat של הניהול ושל קריאות AJAX ו-REST שנעשות מתוך wp-admin"
+
+#: includes/admin/class-module-specs.php:379
+msgid "On by default: admin traffic is mostly background polling that fills the trace list and uses ingest volume. Errors in wp-admin are still logged by the Server logs module. This plugin's own dashboard requests are never traced."
+msgstr "מופעל כברירת מחדל: תעבורת הניהול היא בעיקר תשאול ברקע שממלא את רשימת הטרייסים וצורך נפח קליטה. שגיאות ב-wp-admin עדיין נרשמות על ידי המודול \"לוגי שרת\". בקשות לוח הבקרה של התוסף הזה עצמו אף פעם אינן עוברות טרייסינג."
+
+#: includes/admin/class-module-specs.php:384
+msgid "Slow SQL queries"
+msgstr "שאילתות SQL איטיות"
+
+#: includes/admin/class-module-specs.php:385
+msgid "Reports database queries slower than the threshold, and query patterns a single request repeats many times (often an N+1 problem), as database spans of the request. They appear in ZipLogger under APM, Queries, with the plugin or theme that ran them. Requests with something to report are always sent, whatever the sampling above; wp-admin requests too, so slow order screens show up."
+msgstr "מדווח על שאילתות מסד נתונים שאיטיות מהסף, ועל תבניות שאילתה שבקשה אחת חוזרת עליהן פעמים רבות (לעיתים קרובות בעיית N+1), כספאנים של מסד נתונים בתוך הבקשה. הן מופיעות ב-ZipLogger תחת APM, Queries, יחד עם התוסף או ערכת העיצוב שהריצו אותן. בקשות שיש בהן משהו לדווח נשלחות תמיד, ללא קשר לדגימה שלמעלה; גם בקשות wp-admin, כדי שמסכי הזמנות איטיים יופיעו."
+
+#: includes/admin/class-module-specs.php:391
+msgid "Slow query monitoring"
+msgstr "ניטור שאילתות איטיות"
+
+#: includes/admin/class-module-specs.php:392
+msgid "Report slow queries and repeated query patterns"
+msgstr "דיווח על שאילתות איטיות ועל תבניות שאילתה חוזרות"
+
+#: includes/admin/class-module-specs.php:393
+msgid "Measuring needs WordPress's query log (SAVEQUERIES). If your site does not define it, the plugin turns it on for the requests it observes and keeps its memory flat. Cost: a few milliseconds on pages with hundreds of queries; see the plugin documentation for measurements."
+msgstr "המדידה דורשת את לוג השאילתות של WordPress (SAVEQUERIES). אם האתר שלך לא מגדיר אותו, התוסף מפעיל אותו עבור הבקשות שהוא בוחן ושומר על צריכת זיכרון קבועה. עלות: כמה אלפיות שנייה בעמודים עם מאות שאילתות; מדידות מפורטות בתיעוד התוסף."
+
+#: includes/admin/class-module-specs.php:398
+msgid "Slow query threshold"
+msgstr "סף לשאילתה איטית"
+
+#: includes/admin/class-module-specs.php:403
+msgid "Queries at least this slow are reported one by one, with their real duration. Default 500 ms."
+msgstr "שאילתות שאיטיות לפחות כך מדווחות אחת אחת, עם משך הזמן האמיתי שלהן. ברירת מחדל 500 ms."
+
+#: includes/admin/class-module-specs.php:408
+msgid "Very slow query threshold"
+msgstr "סף לשאילתה איטית מאוד"
+
+#: includes/admin/class-module-specs.php:413
+msgid "Slow queries at least this slow are marked as very slow. Default 1,000 ms; never lower than the slow threshold."
+msgstr "שאילתות איטיות שאיטיות לפחות כך מסומנות כאיטיות מאוד. ברירת מחדל 1,000 ms; אף פעם לא נמוך מסף השאילתה האיטית."
+
+#: includes/admin/class-module-specs.php:418
+msgid "Maximum captured queries"
+msgstr "מספר מרבי של שאילתות שנלכדות"
+
+#: includes/admin/class-module-specs.php:421
+msgid "Slow queries reported per request. Beyond it they are still counted in the request's totals and patterns, not sent one by one. Default 50."
+msgstr "שאילתות איטיות שמדווחות לכל בקשה. מעבר למספר זה הן עדיין נספרות בסיכומים ובתבניות של הבקשה, אך לא נשלחות אחת אחת. ברירת מחדל 50."
+
+#: includes/admin/class-module-specs.php:426
+msgid "Repeated pattern"
+msgstr "תבנית חוזרת"
+
+#: includes/admin/class-module-specs.php:427
+msgid "executions"
+msgstr "הרצות"
+
+#: includes/admin/class-module-specs.php:430
+msgid "A query shape run at least this many times in one request, taking at least 20 ms together, is reported once, with its count and total time. ZipLogger flags a potential N+1 only when the repeats also cost real time. Default 10."
+msgstr "צורת שאילתה שרצה לפחות מספר פעמים זה בבקשה אחת, ולוקחת יחד לפחות 20 ms, מדווחת פעם אחת, עם מספר ההרצות והזמן הכולל. ZipLogger מסמן N+1 אפשרי רק כאשר החזרות גם עולות זמן ממשי. ברירת מחדל 10."
+
+#: includes/admin/class-module-specs.php:435
+msgid "Requests observed"
+msgstr "בקשות שנבחנות"
+
+#: includes/admin/class-module-specs.php:439
+msgid "Share of requests whose queries are timed. 100 observes every request; lower it on very busy sites to reduce the overhead."
+msgstr "שיעור הבקשות שהשאילתות שלהן מתוזמנות. 100 בוחן כל בקשה; באתרים עמוסים מאוד כדאי להוריד ערך זה כדי להפחית את התקורה."
+
+#: includes/admin/class-module-specs.php:455
+msgid "Full: statements are sent as your site ran them (up to 8 KB), including the values in them. Set by an administrator of your ZipLogger workspace, who acknowledged that statements can contain personal data. Query parameters are never sent."
+msgstr "מלא: משפטי SQL נשלחים כפי שהאתר שלך הריץ אותם (עד 8 KB), כולל הערכים שבהם. נקבע על ידי מנהל של סביבת העבודה שלך ב-ZipLogger, שאישר שמשפטים עלולים להכיל מידע אישי. פרמטרים של שאילתות אף פעם לא נשלחים."
+
+#: includes/admin/class-module-specs.php:458
+msgid "Normalized: every value in a statement (numbers, strings, lists) is replaced with ? on this site before anything is sent, and ZipLogger normalizes again on its side. Statements that cannot be normalized with certainty are not sent at all."
+msgstr "מנורמל: כל ערך במשפט (מספרים, מחרוזות, רשימות) מוחלף ב-? באתר הזה לפני שנשלח משהו, ו-ZipLogger מנרמל שוב בצד שלו. משפטים שלא ניתן לנרמל בוודאות אינם נשלחים כלל."
+
+#: includes/admin/class-module-specs.php:461
+msgid "Off: ZipLogger keeps no SQL text. The plugin sends the normalized shape (no values) only so ZipLogger can group identical queries; ZipLogger keeps a one-way fingerprint, the operation and the table name, and discards the text."
+msgstr "כבוי: ZipLogger לא שומר טקסט SQL. התוסף שולח את הצורה המנורמלת (ללא ערכים) רק כדי ש-ZipLogger יוכל לקבץ שאילתות זהות; ZipLogger שומר טביעת אצבע חד-כיוונית, את סוג הפעולה ואת שם הטבלה, ומשליך את הטקסט."
+
+#: includes/admin/class-module-specs.php:464
+msgid "Not reported yet (ZipLogger reports it on the first trace delivery). Until then the plugin behaves as Off: no values leave the site."
+msgstr "עדיין לא דווח (ZipLogger מדווח על כך במסירת הטרייס הראשונה). עד אז התוסף מתנהג כמו במצב כבוי: שום ערך לא יוצא מהאתר."
+
+#. translators: %s: date and time.
+#: includes/admin/class-module-specs.php:468
+#, php-format
+msgid "(reported %s)"
+msgstr "(דווח ב-%s)"
+
+#: includes/admin/class-module-specs.php:472
+msgid "Not possible: this site defines SAVEQUERIES as false (usually in wp-config.php), so WordPress does not time queries. Remove that line to use slow query monitoring."
+msgstr "לא אפשרי: האתר הזה מגדיר את SAVEQUERIES כ-false (בדרך כלל ב-wp-config.php), ולכן WordPress לא מתזמן שאילתות. יש להסיר את השורה הזו כדי להשתמש בניטור שאילתות איטיות."
+
+#: includes/admin/class-module-specs.php:475
+msgid "This site already defines SAVEQUERIES as true (usually for debugging), so WordPress keeps every query in memory; the plugin reads the timings and leaves the log alone."
+msgstr "האתר הזה כבר מגדיר את SAVEQUERIES כ-true (בדרך כלל לצורך ניפוי באגים), ולכן WordPress שומר כל שאילתה בזיכרון; התוסף קורא את התזמונים ולא נוגע בלוג."
+
+#: includes/admin/class-module-specs.php:478
+msgid "Available: the plugin turns WordPress's query log on for the requests it observes and empties it as it goes."
+msgstr "זמין: התוסף מפעיל את לוג השאילתות של WordPress עבור הבקשות שהוא בוחן ומרוקן אותו תוך כדי."
+
+#: includes/admin/class-module-specs.php:481
+msgid "SQL text in ZipLogger"
+msgstr "טקסט SQL ב-ZipLogger"
+
+#: includes/admin/class-module-specs.php:482
+msgid "Query timing"
+msgstr "תזמון שאילתות"
+
+#: includes/admin/class-module-specs.php:483
+msgid "Change what is kept"
+msgstr "שינוי מה שנשמר"
+
+#: includes/admin/class-module-specs.php:483
+msgid "In ZipLogger: Settings, Data, SQL text in traces (workspace administrators only). This plugin cannot keep more than that setting allows."
+msgstr "ב-ZipLogger: Settings, Data, SQL text in traces (למנהלי סביבת העבודה בלבד). התוסף הזה לא יכול לשמור יותר ממה שההגדרה הזו מאפשרת."
+
+#: includes/admin/class-module-specs.php:494
+#: includes/admin/class-settings-page.php:51
+#: includes/admin/tabs/class-privacy.php:39
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: includes/admin/class-module-specs.php:495
+msgid "Tracks the shopping journey and the business outcomes that matter. Interactions (product views, cart changes, checkout) come from the browser; order, payment and refund outcomes come from your server, so they keep working when analytics scripts are blocked."
+msgstr "עוקב אחר מסע הקנייה ואחר התוצאות העסקיות החשובות. אינטראקציות (צפיות במוצרים, שינויים בעגלה, קופה) מגיעות מהדפדפן; תוצאות של הזמנות, תשלומים והחזרים מגיעות מהשרת שלך, כך שהן ממשיכות לפעול גם כאשר סקריפטים של אנליטיקה חסומים."
+
+#: includes/admin/class-module-specs.php:496
+msgid "Currency, amounts (in the currency's smallest unit), quantities and product ids or SKUs (your choice), plus an opaque order reference - a keyed hash, never the order number, order key or order id. Never sent: names, addresses, email addresses, phone numbers, order notes, payment details or custom order fields."
+msgstr "מטבע, סכומים (ביחידה הקטנה ביותר של המטבע), כמויות ומזהי מוצר או מק״טים (לבחירתך), וכן הפניה אטומה להזמנה - גיבוב עם מפתח, אף פעם לא מספר ההזמנה, מפתח ההזמנה או מזהה ההזמנה. לעולם לא נשלחים: שמות, כתובות, כתובות אימייל, מספרי טלפון, הערות להזמנה, פרטי תשלום או שדות הזמנה מותאמים אישית."
+
+#: includes/admin/class-module-specs.php:497
+msgid "Server events are queued locally and sent by the background job. Browser events are sent by the analytics script, subject to your consent settings."
+msgstr "אירועי שרת נשמרים בתור מקומי ונשלחים על ידי משימת הרקע. אירועי דפדפן נשלחים על ידי סקריפט האנליטיקה, בכפוף להגדרות ההסכמה שלך."
+
+#: includes/admin/class-module-specs.php:498
+msgid "Each event counts toward your ZipLogger event allowance. Every event has a deterministic id, so repeated hooks, retries and page reloads never create duplicates."
+msgstr "כל אירוע נספר במסגרת מכסת האירועים שלך ב-ZipLogger. לכל אירוע יש מזהה דטרמיניסטי, כך ש-hooks שמופעלים שוב, ניסיונות חוזרים וטעינות מחדש של עמודים אף פעם לא יוצרים כפילויות."
+
+#: includes/admin/class-module-specs.php:503
+msgid "WooCommerce events"
+msgstr "אירועי WooCommerce"
+
+#: includes/admin/class-module-specs.php:504
+msgid "Send WooCommerce events to ZipLogger"
+msgstr "שליחת אירועי WooCommerce ל-ZipLogger"
+
+#: includes/admin/class-module-specs.php:509
+msgid "Product views"
+msgstr "צפיות במוצרים"
+
+#: includes/admin/class-module-specs.php:510
+msgid "A product page was viewed (browser)"
+msgstr "נצפה עמוד מוצר (דפדפן)"
+
+#: includes/admin/class-module-specs.php:515
+msgid "Cart"
+msgstr "עגלה"
+
+#: includes/admin/class-module-specs.php:516
+msgid "Product added to or removed from the cart (browser)"
+msgstr "מוצר נוסף לעגלה או הוסר ממנה (דפדפן)"
+
+#: includes/admin/class-module-specs.php:521
+msgid "Checkout"
+msgstr "קופה"
+
+#: includes/admin/class-module-specs.php:522
+msgid "Checkout started (browser)"
+msgstr "התחלת תהליך הקופה (דפדפן)"
+
+#: includes/admin/class-module-specs.php:527
+msgid "Orders"
+msgstr "הזמנות"
+
+#: includes/admin/class-module-specs.php:528
+msgid "An order was created (server)"
+msgstr "נוצרה הזמנה (שרת)"
+
+#: includes/admin/class-module-specs.php:533
+msgid "Payments"
+msgstr "תשלומים"
+
+#: includes/admin/class-module-specs.php:534
+msgid "A payment was confirmed, or failed (server; the thank-you page is never treated as proof of payment)"
+msgstr "תשלום אושר, או נכשל (שרת; עמוד התודה אף פעם אינו נחשב כהוכחת תשלום)"
+
+#: includes/admin/class-module-specs.php:539
+msgid "Order status"
+msgstr "סטטוס הזמנה"
+
+#: includes/admin/class-module-specs.php:540
+msgid "An order changed status (server)"
+msgstr "הזמנה שינתה סטטוס (שרת)"
+
+#: includes/admin/class-module-specs.php:545
+#: includes/admin/tabs/class-module.php:98
+#: includes/admin/tabs/class-module.php:143
+msgid "Refunds"
+msgstr "החזרים"
+
+#: includes/admin/class-module-specs.php:546
+msgid "An order was refunded, in full or in part (server)"
+msgstr "בוצע החזר להזמנה, מלא או חלקי (שרת)"
+
+#: includes/admin/class-module-specs.php:551
+msgid "Product identifier"
+msgstr "זיהוי מוצר"
+
+#: includes/admin/class-module-specs.php:553
+msgid "Product id"
+msgstr "מזהה מוצר"
+
+#: includes/admin/class-module-specs.php:554
+msgid "SKU"
+msgstr "מק״ט"
+
+#: includes/admin/class-module-specs.php:555
+msgid "None (quantities and amounts only)"
+msgstr "ללא (כמויות וסכומים בלבד)"
+
+#: includes/admin/class-module-specs.php:557
+msgid "What identifies a product in events. SKUs are sent as-is, so use ids if your SKUs contain anything private."
+msgstr "מה מזהה מוצר באירועים. מק״טים נשלחים כפי שהם, לכן כדאי להשתמש במזהים אם המק״טים שלך מכילים משהו פרטי."
+
+#: includes/admin/class-module-specs.php:562
+msgid "Line items"
+msgstr "פריטי הזמנה"
+
+#: includes/admin/class-module-specs.php:563
+msgid "Include a short list of items (identifier, quantity, price) in order and refund events"
+msgstr "הכללת רשימה קצרה של פריטים (מזהה, כמות, מחיר) באירועי הזמנה והחזר"
+
+#: includes/admin/class-settings-page.php:44
+msgid "Overview"
+msgstr "סקירה כללית"
+
+#: includes/admin/class-settings-page.php:45
+msgid "Connection"
+msgstr "חיבור"
+
+#: includes/admin/class-settings-page.php:46
+#: includes/admin/tabs/class-logs.php:29
+#: includes/admin/tabs/class-privacy.php:34
+msgid "Server logs"
+msgstr "לוגי שרת"
+
+#: includes/admin/class-settings-page.php:48
+#: includes/admin/tabs/class-privacy.php:36
+msgid "Analytics"
+msgstr "אנליטיקה"
+
+#: includes/admin/class-settings-page.php:52
+msgid "Privacy and consent"
+msgstr "פרטיות והסכמה"
+
+#: includes/admin/class-settings-page.php:53
+#: includes/admin/tabs/class-diagnostics.php:38
+msgid "Diagnostics"
+msgstr "אבחון"
+
+#: includes/admin/class-settings-page.php:88
+msgid "Documentation"
+msgstr "תיעוד"
+
+#: includes/admin/class-settings-page.php:89
+msgid "Demo shop"
+msgstr "חנות הדגמה"
+
+#: includes/admin/class-settings-page.php:129
+msgid "Settings"
+msgstr "הגדרות"
+
+#: includes/admin/class-settings-page.php:156
+msgid "Sorry, you are not allowed to manage ZipLogger."
+msgstr "מצטערים, אין לך הרשאה לנהל את ZipLogger."
+
+#: includes/admin/class-settings-page.php:200
+msgid "Collection is on, but there is no server API key yet, so nothing can be delivered. Events wait in the local queue."
+msgstr "האיסוף מופעל, אך עדיין אין מפתח API של השרת, ולכן לא ניתן למסור דבר. האירועים ממתינים בתור המקומי."
+
+#. translators: 1: module name, 2: what is missing.
+#: includes/admin/class-settings-page.php:236
+#, php-format
+msgid "%1$s was not switched on: %2$s"
+msgstr "%1$s לא הופעל: %2$s"
+
+#: includes/admin/class-settings-page.php:244
+msgid "Unknown settings section."
+msgstr "אזור הגדרות לא ידוע."
+
+#: includes/admin/class-settings-page.php:252
+#: includes/admin/class-settings-page.php:362
+#: includes/admin/class-settings-page.php:364
+msgid "Settings saved."
+msgstr "ההגדרות נשמרו."
+
+#: includes/admin/class-settings-page.php:270
+msgid "add a browser API key on the Connection tab first."
+msgstr "יש להוסיף קודם מפתח API של הדפדפן בלשונית החיבור."
+
+#: includes/admin/class-settings-page.php:273
+#: includes/admin/class-settings-page.php:283
+msgid "add a server API key on the Connection tab first."
+msgstr "יש להוסיף קודם מפתח API של השרת בלשונית החיבור."
+
+#: includes/admin/class-settings-page.php:276
+msgid "browser-to-server tracing needs a browser API key."
+msgstr "טרייסינג מהדפדפן לשרת דורש מפתח API של הדפדפן."
+
+#: includes/admin/class-settings-page.php:280
+#: includes/class-modules.php:76
+msgid "WooCommerce is not active on this site."
+msgstr "WooCommerce אינו פעיל באתר הזה."
+
+#. translators: %s: server, browser or read.
+#: includes/admin/class-settings-page.php:314
+#, php-format
+msgid "The saved %s key was removed."
+msgstr "מפתח ה%s השמור הוסר."
+
+#. translators: %s: server, browser or read.
+#: includes/admin/class-settings-page.php:322
+#, php-format
+msgid "The %s key was saved."
+msgstr "מפתח ה%s נשמר."
+
+#: includes/admin/class-settings-page.php:324
+msgid "ZipLogger keys normally start with \"zk_\". If sending fails, check that you copied the right key."
+msgstr "מפתחות ZipLogger מתחילים בדרך כלל ב-\"zk_\". אם השליחה נכשלת, יש לוודא שהועתק המפתח הנכון."
+
+#. translators: %d: number of events.
+#: includes/admin/class-settings-page.php:346
+#, php-format
+msgid "%d queued item collected for the previous destination will now be sent to the new one, as you chose."
+msgid_plural "%d queued items collected for the previous destination will now be sent to the new one, as you chose."
+msgstr[0] "%d פריט בתור שנאסף עבור היעד הקודם יישלח כעת ליעד החדש, בהתאם לבחירתך."
+msgstr[1] "%d פריטים בתור שנאספו עבור היעד הקודם יישלחו כעת ליעד החדש, בהתאם לבחירתך."
+
+#. translators: %d: number of events.
+#: includes/admin/class-settings-page.php:351
+#, php-format
+msgid "%d queued item collected for the previous destination was discarded, as you chose."
+msgid_plural "%d queued items collected for the previous destination were discarded, as you chose."
+msgstr[0] "%d פריט בתור שנאסף עבור היעד הקודם נמחק, בהתאם לבחירתך."
+msgstr[1] "%d פריטים בתור שנאספו עבור היעד הקודם נמחקו, בהתאם לבחירתך."
+
+#. translators: %d: number of events.
+#: includes/admin/class-settings-page.php:354
+#, php-format
+msgid "%d queued item was collected for the previous key or endpoint. It is HELD, not sent, because the new key may belong to a different workspace. Choose what to do with it on the Connection tab."
+msgid_plural "%d queued items were collected for the previous key or endpoint. They are HELD, not sent, because the new key may belong to a different workspace. Choose what to do with them on the Connection tab."
+msgstr[0] "%d פריט בתור נאסף עבור המפתח או נקודת הקצה הקודמים. הוא מעוכב ולא נשלח, כי המפתח החדש עשוי להיות שייך לסביבת עבודה אחרת. אפשר לבחור מה לעשות בו בלשונית החיבור."
+msgstr[1] "%d פריטים בתור נאספו עבור המפתח או נקודת הקצה הקודמים. הם מעוכבים ולא נשלחים, כי המפתח החדש עשוי להיות שייך לסביבת עבודה אחרת. אפשר לבחור מה לעשות בהם בלשונית החיבור."
+
+#: includes/admin/class-settings-page.php:382
+msgid "Add a server API key first."
+msgstr "יש להוסיף קודם מפתח API של השרת."
+
+#. translators: %d: number of events.
+#: includes/admin/class-settings-page.php:386
+#, php-format
+msgid "%d held item will now be sent to the current destination."
+msgid_plural "%d held items will now be sent to the current destination."
+msgstr[0] "%d פריט מעוכב יישלח כעת ליעד הנוכחי."
+msgstr[1] "%d פריטים מעוכבים יישלחו כעת ליעד הנוכחי."
+
+#. translators: %d: number of events.
+#: includes/admin/class-settings-page.php:392
+#, php-format
+msgid "%d held item was discarded."
+msgid_plural "%d held items were discarded."
+msgstr[0] "%d פריט מעוכב נמחק."
+msgstr[1] "%d פריטים מעוכבים נמחקו."
+
+#. translators: 1: HTTP status code, 2: number of events accepted.
+#: includes/admin/class-settings-page.php:415
+#, php-format
+msgid "ZipLogger accepted the test event (HTTP %1$d, %2$d event). \"Accepted\" means it was received and queued for indexing; it can take a short while to appear in Search."
+msgid_plural "ZipLogger accepted the test event (HTTP %1$d, %2$d events). \"Accepted\" means it was received and queued for indexing; it can take a short while to appear in Search."
+msgstr[0] "ZipLogger קיבל את אירוע הבדיקה (HTTP %1$d, %2$d אירוע). \"התקבל\" פירושו שהאירוע נקלט והוכנס לתור לאינדוקס; ייתכן שיחלוף זמן קצר עד שיופיע ב-Search."
+msgstr[1] "ZipLogger קיבל את אירוע הבדיקה (HTTP %1$d, %2$d אירועים). \"התקבל\" פירושו שהאירוע נקלט והוכנס לתור לאינדוקס; ייתכן שיחלוף זמן קצר עד שיופיע ב-Search."
+
+#: includes/admin/class-settings-page.php:455
+#, php-format
+msgid "The read key works. It belongs to the workspace \"%s\"."
+msgstr "מפתח הקריאה פועל. הוא שייך לסביבת העבודה \"%s\"."
+
+#: includes/admin/class-settings-page.php:456
+msgid "The read key works."
+msgstr "מפתח הקריאה פועל."
+
+#: includes/admin/class-settings-page.php:489
+msgid "Server collection is switched off, so queued items are not being delivered. Turn it on to send them."
+msgstr "איסוף השרת כבוי, ולכן פריטים בתור אינם נמסרים. יש להפעיל אותו כדי לשלוח אותם."
+
+#. translators: 1: items delivered, 2: items still waiting.
+#: includes/admin/class-settings-page.php:497
+#, php-format
+msgid "Delivered %1$d items. %2$d still waiting."
+msgstr "נמסרו %1$d פריטים. %2$d עדיין ממתינים."
+
+#. translators: %s: error detail
+#: includes/admin/class-settings-page.php:500
+#, php-format
+msgid "Last error: %s"
+msgstr "השגיאה האחרונה: %s"
+
+#. translators: %d: number of items.
+#: includes/admin/class-settings-page.php:523
+#, php-format
+msgid "Cleared %d queued item."
+msgid_plural "Cleared %d queued items."
+msgstr[0] "נוקה %d פריט מהתור."
+msgstr[1] "נוקו %d פריטים מהתור."
+
+#: includes/admin/class-settings-page.php:580
+msgid "Sorry, you are not allowed to access this page."
+msgstr "מצטערים, אין לך הרשאה לגשת לעמוד זה."
+
+#: includes/admin/class-settings-page.php:599
+msgid "ZipLogger sections"
+msgstr "אזורי ZipLogger"
+
+#. translators: 1: date and time, 2: how long ago.
+#: includes/admin/class-settings-page.php:694
+#, php-format
+msgid "%1$s (%2$s ago)"
+msgstr "%1$s (לפני %2$s)"
+
+#: includes/admin/tabs/class-common.php:30
+msgid "Server collection is off"
+msgstr "איסוף השרת כבוי"
+
+#: includes/admin/tabs/class-common.php:30
+msgid "Nothing from your server is being collected or sent. Add a server API key, then switch server collection on (Server logs tab). Browser and other modules have their own switches."
+msgstr "שום דבר מהשרת שלך לא נאסף או נשלח. יש להוסיף מפתח API של השרת ואז להפעיל את איסוף השרת (לשונית \"לוגי שרת\"). לדפדפן ולמודולים האחרים יש מתגים משלהם."
+
+#: includes/admin/tabs/class-common.php:31
+msgid "Needs a server API key"
+msgstr "נדרש מפתח API של השרת"
+
+#: includes/admin/tabs/class-common.php:31
+msgid "Server collection is on, but events cannot be delivered until a server API key is set. They wait in the local queue."
+msgstr "איסוף השרת מופעל, אך לא ניתן למסור אירועים עד שיוגדר מפתח API של השרת. הם ממתינים בתור המקומי."
+
+#: includes/admin/tabs/class-common.php:32
+msgid "Ready"
+msgstr "מוכן"
+
+#: includes/admin/tabs/class-common.php:32
+msgid "Server collection is on. Use \"Send test event\" to confirm ZipLogger accepts events from this site."
+msgstr "איסוף השרת מופעל. אפשר להשתמש ב\"שליחת אירוע בדיקה\" כדי לוודא ש-ZipLogger מקבל אירועים מהאתר הזה."
+
+#: includes/admin/tabs/class-common.php:33
+msgid "Delivering normally"
+msgstr "המסירה תקינה"
+
+#: includes/admin/tabs/class-common.php:33
+msgid "Events are reaching ZipLogger."
+msgstr "האירועים מגיעים ל-ZipLogger."
+
+#: includes/admin/tabs/class-common.php:34
+msgid "Events are waiting to be sent"
+msgstr "אירועים ממתינים לשליחה"
+
+#: includes/admin/tabs/class-common.php:34
+msgid "Delivery runs in the background shortly after events are queued."
+msgstr "המסירה מתבצעת ברקע זמן קצר לאחר שאירועים נכנסים לתור."
+
+#: includes/admin/tabs/class-common.php:35
+msgid "Delivery is failing - retrying"
+msgstr "המסירה נכשלת - מתבצעים ניסיונות חוזרים"
+
+#: includes/admin/tabs/class-common.php:35
+msgid "The last attempt failed. Events are kept and retried with increasing delays."
+msgstr "הניסיון האחרון נכשל. האירועים נשמרים ונשלחים שוב במרווחים הולכים וגדלים."
+
+#: includes/admin/tabs/class-common.php:36
+msgid "Delivery is paused"
+msgstr "המסירה מושהית"
+
+#: includes/admin/tabs/class-common.php:36
+msgid "ZipLogger did not accept this site's credentials or endpoint. Events are kept while you fix it; saving the connection settings or sending a test event retries at once."
+msgstr "ZipLogger לא קיבל את פרטי ההתחברות או את נקודת הקצה של האתר הזה. האירועים נשמרים עד לתיקון; שמירת הגדרות החיבור או שליחת אירוע בדיקה מנסות שוב מיד."
+
+#: includes/admin/tabs/class-common.php:37
+msgid "Queued data is on hold"
+msgstr "הנתונים בתור מעוכבים"
+
+#: includes/admin/tabs/class-common.php:37
+msgid "The API key or endpoint changed while events were waiting. They will not be sent to the new destination until you decide (Connection tab)."
+msgstr "מפתח ה-API או נקודת הקצה השתנו בזמן שאירועים המתינו. הם לא יישלחו ליעד החדש עד שתתקבל החלטה (לשונית החיבור)."
+
+#: includes/admin/tabs/class-common.php:38
+msgid "The delivery worker is overdue"
+msgstr "תהליך הרקע של המסירה מאחר לרוץ"
+
+#: includes/admin/tabs/class-common.php:38
+msgid "Events are due to be sent but the background job has not run. See the worker status below."
+msgstr "הגיע הזמן לשלוח אירועים, אך משימת הרקע לא רצה. ראו את סטטוס תהליך הרקע שלהלן."
+
+#: includes/admin/tabs/class-common.php:39
+msgid "Database tables are missing"
+msgstr "טבלאות מסד הנתונים חסרות"
+
+#: includes/admin/tabs/class-common.php:39
+msgid "Deactivate and reactivate the plugin to recreate them."
+msgstr "יש להשבית את התוסף ולהפעיל אותו מחדש כדי ליצור אותן מחדש."
+
+#: includes/admin/tabs/class-common.php:61
+#: includes/admin/tabs/class-common.php:62
+msgid "Delivery by signal"
+msgstr "מסירה לפי סוג נתונים"
+
+#: includes/admin/tabs/class-common.php:63
+msgid "Signal"
+msgstr "סוג נתונים"
+
+#: includes/admin/tabs/class-common.php:63
+msgid "Waiting"
+msgstr "ממתינים"
+
+#: includes/admin/tabs/class-common.php:63
+msgid "Delivered"
+msgstr "נמסרו"
+
+#: includes/admin/tabs/class-common.php:63
+msgid "Last success"
+msgstr "הצלחה אחרונה"
+
+#: includes/admin/tabs/class-common.php:63
+msgid "Dropped"
+msgstr "הושמטו"
+
+#: includes/admin/tabs/class-common.php:63
+msgid "Last error"
+msgstr "שגיאה אחרונה"
+
+#. translators: %s: number
+#: includes/admin/tabs/class-common.php:84
+#, php-format
+msgid "(%s refused by ZipLogger validation)"
+msgstr "(%s נדחו בבדיקת התקינות של ZipLogger)"
+
+#. translators: %s: number
+#: includes/admin/tabs/class-common.php:85
+#, php-format
+msgid "(%s not stored: dropped by a rule in your ZipLogger workspace)"
+msgstr "(%s לא נשמרו: הושמטו על ידי כלל בסביבת העבודה שלך ב-ZipLogger)"
+
+#. translators: %s: number
+#: includes/admin/tabs/class-common.php:86
+msgid "None yet"
+msgstr "עדיין אין"
+
+#: includes/admin/tabs/class-common.php:88
+msgid "None"
+msgstr "אין"
+
+#: includes/admin/tabs/class-common.php:102
+msgid "WP-Cron is disabled on this site (DISABLE_WP_CRON). Delivery only happens if a system cron runs \"wp cron event run --due-now\" or \"wp ziplogger flush\"."
+msgstr "WP-Cron מושבת באתר הזה (DISABLE_WP_CRON). המסירה מתבצעת רק אם cron של המערכת מריץ \"wp cron event run --due-now\" או \"wp ziplogger flush\"."
+
+#. translators: %s: how late
+#: includes/admin/tabs/class-common.php:107
+#, php-format
+msgid "Overdue by %s. WP-Cron only runs when someone visits the site, so a quiet site can fall behind. A system cron fixes this - see the plugin documentation."
+msgstr "באיחור של %s. WP-Cron רץ רק כאשר מישהו מבקר באתר, ולכן אתר שקט עלול לפגר. cron של המערכת פותר זאת - פרטים בתיעוד התוסף."
+
+#. translators: %s: how long from now
+#: includes/admin/tabs/class-common.php:117
+#, php-format
+msgid "Waiting before the next attempt (about %s)."
+msgstr "ממתין לפני הניסיון הבא (בעוד כ-%s)."
+
+#. translators: %s: how long from now
+#: includes/admin/tabs/class-common.php:121
+#, php-format
+msgid "Next run scheduled in about %s."
+msgstr "ההרצה הבאה מתוזמנת בעוד כ-%s."
+
+#: includes/admin/tabs/class-common.php:121
+msgid "A run is due and will start on the next site visit."
+msgstr "הגיע מועד הרצה, והיא תתחיל בביקור הבא באתר."
+
+#: includes/admin/tabs/class-common.php:123
+msgid "Idle. A run is scheduled automatically when items are queued."
+msgstr "לא פעיל. הרצה מתוזמנת אוטומטית כאשר פריטים נכנסים לתור."
+
+#: includes/admin/tabs/class-common.php:133
+msgid "Queue was full"
+msgstr "התור היה מלא"
+
+#: includes/admin/tabs/class-common.php:134
+msgid "Per-request limit reached"
+msgstr "הושגה המגבלה לבקשה"
+
+#: includes/admin/tabs/class-common.php:135
+msgid "Too large"
+msgstr "גדול מדי"
+
+#: includes/admin/tabs/class-common.php:136
+msgid "Could not be encoded"
+msgstr "לא ניתן היה לקודד"
+
+#: includes/admin/tabs/class-common.php:137
+msgid "Older than the retention window"
+msgstr "ישן יותר מתקופת השמירה"
+
+#: includes/admin/tabs/class-common.php:138
+msgid "Repeatedly failed delivery"
+msgstr "המסירה נכשלה שוב ושוב"
+
+#: includes/admin/tabs/class-common.php:139
+msgid "Rejected by ZipLogger"
+msgstr "נדחה על ידי ZipLogger"
+
+#: includes/admin/tabs/class-common.php:140
+msgid "Cleared by an administrator"
+msgstr "נוקה על ידי מנהל"
+
+#: includes/admin/tabs/class-common.php:141
+msgid "Local database write failed"
+msgstr "הכתיבה למסד הנתונים המקומי נכשלה"
+
+#. translators: %s: number of queued items.
+#: includes/admin/tabs/class-common.php:155
+#, php-format
+msgid "%s queued item is on hold."
+msgid_plural "%s queued items are on hold."
+msgstr[0] "%s פריט בתור מעוכב."
+msgstr[1] "%s פריטים בתור מעוכבים."
+
+#. translators: %s: number of queued items.
+#: includes/admin/tabs/class-common.php:156
+msgid "They were collected for the previous API key or endpoint. A different key can belong to a different workspace, so they are not sent automatically. If the new key belongs to the same workspace (for example you rotated the key), send them; otherwise discard them. They expire on their own after the retention window."
+msgstr "הם נאספו עבור מפתח ה-API או נקודת הקצה הקודמים. מפתח אחר יכול להיות שייך לסביבת עבודה אחרת, ולכן הם לא נשלחים אוטומטית. אם המפתח החדש שייך לאותה סביבת עבודה (למשל, אם המפתח הוחלף במפתח חדש), יש לשלוח אותם; אחרת יש למחוק אותם. תוקפם פג מעצמו בתום תקופת השמירה."
+
+#: includes/admin/tabs/class-common.php:158
+msgid "Send to the current destination"
+msgstr "שליחה ליעד הנוכחי"
+
+#: includes/admin/tabs/class-common.php:159
+msgid "Discard held items"
+msgstr "מחיקת הפריטים המעוכבים"
+
+#: includes/admin/tabs/class-common.php:159
+msgid "Discard the held items? They cannot be recovered."
+msgstr "למחוק את הפריטים המעוכבים? לא ניתן לשחזר אותם."
+
+#: includes/admin/tabs/class-common.php:172
+msgid "Open ZipLogger"
+msgstr "פתיחת ZipLogger"
+
+#: includes/admin/tabs/class-common.php:172
+#: includes/admin/tabs/class-common.php:213
+#: includes/admin/tabs/class-common.php:214
+#: includes/admin/tabs/class-module.php:125
+msgid "(opens in a new tab)"
+msgstr "(נפתח בלשונית חדשה)"
+
+#. translators: %s: the site label, shown in code style.
+#: includes/admin/tabs/class-common.php:175
+#, php-format
+msgid "Then search for events with source %s."
+msgstr "לאחר מכן יש לחפש אירועים עם המקור %s."
+
+#: includes/admin/tabs/class-common.php:189
+msgid "Send test event"
+msgstr "שליחת אירוע בדיקה"
+
+#: includes/admin/tabs/class-common.php:190
+msgid "Deliver queued items now"
+msgstr "מסירת הפריטים שבתור עכשיו"
+
+#: includes/admin/tabs/class-common.php:191
+msgid "Clear queue"
+msgstr "ניקוי התור"
+
+#: includes/admin/tabs/class-common.php:191
+msgid "Delete every queued item that has not been delivered yet? This cannot be undone."
+msgstr "למחוק כל פריט בתור שעדיין לא נמסר? לא ניתן לבטל פעולה זו."
+
+#: includes/admin/tabs/class-common.php:193
+msgid "These actions use the saved settings, so save any changes first. \"Send test event\" works even while collection is off."
+msgstr "פעולות אלה משתמשות בהגדרות השמורות, לכן יש לשמור קודם את כל השינויים. \"שליחת אירוע בדיקה\" פועלת גם כשהאיסוף כבוי."
+
+#. translators: 1: link to the documentation, 2: link to the demo shop.
+#: includes/admin/tabs/class-common.php:212
+#, php-format
+msgid "Setup guide, troubleshooting and answers to common questions: %1$s. To see what each module records in a shop: %2$s."
+msgstr "מדריך התקנה, פתרון בעיות ותשובות לשאלות נפוצות: %1$s. כדי לראות מה כל מודול מתעד בחנות: %2$s."
+
+#: includes/admin/tabs/class-common.php:213
+msgid "ziplogger.dev documentation"
+msgstr "התיעוד ב-ziplogger.dev"
+
+#: includes/admin/tabs/class-common.php:214
+msgid "the demo shop"
+msgstr "חנות ההדגמה"
+
+#: includes/admin/tabs/class-common.php:225
+msgid "Delivery is at-least-once, not exactly-once: a batch retried after a timeout carries the same idempotency key so ZipLogger can recognise it, but a rare duplicate or loss is possible when the site or server dies at the wrong moment. \"Accepted\" means ZipLogger received the event; it can take a short while to be searchable. A log that matches a drop rule you created in ZipLogger (Log processing) is received and then discarded there: it is counted above as not stored."
+msgstr "המסירה מבטיחה \"לפחות פעם אחת\", לא \"בדיוק פעם אחת\": מקבץ שנשלח שוב אחרי פסק זמן נושא את אותו מפתח אידמפוטנטיות, כך ש-ZipLogger יכול לזהות אותו, אך כפילות או אובדן נדירים אפשריים כאשר האתר או השרת קורסים ברגע הלא נכון. \"התקבל\" פירושו ש-ZipLogger קיבל את האירוע; ייתכן שיחלוף זמן קצר עד שניתן יהיה לחפש אותו. לוג שתואם כלל השמטה שיצרת ב-ZipLogger (Log processing) מתקבל שם ואז מושלך: הוא נספר למעלה כלא נשמר."
+
+#: includes/admin/tabs/class-connection.php:44
+msgid "API keys"
+msgstr "מפתחות API"
+
+#: includes/admin/tabs/class-connection.php:45
+msgid "Create keys in ZipLogger under Settings, API keys. Use a separate key for each purpose so each can be revoked on its own. Keys are stored in the database and never shown again; to keep one out of the database entirely, define it in wp-config.php (constant names are shown below) or set it as an environment variable."
+msgstr "יש ליצור מפתחות ב-ZipLogger תחת Settings, API keys. כדאי להשתמש במפתח נפרד לכל מטרה, כך שניתן יהיה לבטל כל אחד בנפרד. המפתחות נשמרים במסד הנתונים ואינם מוצגים שוב; כדי להשאיר מפתח מחוץ למסד הנתונים לגמרי, יש להגדיר אותו ב-wp-config.php (שמות הקבועים מוצגים להלן) או כמשתנה סביבה."
+
+#: includes/admin/tabs/class-connection.php:50
+msgid "Server key"
+msgstr "מפתח שרת"
+
+#: includes/admin/tabs/class-connection.php:51
+msgid "An ingestion key. PHP uses it to send logs, events and traces. It never appears in a web page."
+msgstr "מפתח קליטה. PHP משתמש בו כדי לשלוח לוגים, אירועים וטרייסים. הוא אף פעם לא מופיע בעמוד אינטרנט."
+
+#: includes/admin/tabs/class-connection.php:56
+msgid "Browser key"
+msgstr "מפתח דפדפן"
+
+#: includes/admin/tabs/class-connection.php:57
+msgid "A separate ingestion-only key for browser monitoring, analytics, replay and browser tracing. It IS delivered to every visitor's browser, so create it just for this, and never use a key that can read data."
+msgstr "מפתח נפרד לקליטה בלבד עבור ניטור דפדפן, אנליטיקה, הקלטת סשנים וטרייסינג בדפדפן. הוא כן נמסר לדפדפן של כל מבקר, ולכן יש ליצור אותו רק למטרה זו, ולעולם לא להשתמש במפתח שיכול לקרוא נתונים."
+
+#: includes/admin/tabs/class-connection.php:62
+msgid "Read key (optional)"
+msgstr "מפתח קריאה (אופציונלי)"
+
+#: includes/admin/tabs/class-connection.php:63
+msgid "A key with the read scope, used only on the server to show recent errors and trends in this dashboard. It is never sent to a browser. Without it the dashboard shows local delivery health and links into ZipLogger."
+msgstr "מפתח עם הרשאת קריאה (read scope), שמשמש רק בשרת כדי להציג שגיאות ומגמות אחרונות בלוח הבקרה הזה. הוא אף פעם לא נשלח לדפדפן. בלעדיו, לוח הבקרה מציג את תקינות המסירה המקומית וקישורים ל-ZipLogger."
+
+#: includes/admin/tabs/class-connection.php:68
+msgid "Site"
+msgstr "אתר"
+
+#: includes/admin/tabs/class-connection.php:71
+msgid "Site label"
+msgstr "תווית האתר"
+
+#: includes/admin/tabs/class-connection.php:73
+msgid "Shown as the \"source\" of every event. Use a different label per site to tell sites apart in ZipLogger. Letters, numbers, dots, dashes and underscores."
+msgstr "מוצגת כ\"מקור\" (source) של כל אירוע. כדאי להשתמש בתווית שונה לכל אתר כדי להבחין בין אתרים ב-ZipLogger. אותיות, ספרות, נקודות, מקפים וקווים תחתונים."
+
+#: includes/admin/tabs/class-connection.php:79
+msgid "Environment"
+msgstr "סביבה"
+
+#: includes/admin/tabs/class-connection.php:84
+#, php-format
+msgid "Detect automatically (currently: %s)"
+msgstr "זיהוי אוטומטי (כרגע: %s)"
+
+#: includes/admin/tabs/class-connection.php:90
+msgid "Endpoint"
+msgstr "נקודת קצה"
+
+#: includes/admin/tabs/class-connection.php:93
+msgid "The configured endpoint cannot be used:"
+msgstr "לא ניתן להשתמש בנקודת הקצה שהוגדרה:"
+
+#: includes/admin/tabs/class-connection.php:96
+msgid "Set by the ZIPLOGGER_ENDPOINT constant."
+msgstr "מוגדר על ידי הקבוע ZIPLOGGER_ENDPOINT."
+
+#: includes/admin/tabs/class-connection.php:98
+msgid "Advanced: use a different endpoint"
+msgstr "מתקדם: שימוש בנקודת קצה אחרת"
+
+#: includes/admin/tabs/class-connection.php:99
+msgid "Endpoint override"
+msgstr "עקיפת נקודת הקצה"
+
+#: includes/admin/tabs/class-connection.php:101
+msgid "Only needed for a self-hosted ZipLogger. It must be an https:// address on a public host name. Your API keys are sent to this address, so only enter one you trust. Leave empty for the default. The browser key is also delivered to visitors together with this address."
+msgstr "נדרש רק עבור ZipLogger באירוח עצמי. חייבת להיות כתובת https:// על שם מארח ציבורי. מפתחות ה-API שלך נשלחים לכתובת זו, לכן יש להזין רק כתובת מהימנה. יש להשאיר ריק לברירת המחדל. מפתח הדפדפן נמסר גם הוא למבקרים יחד עם כתובת זו."
+
+#: includes/admin/tabs/class-connection.php:105
+msgid "If the key or endpoint changes"
+msgstr "אם המפתח או נקודת הקצה משתנים"
+
+#: includes/admin/tabs/class-connection.php:105
+msgid "Queued data when the key or endpoint changes"
+msgstr "נתונים בתור כאשר המפתח או נקודת הקצה משתנים"
+
+#: includes/admin/tabs/class-connection.php:107
+msgid "Hold items already waiting until I decide (recommended)"
+msgstr "לעכב פריטים שכבר ממתינים עד שאחליט (מומלץ)"
+
+#: includes/admin/tabs/class-connection.php:108
+msgid "Send them to the new destination (only if it is the same workspace)"
+msgstr "לשלוח אותם ליעד החדש (רק אם זו אותה סביבת עבודה)"
+
+#: includes/admin/tabs/class-connection.php:109
+msgid "Discard them"
+msgstr "למחוק אותם"
+
+#: includes/admin/tabs/class-connection.php:119
+msgid "A different key can belong to a different workspace. Queued data is never sent to a workspace other than the one it was collected for unless you choose so here or on the held-data notice."
+msgstr "מפתח אחר יכול להיות שייך לסביבת עבודה אחרת. נתונים בתור אף פעם לא נשלחים לסביבת עבודה שונה מזו שעבורה נאספו, אלא אם בוחרים בכך כאן או בהודעה על נתונים מעוכבים."
+
+#: includes/admin/tabs/class-connection.php:122
+msgid "Save connection"
+msgstr "שמירת החיבור"
+
+#: includes/admin/tabs/class-connection.php:125
+msgid "Check the connection"
+msgstr "בדיקת החיבור"
+
+#: includes/admin/tabs/class-connection.php:128
+msgid "Read access for this dashboard"
+msgstr "גישת קריאה עבור לוח הבקרה הזה"
+
+#: includes/admin/tabs/class-connection.php:134
+msgid "Test the read key"
+msgstr "בדיקת מפתח הקריאה"
+
+#: includes/admin/tabs/class-connection.php:141
+#, php-format
+msgid "Worked; the key belongs to the workspace \"%s\"."
+msgstr "עבד; המפתח שייך לסביבת העבודה \"%s\"."
+
+#: includes/admin/tabs/class-connection.php:142
+msgid "Worked."
+msgstr "עבד."
+
+#: includes/admin/tabs/class-connection.php:143
+msgid "Did not work."
+msgstr "לא עבד."
+
+#. translators: 1: when, 2: result.
+#: includes/admin/tabs/class-connection.php:144
+#, php-format
+msgid "Last test %1$s: %2$s"
+msgstr "בדיקה אחרונה %1$s: %2$s"
+
+#: includes/admin/tabs/class-connection.php:146
+msgid "The read key is used by this server only, to fetch recent errors and trends into the tabs of this screen. It is never sent to a browser."
+msgstr "מפתח הקריאה משמש את השרת הזה בלבד, כדי למשוך שגיאות ומגמות אחרונות ללשוניות של מסך זה. הוא אף פעם לא נשלח לדפדפן."
+
+#. translators: %s: constant name
+#: includes/admin/tabs/class-connection.php:169
+#, php-format
+msgid "Set by the %s constant:"
+msgstr "מוגדר על ידי הקבוע %s:"
+
+#. translators: %s: constant name
+#: includes/admin/tabs/class-connection.php:169
+#, php-format
+msgid "Set by the %s environment variable:"
+msgstr "מוגדר על ידי משתנה הסביבה %s:"
+
+#: includes/admin/tabs/class-connection.php:171
+msgid "To change it, edit wp-config.php or the server environment. A key saved in the database is ignored while this is set."
+msgstr "כדי לשנות אותו, יש לערוך את wp-config.php או את סביבת השרת. כל עוד הגדרה זו קיימת, המערכת מתעלמת ממפתח שנשמר במסד הנתונים."
+
+#: includes/admin/tabs/class-connection.php:175
+msgid "A key is saved:"
+msgstr "נשמר מפתח:"
+
+#: includes/admin/tabs/class-connection.php:177
+msgid "The stored key is not valid."
+msgstr "המפתח השמור אינו תקין."
+
+#: includes/admin/tabs/class-connection.php:179
+msgid "No key saved."
+msgstr "לא נשמר מפתח."
+
+#: includes/admin/tabs/class-connection.php:185
+msgid "Paste a new key to replace the saved one"
+msgstr "יש להדביק מפתח חדש כדי להחליף את המפתח השמור"
+
+#: includes/admin/tabs/class-connection.php:185
+msgid "Paste a key (zk_...)"
+msgstr "הדבקת מפתח (zk_...)"
+
+#: includes/admin/tabs/class-connection.php:192
+msgid "Remove the saved key"
+msgstr "הסרת המפתח השמור"
+
+#. translators: %s: constant name
+#: includes/admin/tabs/class-connection.php:196
+#, php-format
+msgid "Or define %s in wp-config.php."
+msgstr "או להגדיר את %s ב-wp-config.php."
+
+#: includes/admin/tabs/class-diagnostics.php:39
+msgid "Everything here is local to your site. The downloadable report contains no API keys or personal data."
+msgstr "כל מה שכאן מקומי לאתר שלך. הדוח להורדה אינו מכיל מפתחות API או מידע אישי."
+
+#: includes/admin/tabs/class-diagnostics.php:42
+msgid "Plugin version"
+msgstr "גרסת התוסף"
+
+#: includes/admin/tabs/class-diagnostics.php:43
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/admin/tabs/class-diagnostics.php:44
+msgid "PHP"
+msgstr "PHP"
+
+#: includes/admin/tabs/class-diagnostics.php:45
+msgid "HTTPS site"
+msgstr "אתר HTTPS"
+
+#: includes/admin/tabs/class-diagnostics.php:45
+#: includes/admin/tabs/class-diagnostics.php:47
+#: includes/admin/tabs/class-diagnostics.php:67
+msgid "Yes"
+msgstr "כן"
+
+#: includes/admin/tabs/class-diagnostics.php:45
+msgid "No - browser monitoring works on HTTP, but keys travel unencrypted from visitors' browsers"
+msgstr "לא - ניטור דפדפן פועל על HTTP, אך המפתחות עוברים ללא הצפנה מהדפדפנים של המבקרים"
+
+#: includes/admin/tabs/class-diagnostics.php:46
+msgid "WP-Cron"
+msgstr "WP-Cron"
+
+#: includes/admin/tabs/class-diagnostics.php:46
+msgid "Disabled (a system cron must run \"wp cron event run --due-now\")"
+msgstr "מושבת (cron של המערכת חייב להריץ \"wp cron event run --due-now\")"
+
+#: includes/admin/tabs/class-diagnostics.php:46
+msgid "Enabled (runs when the site gets visits)"
+msgstr "מופעל (רץ כאשר יש ביקורים באתר)"
+
+#: includes/admin/tabs/class-diagnostics.php:47
+msgid "Persistent object cache"
+msgstr "מטמון אובייקטים קבוע"
+
+#: includes/admin/tabs/class-diagnostics.php:47
+#: includes/admin/tabs/class-diagnostics.php:67
+msgid "No"
+msgstr "לא"
+
+#: includes/admin/tabs/class-diagnostics.php:49
+msgid "Page cache"
+msgstr "מטמון עמודים"
+
+#. translators: %s: cache plugin names
+#: includes/admin/tabs/class-diagnostics.php:51
+#, php-format
+msgid "Detected (%s). ZipLogger never writes visitor- or request-specific identifiers into pages, so cached pages are safe; requests answered from the cache do not run PHP and produce no server spans."
+msgstr "זוהה (%s). ZipLogger אף פעם לא כותב לעמודים מזהים ספציפיים למבקר או לבקשה, ולכן עמודים שמורים במטמון בטוחים; בקשות שנענות מהמטמון לא מריצות PHP ולא מייצרות ספאנים של השרת."
+
+#. translators: %s: cache plugin names
+#: includes/admin/tabs/class-diagnostics.php:52
+msgid "None detected. If you use a caching service in front of WordPress, requests it answers do not reach PHP and produce no server spans."
+msgstr "לא זוהה. אם יש שירות מטמון לפני WordPress, בקשות שהוא עונה עליהן לא מגיעות ל-PHP ולא מייצרות ספאנים של השרת."
+
+#: includes/admin/tabs/class-diagnostics.php:54
+msgid "Consent evidence"
+msgstr "ראיות להסכמה"
+
+#: includes/admin/tabs/class-diagnostics.php:54
+msgid "WP Consent API detected"
+msgstr "זוהה WP Consent API"
+
+#: includes/admin/tabs/class-diagnostics.php:54
+msgid "WP Consent API not installed (use the JavaScript API or the ziplogger_has_consent filter)"
+msgstr "WP Consent API אינו מותקן (יש להשתמש ב-JavaScript API או במסנן ziplogger_has_consent)"
+
+#: includes/admin/tabs/class-diagnostics.php:57
+msgid "Credential isolation"
+msgstr "בידוד פרטי ההתחברות"
+
+#: includes/admin/tabs/class-diagnostics.php:64
+#: includes/admin/tabs/class-overview.php:35
+msgid "Modules"
+msgstr "מודולים"
+
+#: includes/admin/tabs/class-diagnostics.php:65
+#: includes/admin/tabs/class-overview.php:38
+msgid "Module"
+msgstr "מודול"
+
+#: includes/admin/tabs/class-diagnostics.php:65
+msgid "Switched on"
+msgstr "מופעל"
+
+#: includes/admin/tabs/class-diagnostics.php:65
+msgid "Running"
+msgstr "פועל"
+
+#: includes/admin/tabs/class-diagnostics.php:65
+msgid "Blocked by"
+msgstr "חסום על ידי"
+
+#: includes/admin/tabs/class-diagnostics.php:71
+msgid "Delivery"
+msgstr "מסירה"
+
+#: includes/admin/tabs/class-diagnostics.php:75
+#: includes/admin/tabs/class-logs.php:94
+#: includes/admin/tabs/class-overview.php:81
+msgid "Worker (WP-Cron)"
+msgstr "תהליך רקע (WP-Cron)"
+
+#: includes/admin/tabs/class-diagnostics.php:76
+msgid "Queue size"
+msgstr "גודל התור"
+
+#: includes/admin/tabs/class-diagnostics.php:77
+msgid "Items in retry"
+msgstr "פריטים בניסיון חוזר"
+
+#: includes/admin/tabs/class-diagnostics.php:78
+msgid "Leases expired after a crash (recovered automatically)"
+msgstr "נעילות (leases) שפג תוקפן לאחר קריסה (שוחזרו אוטומטית)"
+
+#: includes/admin/tabs/class-diagnostics.php:81
+msgid "Report"
+msgstr "דוח"
+
+#: includes/admin/tabs/class-diagnostics.php:82
+msgid "Download diagnostics (JSON)"
+msgstr "הורדת נתוני אבחון (JSON)"
+
+#. translators: this is a check result line.
+#: includes/admin/tabs/class-diagnostics.php:120
+msgid "The browser key is different from the server key"
+msgstr "מפתח הדפדפן שונה ממפתח השרת"
+
+#: includes/admin/tabs/class-diagnostics.php:124
+msgid "The read key is different from the server and browser keys"
+msgstr "מפתח הקריאה שונה ממפתחות השרת והדפדפן"
+
+#: includes/admin/tabs/class-diagnostics.php:128
+msgid "Only the browser key can be delivered to visitors; the server and read keys are never placed in a page or script"
+msgstr "רק מפתח הדפדפן יכול להימסר למבקרים; מפתחות השרת והקריאה אף פעם לא מוכנסים לעמוד או לסקריפט"
+
+#: includes/admin/tabs/class-logs.php:30
+msgid "Captures PHP warnings, uncaught exceptions and fatal errors without changing how PHP or WordPress report them, plus optional operational events. Events are redacted, stored in a small local queue and delivered in the background; your pages never wait for ZipLogger."
+msgstr "לוכד אזהרות PHP, חריגות שלא נתפסו ושגיאות קריטיות בלי לשנות את האופן שבו PHP או WordPress מדווחים עליהן, וכן אירועים תפעוליים אופציונליים. האירועים עוברים השחרה, נשמרים בתור מקומי קטן ונמסרים ברקע; העמודים שלך אף פעם לא ממתינים ל-ZipLogger."
+
+#: includes/admin/tabs/class-logs.php:32
+msgid "Data"
+msgstr "נתונים"
+
+#: includes/admin/tabs/class-logs.php:32
+msgid "Message, severity, time, the site's host name, WordPress and PHP versions, file paths relative to WordPress and a stack trace without function arguments. Never: passwords, keys, cookies, tokens, request or response bodies, query strings, payment details, email addresses, usernames or IP addresses. Redaction reduces exposure but cannot guarantee that a secret typed into an arbitrary message is caught."
+msgstr "הודעה, חומרה, זמן, שם המארח של האתר, גרסאות WordPress ו-PHP, נתיבי קבצים יחסית ל-WordPress ו-stack trace ללא ארגומנטים של פונקציות. אף פעם לא: סיסמאות, מפתחות, עוגיות, טוקנים, גוף בקשה או תגובה, מחרוזות שאילתה, פרטי תשלום, כתובות אימייל, שמות משתמש או כתובות IP. ההשחרה מצמצמת את החשיפה, אך לא יכולה להבטיח שסוד שהוקלד בהודעה כלשהי ייתפס."
+
+#: includes/admin/tabs/class-logs.php:33
+msgid "Traffic"
+msgstr "תעבורה"
+
+#: includes/admin/tabs/class-logs.php:33
+msgid "One background job sends batches over HTTPS. Nothing is sent from the request that produced the event."
+msgstr "משימת רקע אחת שולחת מקבצים דרך HTTPS. שום דבר לא נשלח מהבקשה שיצרה את האירוע."
+
+#: includes/admin/tabs/class-logs.php:34
+msgid "Storage"
+msgstr "אחסון"
+
+#: includes/admin/tabs/class-logs.php:34
+msgid "A bounded queue in your database (events older than 48 hours, or beyond the queue's capacity, are dropped and counted)."
+msgstr "תור מוגבל במסד הנתונים שלך (אירועים ישנים מ-48 שעות, או מעבר לקיבולת התור, מושמטים ונספרים)."
+
+#: includes/admin/tabs/class-logs.php:38
+msgid "Debug - everything, including deprecations"
+msgstr "ניפוי באגים - הכול, כולל הודעות על הוצאה משימוש"
+
+#: includes/admin/tabs/class-logs.php:39
+msgid "Info - also notices"
+msgstr "מידע - גם הודעות (notices)"
+
+#: includes/admin/tabs/class-logs.php:40
+msgid "Warning (recommended) - warnings and worse"
+msgstr "אזהרה (מומלץ) - אזהרות ומעלה"
+
+#: includes/admin/tabs/class-logs.php:41
+msgid "Error - errors and fatals only"
+msgstr "שגיאה - שגיאות ושגיאות קריטיות בלבד"
+
+#: includes/admin/tabs/class-logs.php:42
+msgid "Fatal - only fatal errors"
+msgstr "קריטי - שגיאות קריטיות בלבד"
+
+#: includes/admin/tabs/class-logs.php:45
+msgid "PHP errors"
+msgstr "שגיאות PHP"
+
+#: includes/admin/tabs/class-logs.php:45
+msgid "Warnings, notices (per the minimum severity), uncaught exceptions and fatal errors."
+msgstr "אזהרות, הודעות (לפי רמת החומרה המינימלית), חריגות שלא נתפסו ושגיאות קריטיות."
+
+#: includes/admin/tabs/class-logs.php:46
+msgid "Plugin and theme changes"
+msgstr "שינויים בתוספים ובערכות עיצוב"
+
+#: includes/admin/tabs/class-logs.php:46
+msgid "A plugin was activated or deactivated, or the active theme changed. Low volume."
+msgstr "תוסף הופעל או הושבת, או שערכת העיצוב הפעילה השתנתה. נפח נמוך."
+
+#: includes/admin/tabs/class-logs.php:47
+msgid "Update outcomes"
+msgstr "תוצאות עדכונים"
+
+#: includes/admin/tabs/class-logs.php:47
+msgid "Core, plugin, theme and translation updates that finished, and install-stage failures. Low volume."
+msgstr "עדכוני ליבה, תוספים, ערכות עיצוב ותרגומים שהסתיימו, וכשלים בשלב ההתקנה. נפח נמוך."
+
+#: includes/admin/tabs/class-logs.php:48
+msgid "Failed logins"
+msgstr "התחברויות שנכשלו"
+
+#: includes/admin/tabs/class-logs.php:48
+msgid "That a login failed and WordPress's reason code. Never the username, password or IP address. Repeats are collapsed. Can be noisy during an attack, so it is off by default."
+msgstr "העובדה שהתחברות נכשלה וקוד הסיבה של WordPress. אף פעם לא שם המשתמש, הסיסמה או כתובת ה-IP. חזרות מקובצות. עלול להיות רועש בזמן מתקפה, ולכן כבוי כברירת מחדל."
+
+#: includes/admin/tabs/class-logs.php:49
+msgid "Outbound HTTP failures"
+msgstr "כשלי HTTP יוצאים"
+
+#: includes/admin/tabs/class-logs.php:49
+msgid "wp_remote_*() requests that fail or return a 5xx status. Only the host name, method and status are kept. Off by default."
+msgstr "בקשות wp_remote_*() שנכשלות או מחזירות סטטוס 5xx. נשמרים רק שם המארח, המתודה והסטטוס. כבוי כברירת מחדל."
+
+#: includes/admin/tabs/class-logs.php:50
+msgid "Slow outbound HTTP requests"
+msgstr "בקשות HTTP יוצאות איטיות"
+
+#: includes/admin/tabs/class-logs.php:50
+msgid "wp_remote_*() requests slower than the threshold below. Off by default."
+msgstr "בקשות wp_remote_*() שאיטיות מהסף שלהלן. כבוי כברירת מחדל."
+
+#: includes/admin/tabs/class-logs.php:57
+msgid "Server collection"
+msgstr "איסוף השרת"
+
+#: includes/admin/tabs/class-logs.php:57
+msgid "Collect events and send them to ZipLogger"
+msgstr "איסוף אירועים ושליחתם ל-ZipLogger"
+
+#: includes/admin/tabs/class-logs.php:59
+msgid "Minimum severity"
+msgstr "חומרה מינימלית"
+
+#: includes/admin/tabs/class-logs.php:64
+msgid "Applies to PHP errors and to events logged by code through ziplogger_log(). The operational events below have their own switches and are not affected."
+msgstr "חל על שגיאות PHP ועל אירועים שנרשמים בקוד דרך ziplogger_log(). לאירועים התפעוליים שלהלן יש מתגים משלהם והם אינם מושפעים."
+
+#: includes/admin/tabs/class-logs.php:66
+msgid "Collectors"
+msgstr "רכיבי איסוף"
+
+#: includes/admin/tabs/class-logs.php:80
+msgid "seconds"
+msgstr "שניות"
+
+#: includes/admin/tabs/class-logs.php:83
+msgid "Save server logs settings"
+msgstr "שמירת הגדרות לוגי השרת"
+
+#: includes/admin/tabs/class-logs.php:86
+#: includes/admin/tabs/class-overview.php:31
+msgid "Live from ZipLogger"
+msgstr "בזמן אמת מ-ZipLogger"
+
+#: includes/admin/tabs/class-logs.php:87
+#: includes/admin/tabs/class-overview.php:32
+#: includes/dashboard/class-panels.php:84
+msgid "Recent server errors"
+msgstr "שגיאות שרת אחרונות"
+
+#: includes/admin/tabs/class-logs.php:88
+#: includes/admin/tabs/class-overview.php:33
+msgid "Server errors, last 24 hours"
+msgstr "שגיאות שרת, 24 השעות האחרונות"
+
+#: includes/admin/tabs/class-logs.php:90
+msgid "Delivery health"
+msgstr "תקינות המסירה"
+
+#: includes/admin/tabs/class-logs.php:93
+msgid "Repeats collapsed"
+msgstr "חזרות שקובצו"
+
+#: includes/admin/tabs/class-logs.php:96
+msgid "Last test event"
+msgstr "אירוע הבדיקה האחרון"
+
+#: includes/admin/tabs/class-logs.php:96
+msgid "accepted"
+msgstr "התקבל"
+
+#: includes/admin/tabs/class-logs.php:96
+msgid "not delivered"
+msgstr "לא נמסר"
+
+#: includes/admin/tabs/class-logs.php:101
+#: includes/admin/tabs/class-overview.php:91
+msgid "Actions"
+msgstr "פעולות"
+
+#: includes/admin/tabs/class-module.php:44
+msgid "Data collected"
+msgstr "נתונים שנאספים"
+
+#: includes/admin/tabs/class-module.php:45
+msgid "Effect on traffic"
+msgstr "השפעה על התעבורה"
+
+#: includes/admin/tabs/class-module.php:46
+msgid "Effect on storage"
+msgstr "השפעה על האחסון"
+
+#: includes/admin/tabs/class-module.php:49
+#: includes/admin/tabs/class-privacy.php:42
+msgid "Consent"
+msgstr "הסכמה"
+
+#. translators: %s: module name
+#: includes/admin/tabs/class-module.php:57
+#, php-format
+msgid "Save %s settings"
+msgstr "שמירת הגדרות %s"
+
+#: includes/admin/tabs/class-module.php:72
+msgid "Activity"
+msgstr "פעילות"
+
+#: includes/admin/tabs/class-module.php:75
+#: includes/dashboard/class-panels.php:88
+msgid "Recent JavaScript errors"
+msgstr "שגיאות JavaScript אחרונות"
+
+#: includes/admin/tabs/class-module.php:76
+msgid "Failed browser requests, last 24 hours"
+msgstr "בקשות דפדפן שנכשלו, 24 השעות האחרונות"
+
+#: includes/admin/tabs/class-module.php:80
+msgid "Server requests"
+msgstr "בקשות שרת"
+
+#: includes/admin/tabs/class-module.php:81
+#: includes/class-signal.php:91
+msgid "Traces"
+msgstr "טרייסים"
+
+#: includes/admin/tabs/class-module.php:84
+msgid "ZipLogger's read interface exposes logs, request metrics and traces; it has no product-analytics query, so numbers for page views and events are not shown here. Open them in ZipLogger."
+msgstr "ממשק הקריאה של ZipLogger חושף לוגים, מדדי בקשות וטרייסים; אין בו שאילתה לאנליטיקת מוצר, ולכן מספרי הצפיות בעמודים והאירועים אינם מוצגים כאן. אפשר לפתוח אותם ב-ZipLogger."
+
+#: includes/admin/tabs/class-module.php:85
+#: includes/class-signal.php:89
+msgid "Events"
+msgstr "אירועים"
+
+#: includes/admin/tabs/class-module.php:85
+msgid "Investigate"
+msgstr "חקירה"
+
+#: includes/admin/tabs/class-module.php:88
+msgid "Recordings are watched in ZipLogger. Open the list of recordings there; a single recording links from a session or an error that knows its session."
+msgstr "הצפייה בהקלטות נעשית ב-ZipLogger. יש לפתוח שם את רשימת ההקלטות; להקלטה בודדת יש קישור מסשן או משגיאה שהסשן שלה ידוע."
+
+#: includes/admin/tabs/class-module.php:89
+msgid "Session replays"
+msgstr "הקלטות סשנים"
+
+#: includes/admin/tabs/class-module.php:95
+#: includes/admin/tabs/class-module.php:139
+msgid "Orders created"
+msgstr "הזמנות שנוצרו"
+
+#: includes/admin/tabs/class-module.php:96
+msgid "Payments completed"
+msgstr "תשלומים שהושלמו"
+
+#: includes/admin/tabs/class-module.php:97
+#: includes/admin/tabs/class-module.php:141
+msgid "Payment failures"
+msgstr "תשלומים שנכשלו"
+
+#: includes/admin/tabs/class-module.php:140
+msgid "Payments confirmed"
+msgstr "תשלומים שאושרו"
+
+#: includes/admin/tabs/class-module.php:142
+msgid "Status changes"
+msgstr "שינויי סטטוס"
+
+#: includes/admin/tabs/class-module.php:145
+msgid "Order events handed to the delivery queue"
+msgstr "אירועי הזמנה שהועברו לתור המסירה"
+
+#: includes/admin/tabs/class-module.php:145
+msgid "Event"
+msgstr "אירוע"
+
+#: includes/admin/tabs/class-module.php:145
+msgid "Queued for ZipLogger"
+msgstr "בתור ל-ZipLogger"
+
+#. translators: %s: how long ago.
+#: includes/admin/tabs/class-module.php:151
+#, php-format
+msgid "Last order event queued %s."
+msgstr "אירוע ההזמנה האחרון נכנס לתור: %s."
+
+#. translators: %s: how long ago.
+#: includes/admin/tabs/class-module.php:151
+msgid "No order event has been queued yet."
+msgstr "עדיין לא נכנס לתור אף אירוע הזמנה."
+
+#: includes/admin/tabs/class-module.php:151
+msgid "These are counts of events handed to the local delivery queue on this site; whether ZipLogger has received them is shown under Server delivery on the Overview tab."
+msgstr "אלה ספירות של אירועים שהועברו לתור המסירה המקומי באתר הזה; האם ZipLogger קיבל אותם מוצג תחת \"מסירה מהשרת\" בלשונית \"סקירה כללית\"."
+
+#: includes/admin/tabs/class-module.php:164
+msgid "A browser API key (Connection tab)"
+msgstr "מפתח API של הדפדפן (לשונית החיבור)"
+
+#: includes/admin/tabs/class-module.php:167
+#: includes/admin/tabs/class-module.php:174
+msgid "A server API key (Connection tab)"
+msgstr "מפתח API של השרת (לשונית החיבור)"
+
+#: includes/admin/tabs/class-module.php:169
+msgid "A browser API key, for browser-to-server tracing"
+msgstr "מפתח API של הדפדפן, עבור טרייסינג מהדפדפן לשרת"
+
+#: includes/admin/tabs/class-module.php:173
+msgid "WooCommerce active on this site"
+msgstr "WooCommerce פעיל באתר הזה"
+
+#: includes/admin/tabs/class-module.php:177
+msgid "Orders are stored in WooCommerce's high-performance order tables - supported"
+msgstr "ההזמנות מאוחסנות בטבלאות ההזמנות בעלות הביצועים הגבוהים של WooCommerce - נתמך"
+
+#: includes/admin/tabs/class-module.php:177
+msgid "Orders are stored as WordPress posts - supported"
+msgstr "ההזמנות מאוחסנות כפוסטים של WordPress - נתמך"
+
+#: includes/admin/tabs/class-module.php:183
+msgid "Requirements"
+msgstr "דרישות"
+
+#: includes/admin/tabs/class-module.php:185
+msgid "(met)"
+msgstr "(מתקיים)"
+
+#: includes/admin/tabs/class-module.php:185
+msgid "(missing)"
+msgstr "(חסר)"
+
+#: includes/admin/tabs/class-module.php:204
+msgid "Server-side spans carry no visitor identifiers. Browser-to-server tracing follows the \"browser\" consent policy (Privacy and consent tab)."
+msgstr "ספאנים בצד השרת אינם נושאים מזהי מבקרים. טרייסינג מהדפדפן לשרת פועל לפי מדיניות ההסכמה \"browser\" (לשונית \"פרטיות והסכמה\")."
+
+#: includes/admin/tabs/class-module.php:208
+msgid "Collected without asking, under your current policy. Change this on the Privacy and consent tab."
+msgstr "נאסף בלי לבקש, לפי המדיניות הנוכחית שלך. אפשר לשנות זאת בלשונית \"פרטיות והסכמה\"."
+
+#: includes/admin/tabs/class-module.php:210
+msgid "Collected only after the visitor has consented, according to the Privacy and consent tab. Before consent nothing is collected or queued, and consent given later does not send earlier activity."
+msgstr "נאסף רק לאחר שהמבקר נתן הסכמה, בהתאם ללשונית \"פרטיות והסכמה\". לפני ההסכמה שום דבר לא נאסף או נכנס לתור, והסכמה שניתנת מאוחר יותר אינה שולחת פעילות קודמת."
+
+#: includes/admin/tabs/class-overview.php:36
+msgid "Nothing is switched on automatically. Each module has its own tab, its own switch and its own sampling."
+msgstr "שום דבר לא מופעל אוטומטית. לכל מודול יש לשונית משלו, מתג משלו ודגימה משלו."
+
+#: includes/admin/tabs/class-overview.php:37
+msgid "Modules and their state"
+msgstr "מודולים ומצבם"
+
+#: includes/admin/tabs/class-overview.php:38
+msgid "State"
+msgstr "מצב"
+
+#: includes/admin/tabs/class-overview.php:38
+msgid "What it sends"
+msgstr "מה הוא שולח"
+
+#: includes/admin/tabs/class-overview.php:46
+msgid "PHP errors and selected WordPress events, from the server"
+msgstr "שגיאות PHP ואירועי WordPress נבחרים, מהשרת"
+
+#: includes/admin/tabs/class-overview.php:47
+msgid "JavaScript errors, failing requests and page performance, from the browser"
+msgstr "שגיאות JavaScript, בקשות שנכשלות וביצועי עמודים, מהדפדפן"
+
+#: includes/admin/tabs/class-overview.php:48
+msgid "Page views, chosen interactions and custom events, from the browser"
+msgstr "צפיות בעמודים, אינטראקציות נבחרות ואירועים מותאמים אישית, מהדפדפן"
+
+#: includes/admin/tabs/class-overview.php:49
+msgid "Masked recordings of sampled sessions, from the browser"
+msgstr "הקלטות ממוסכות של סשנים שנדגמו, מהדפדפן"
+
+#: includes/admin/tabs/class-overview.php:50
+msgid "Request and outbound-call traces, from the server (and optionally the browser)"
+msgstr "טרייסים של בקשות ושל קריאות יוצאות, מהשרת (ואופציונלית מהדפדפן)"
+
+#: includes/admin/tabs/class-overview.php:51
+msgid "Shopping journey, orders, payments and refunds"
+msgstr "מסע הקנייה, הזמנות, תשלומים והחזרים"
+
+#: includes/admin/tabs/class-overview.php:60
+msgid "On"
+msgstr "מופעל"
+
+#: includes/admin/tabs/class-overview.php:63
+msgid "On, but not running"
+msgstr "מופעל, אך לא פועל"
+
+#: includes/admin/tabs/class-overview.php:66
+msgid "Off"
+msgstr "כבוי"
+
+#: includes/admin/tabs/class-overview.php:78
+msgid "Server delivery"
+msgstr "מסירה מהשרת"
+
+#: includes/admin/tabs/class-overview.php:83
+msgid "Worker last ran"
+msgstr "הרצה אחרונה של תהליך הרקע"
+
+#: includes/admin/tabs/class-overview.php:86
+msgid "Oldest waiting item"
+msgstr "הפריט הממתין הוותיק ביותר"
+
+#: includes/admin/tabs/class-privacy.php:30
+msgid "What each feature does with identifiers"
+msgstr "מה כל תכונה עושה עם מזהים"
+
+#: includes/admin/tabs/class-privacy.php:31
+msgid "ZipLogger itself has no consent or Do-Not-Track handling, so this plugin does it. Nothing here is legal advice: check the settings against the rules that apply to your visitors."
+msgstr "ל-ZipLogger עצמו אין טיפול בהסכמה או ב-Do-Not-Track, ולכן התוסף הזה מטפל בכך. שום דבר כאן אינו ייעוץ משפטי: יש לבדוק את ההגדרות מול הכללים החלים על המבקרים שלך."
+
+#: includes/admin/tabs/class-privacy.php:34
+msgid "None. Server events describe the site, not a visitor."
+msgstr "אין. אירועי שרת מתארים את האתר, לא מבקר."
+
+#: includes/admin/tabs/class-privacy.php:34
+msgid "Not consent-gated."
+msgstr "לא תלוי בהסכמה."
+
+#: includes/admin/tabs/class-privacy.php:35
+msgid "Anonymous: a random id that exists only in memory for one page view. No cookies, no storage."
+msgstr "אנונימי: מזהה אקראי שקיים רק בזיכרון למשך צפייה אחת בעמוד. ללא עוגיות, ללא אחסון."
+
+#: includes/admin/tabs/class-privacy.php:35
+msgid "Policy \"browser\" below (default: no consent needed)."
+msgstr "מדיניות \"browser\" להלן (ברירת מחדל: לא נדרשת הסכמה)."
+
+#: includes/admin/tabs/class-privacy.php:36
+msgid "A random anonymous visitor id in localStorage, a random session id in sessionStorage; with \"identify\", a keyed hash of the WordPress user id."
+msgstr "מזהה מבקר אנונימי אקראי ב-localStorage, מזהה סשן אקראי ב-sessionStorage; עם \"זיהוי\", גיבוב עם מפתח של מזהה המשתמש ב-WordPress."
+
+#: includes/admin/tabs/class-privacy.php:36
+msgid "Policy \"analytics\" below (default: consent required)."
+msgstr "מדיניות \"analytics\" להלן (ברירת מחדל: נדרשת הסכמה)."
+
+#: includes/admin/tabs/class-privacy.php:37
+msgid "The same ids as analytics, plus a masked recording of the page."
+msgstr "אותם מזהים כמו באנליטיקה, וכן הקלטה ממוסכת של העמוד."
+
+#: includes/admin/tabs/class-privacy.php:37
+msgid "Policy \"replay\" below (default: consent required)."
+msgstr "מדיניות \"replay\" להלן (ברירת מחדל: נדרשת הסכמה)."
+
+#: includes/admin/tabs/class-privacy.php:38
+msgid "Server spans carry no visitor id. Browser-to-server tracing sends the page-view id in a \"baggage\" header to this site only."
+msgstr "ספאנים של השרת אינם נושאים מזהה מבקר. טרייסינג מהדפדפן לשרת שולח את מזהה הצפייה בעמוד בכותרת \"baggage\" לאתר הזה בלבד."
+
+#: includes/admin/tabs/class-privacy.php:38
+msgid "Browser part follows policy \"browser\"."
+msgstr "החלק שבדפדפן פועל לפי מדיניות \"browser\"."
+
+#: includes/admin/tabs/class-privacy.php:39
+msgid "Orders use an opaque order reference (a keyed hash). A visitor id is added to an order event only if the visitor had analytics consent at checkout."
+msgstr "הזמנות משתמשות בהפניה אטומה להזמנה (גיבוב עם מפתח). מזהה מבקר מתווסף לאירוע הזמנה רק אם למבקר הייתה הסכמה לאנליטיקה בעת המעבר בקופה."
+
+#: includes/admin/tabs/class-privacy.php:39
+msgid "Policy \"commerce\" below (default: transactional, no consent needed)."
+msgstr "מדיניות \"commerce\" להלן (ברירת מחדל: טרנזקציוני, לא נדרשת הסכמה)."
+
+#: includes/admin/tabs/class-privacy.php:41
+msgid "Identifiers and consent by feature"
+msgstr "מזהים והסכמה לפי תכונה"
+
+#: includes/admin/tabs/class-privacy.php:42
+msgid "Feature"
+msgstr "תכונה"
+
+#: includes/admin/tabs/class-privacy.php:42
+msgid "Identifiers it creates or uses"
+msgstr "מזהים שהיא יוצרת או משתמשת בהם"
+
+#: includes/admin/tabs/class-privacy.php:54
+msgid "Consent policy"
+msgstr "מדיניות הסכמה"
+
+#: includes/admin/tabs/class-privacy.php:55
+msgid "For each category choose whether visitors must consent first. With \"consent required\", nothing is collected, queued or buffered until consent is given, and consent given later does not send earlier activity. When consent is withdrawn, collection and recording stop."
+msgstr "לכל קטגוריה יש לבחור אם המבקרים חייבים לתת הסכמה קודם. עם \"נדרשת הסכמה\", שום דבר לא נאסף, נכנס לתור או נשמר בזיכרון ביניים עד שניתנת הסכמה, והסכמה שניתנת מאוחר יותר אינה שולחת פעילות קודמת. כאשר ההסכמה נמשכת בחזרה, האיסוף וההקלטה נפסקים."
+
+#: includes/admin/tabs/class-privacy.php:57
+msgid "Browser monitoring (errors, failing requests, performance)"
+msgstr "ניטור דפדפן (שגיאות, בקשות שנכשלות, ביצועים)"
+
+#: includes/admin/tabs/class-privacy.php:58
+msgid "Analytics (page views, interactions, identify)"
+msgstr "אנליטיקה (צפיות בעמודים, אינטראקציות, זיהוי)"
+
+#: includes/admin/tabs/class-privacy.php:60
+msgid "WooCommerce server events"
+msgstr "אירועי שרת של WooCommerce"
+
+#: includes/admin/tabs/class-privacy.php:69
+msgid "No consent needed"
+msgstr "לא נדרשת הסכמה"
+
+#: includes/admin/tabs/class-privacy.php:70
+msgid "Consent required"
+msgstr "נדרשת הסכמה"
+
+#: includes/admin/tabs/class-privacy.php:77
+msgid "WP Consent API"
+msgstr "WP Consent API"
+
+#: includes/admin/tabs/class-privacy.php:79
+msgid "Use the WP Consent API (detected) as evidence of consent"
+msgstr "שימוש ב-WP Consent API (זוהה) כראיה להסכמה"
+
+#: includes/admin/tabs/class-privacy.php:80
+msgid "Use the WP Consent API when it is installed (not detected now)"
+msgstr "שימוש ב-WP Consent API כאשר הוא מותקן (לא זוהה כרגע)"
+
+#: includes/admin/tabs/class-privacy.php:81
+msgid "Categories map to statistics-anonymous (browser), statistics (analytics, replay) and functional (commerce). The mapping can be changed with the ziplogger_wp_consent_categories filter."
+msgstr "הקטגוריות ממופות ל-statistics-anonymous (browser), ל-statistics (analytics, replay) ול-functional (commerce). ניתן לשנות את המיפוי באמצעות המסנן ziplogger_wp_consent_categories."
+
+#: includes/admin/tabs/class-privacy.php:85
+msgid "Connecting your consent banner"
+msgstr "חיבור באנר ההסכמה שלך"
+
+#: includes/admin/tabs/class-privacy.php:86
+msgid "Evidence of consent is read, in this order, from: the ziplogger_has_consent PHP filter, the WP Consent API, and this plugin's own cookie. If your banner is not WP Consent API compatible, call the JavaScript API when the visitor chooses:"
+msgstr "הראיה להסכמה נקראת, בסדר הזה, מתוך: מסנן ה-PHP ziplogger_has_consent, ה-WP Consent API והעוגייה של התוסף הזה עצמו. אם הבאנר שלך אינו תואם ל-WP Consent API, יש לקרוא ל-JavaScript API כאשר המבקר בוחר:"
+
+#: includes/admin/tabs/class-privacy.php:88
+msgid "Consent banner integration example"
+msgstr "דוגמה לשילוב באנר הסכמה"
+
+#: includes/admin/tabs/class-privacy.php:99
+msgid "Withdrawing consent stops collection and recording at once and blocks uploads of unsent replay data. Events the browser had already handed to its sending queue a moment earlier may still be delivered. Data already sent to ZipLogger is not deleted by withdrawing consent - delete it in ZipLogger."
+msgstr "משיכת ההסכמה עוצרת מיד את האיסוף וההקלטה וחוסמת העלאות של נתוני הקלטת סשנים שטרם נשלחו. אירועים שהדפדפן כבר העביר לתור השליחה שלו רגע קודם עדיין עשויים להימסר. נתונים שכבר נשלחו ל-ZipLogger אינם נמחקים עם משיכת ההסכמה - יש למחוק אותם ב-ZipLogger."
+
+#: includes/admin/tabs/class-privacy.php:101
+msgid "Retention"
+msgstr "שמירת נתונים"
+
+#. translators: %d: hours.
+#: includes/admin/tabs/class-privacy.php:106
+#, php-format
+msgid "Server events wait in the local queue for at most %d hours; older ones are dropped and counted."
+msgstr "אירועי שרת ממתינים בתור המקומי לכל היותר %d שעות; אירועים ישנים יותר מושמטים ונספרים."
+
+#: includes/admin/tabs/class-privacy.php:110
+msgid "How long ZipLogger keeps delivered logs, events, traces and replays depends on your ZipLogger plan and workspace settings."
+msgstr "משך הזמן ש-ZipLogger שומר לוגים, אירועים, טרייסים והקלטות סשנים שנמסרו תלוי בתוכנית ה-ZipLogger שלך ובהגדרות סביבת העבודה."
+
+#: includes/admin/tabs/class-privacy.php:111
+msgid "Browser identifiers stay in the visitor's browser until they clear site data or consent is revoked."
+msgstr "מזהי הדפדפן נשארים בדפדפן של המבקר עד שהוא מנקה את נתוני האתר או שההסכמה נמשכת בחזרה."
+
+#: includes/admin/tabs/class-privacy.php:114
+msgid "When the plugin is deleted"
+msgstr "כאשר התוסף נמחק"
+
+#: includes/admin/tabs/class-privacy.php:115
+msgid "Also delete the queue, counters, keys and settings from the database"
+msgstr "מחיקה גם של התור, המונים, המפתחות וההגדרות ממסד הנתונים"
+
+#: includes/admin/tabs/class-privacy.php:116
+msgid "Deactivating the plugin always keeps your settings and any queued events. This only applies when you delete the plugin."
+msgstr "השבתת התוסף תמיד שומרת את ההגדרות שלך ואת כל האירועים שבתור. אפשרות זו חלה רק כאשר מוחקים את התוסף."
+
+#: includes/admin/tabs/class-privacy.php:118
+msgid "Save privacy settings"
+msgstr "שמירת הגדרות הפרטיות"
+
+#: includes/class-endpoint.php:68
+msgid "The URL is empty, too long, or contains spaces or control characters."
+msgstr "כתובת ה-URL ריקה, ארוכה מדי, או מכילה רווחים או תווי בקרה."
+
+#: includes/class-endpoint.php:73
+msgid "That is not a complete URL (expected https://host)."
+msgstr "זו אינה כתובת URL מלאה (הפורמט הצפוי: https://host)."
+
+#: includes/class-endpoint.php:79
+msgid "The endpoint must use https:// so the API key is encrypted in transit."
+msgstr "נקודת הקצה חייבת להשתמש ב-https:// כדי שמפתח ה-API יוצפן במעבר."
+
+#: includes/class-endpoint.php:82
+msgid "The URL must not contain a username or password."
+msgstr "כתובת ה-URL אינה יכולה להכיל שם משתמש או סיסמה."
+
+#: includes/class-endpoint.php:85
+msgid "The URL must not contain a query string or fragment."
+msgstr "כתובת ה-URL אינה יכולה להכיל מחרוזת שאילתה או מקטע."
+
+#. translators: %d: port number.
+#: includes/class-endpoint.php:103
+#, php-format
+msgid "Port %d is not allowed. Use the standard HTTPS port (443)."
+msgstr "הפורט %d אינו מותר. יש להשתמש בפורט ה-HTTPS הסטנדרטי (443)."
+
+#: includes/class-endpoint.php:111
+msgid "The URL path contains unsupported characters."
+msgstr "נתיב ה-URL מכיל תווים שאינם נתמכים."
+
+#: includes/class-endpoint.php:197
+msgid "The host name is missing or too long."
+msgstr "שם המארח חסר או ארוך מדי."
+
+#: includes/class-endpoint.php:202
+msgid "The host name contains unsupported characters."
+msgstr "שם המארח מכיל תווים שאינם נתמכים."
+
+#: includes/class-endpoint.php:205
+msgid "Use a host name, not an IP address."
+msgstr "יש להשתמש בשם מארח, לא בכתובת IP."
+
+#: includes/class-endpoint.php:208
+msgid "That is not a valid public host name."
+msgstr "זה אינו שם מארח ציבורי תקין."
+
+#: includes/class-endpoint.php:213
+msgid "Local and internal host names are not allowed."
+msgstr "שמות מארחים מקומיים ופנימיים אינם מותרים."
+
+#: includes/class-endpoint.php:228
+msgid "The host name could not be resolved. Check the spelling, or try again in a moment."
+msgstr "לא ניתן היה לפענח את שם המארח. יש לבדוק את האיות, או לנסות שוב בעוד רגע."
+
+#: includes/class-endpoint.php:235
+msgid "The host resolves to a private or reserved address, which is not allowed."
+msgstr "שם המארח מפוענח לכתובת פרטית או שמורה, וזה אינו מותר."
+
+#: includes/class-modules.php:55
+#: includes/class-modules.php:71
+msgid "No server API key is set."
+msgstr "לא הוגדר מפתח API של השרת."
+
+#: includes/class-modules.php:63
+msgid "No browser API key is set (Connection tab)."
+msgstr "לא הוגדר מפתח API של הדפדפן (לשונית החיבור)."
+
+#: includes/class-modules.php:79
+msgid "No server API key is set (order and payment events are sent from the server)."
+msgstr "לא הוגדר מפתח API של השרת (אירועי הזמנות ותשלומים נשלחים מהשרת)."
+
+#: includes/class-privacy-policy.php:50
+msgid "Suggested text:"
+msgstr "טקסט מוצע:"
+
+#. translators: %s: host name of the ZipLogger service.
+#: includes/class-privacy-policy.php:53
+#, php-format
+msgid "This site sends technical and usage information to ZipLogger (%s), a service that helps the site's owners find and fix problems and understand how the site is used. What is sent depends on the features the site's owners have switched on, which are described below."
+msgstr "אתר זה שולח מידע טכני ומידע על השימוש ל-ZipLogger (%s), שירות שעוזר לבעלי האתר למצוא ולתקן בעיות ולהבין כיצד נעשה שימוש באתר. מה שנשלח תלוי בתכונות שבעלי האתר הפעילו, המתוארות להלן."
+
+#: includes/class-privacy-policy.php:59
+msgid "Information collected in your browser is sent directly from your browser to ZipLogger, so ZipLogger's servers receive your IP address and browser details (such as the user agent) with each request, as any website you connect to does. For usage events, ZipLogger uses the IP address only to work out an approximate location (country, region and city) and the browser details to record the browser, operating system and device type; the IP address is not stored with the event. How ZipLogger handles the connection itself is described in its privacy policy, linked below."
+msgstr "מידע שנאסף בדפדפן שלך נשלח ישירות מהדפדפן שלך ל-ZipLogger, ולכן השרתים של ZipLogger מקבלים את כתובת ה-IP שלך ואת פרטי הדפדפן שלך (כגון ה-user agent) עם כל בקשה, כמו כל אתר שמתחברים אליו. עבור אירועי שימוש, ZipLogger משתמש בכתובת ה-IP רק כדי לחשב מיקום משוער (מדינה, אזור ועיר), ובפרטי הדפדפן כדי לתעד את הדפדפן, מערכת ההפעלה וסוג המכשיר; כתובת ה-IP אינה נשמרת עם האירוע. האופן שבו ZipLogger מטפל בחיבור עצמו מתואר במדיניות הפרטיות שלו, שהקישור אליה מופיע להלן."
+
+#: includes/class-privacy-policy.php:62
+msgid "Server errors and warnings: the message, the time, a file path inside the site, and technical details such as the WordPress and PHP versions. Passwords, keys, cookies and the contents of requests are removed before anything is sent."
+msgstr "שגיאות ואזהרות בשרת: ההודעה, הזמן, נתיב קובץ בתוך האתר ופרטים טכניים כגון גרסאות WordPress ו-PHP. סיסמאות, מפתחות, עוגיות ותוכן הבקשות מוסרים לפני שנשלח משהו."
+
+#: includes/class-privacy-policy.php:65
+msgid "Errors and slow or failing requests in your browser, and page-load timing: the message, the address of the page without its query string or fragment, and timing figures. This sets no cookie and stores nothing on your device, except that a cookie named ziplogger_li (the value 1) tells the script that you are signed in, when you sign in."
+msgstr "שגיאות ובקשות איטיות או כושלות בדפדפן שלך, ותזמון טעינת העמוד: ההודעה, כתובת העמוד ללא מחרוזת השאילתה או המקטע שלה, ונתוני תזמון. הדבר אינו יוצר עוגייה ואינו שומר דבר במכשיר שלך, מלבד עוגייה בשם ziplogger_li (בערך 1) שמודיעה לסקריפט שהתחברת, בעת ההתחברות."
+
+#: includes/class-privacy-policy.php:69
+msgid "With your consent, the pages you view and the actions you take on this site are recorded using a random identifier that is stored in your browser (localStorage, named zl_anon) and a session identifier (sessionStorage, named zl_sess). These identifiers are not your name or your email address."
+msgstr "בהסכמתך, הצפיות שלך בעמודים והפעולות שלך באתר זה מתועדות באמצעות מזהה אקראי שנשמר בדפדפן שלך (localStorage, בשם zl_anon) ומזהה סשן (sessionStorage, בשם zl_sess). מזהים אלה אינם השם שלך או כתובת האימייל שלך."
+
+#: includes/class-privacy-policy.php:71
+msgid "If you are signed in, a one-way pseudonym of your account is added, so that your visits can be counted together. It cannot be turned back into your user name, your email address or your user id."
+msgstr "אם התחברת לחשבון, מתווסף כינוי חד-כיווני (פסאודונים) של החשבון שלך, כך שניתן יהיה לספור את הביקורים שלך יחד. לא ניתן להמיר אותו בחזרה לשם המשתמש, לכתובת האימייל או למזהה המשתמש שלך."
+
+#: includes/class-privacy-policy.php:77
+msgid "For a sample of visits, and only with your consent, a recording of the page is made in which all text and all form fields are hidden. Payment and password fields, and the sign-in, account, cart and checkout pages, are never recorded. Recording starts when you consent and stops when you withdraw your consent."
+msgstr "עבור מדגם של ביקורים, ורק בהסכמתך, נוצרת הקלטה של העמוד שבה כל הטקסט וכל שדות הטפסים מוסתרים. שדות תשלום וסיסמה, ועמודי ההתחברות, החשבון, העגלה והקופה, אף פעם אינם מוקלטים. ההקלטה מתחילה כאשר ניתנת הסכמתך ונפסקת כאשר הסכמתך נמשכת בחזרה."
+
+#: includes/class-privacy-policy.php:80
+msgid "Requests to this site carry a random trace identifier, so that the site's owners can follow one request through the site. The identifier contains no personal information and is not stored on your device."
+msgstr "בקשות לאתר זה נושאות מזהה טרייס (מעקב) אקראי, כך שבעלי האתר יכולים לעקוב אחר בקשה אחת לאורך האתר. המזהה אינו מכיל מידע אישי ואינו נשמר במכשיר שלך."
+
+#: includes/class-privacy-policy.php:82
+msgid "When a page is slow because of the database, the timing of the slow queries and the part of the site that ran them are sent. The values in those queries (which can include what you entered, such as a search term or an email address) are replaced before they leave this site, unless the site's owners chose to keep complete queries in ZipLogger."
+msgstr "כאשר עמוד איטי בגלל מסד הנתונים, נשלחים התזמון של השאילתות האיטיות והחלק באתר שהריץ אותן. הערכים בשאילתות אלה (שיכולים לכלול את מה שהזנת, כגון מונח חיפוש או כתובת אימייל) מוחלפים לפני שהם יוצאים מהאתר, אלא אם בעלי האתר בחרו לשמור שאילתות מלאות ב-ZipLogger."
+
+#: includes/class-privacy-policy.php:86
+msgid "When an order is placed, changes status or is refunded, its amount, currency, number of items, payment method and status are sent under a reference that is not the order number. Names, addresses, email addresses, phone numbers, order keys and payment details are never sent. If you have consented to analytics, a cookie named ziplogger_v (seven days) lets the order be counted together with your visit."
+msgstr "כאשר מבוצעת הזמנה, משנה סטטוס או מקבלת החזר, הסכום, המטבע, מספר הפריטים, אמצעי התשלום והסטטוס שלה נשלחים תחת הפניה שאינה מספר ההזמנה. שמות, כתובות, כתובות אימייל, מספרי טלפון, מפתחות הזמנה ופרטי תשלום אף פעם לא נשלחים. אם נתת הסכמה לאנליטיקה, עוגייה בשם ziplogger_v (שבעה ימים) מאפשרת לספור את ההזמנה יחד עם הביקור שלך."
+
+#: includes/class-privacy-policy.php:89
+msgid "Your choice about consent is stored in a cookie named ziplogger_consent (six months). You can withdraw your consent at any time; this stops the collection and removes the identifiers from your browser. The \"Do Not Track\" and \"Global Privacy Control\" signals of your browser are respected."
+msgstr "הבחירה שלך לגבי הסכמה נשמרת בעוגייה בשם ziplogger_consent (שישה חודשים). אפשר למשוך את ההסכמה בכל עת; פעולה זו עוצרת את האיסוף ומסירה את המזהים מהדפדפן שלך. אותות \"Do Not Track\" ו-\"Global Privacy Control\" של הדפדפן שלך מכובדים."
+
+#. translators: %s: link to the ZipLogger privacy policy.
+#: includes/class-privacy-policy.php:94
+#, php-format
+msgid "How long ZipLogger keeps the information depends on the site's plan. ZipLogger's own privacy policy is at %s."
+msgstr "משך הזמן ש-ZipLogger שומר את המידע תלוי בתוכנית של האתר. מדיניות הפרטיות של ZipLogger עצמו נמצאת בכתובת %s."
+
+#. translators: %s: setting name.
+#: includes/class-settings-schema.php:364
+#, php-format
+msgid "\"%s\" must be a whole number. The previous value was kept."
+msgstr "\"%s\" חייב להיות מספר שלם. הערך הקודם נשמר."
+
+#. translators: 1: setting name, 2: value that was used instead.
+#: includes/class-settings-schema.php:370
+#, php-format
+msgid "\"%1$s\" was outside the allowed range and was set to %2$d."
+msgstr "\"%1$s\" היה מחוץ לטווח המותר והוגדר ל-%2$d."
+
+#. translators: %s: rejected values.
+#: includes/class-settings-schema.php:383
+#, php-format
+msgid "These selectors were not accepted and were dropped: %s"
+msgstr "הסלקטורים האלה לא התקבלו והושמטו: %s"
+
+#. translators: %s: rejected values.
+#: includes/class-settings-schema.php:392
+#, php-format
+msgid "These paths were not accepted (they must start with \"/\") and were dropped: %s"
+msgstr "הנתיבים האלה לא התקבלו (הם חייבים להתחיל ב-\"/\") והושמטו: %s"
+
+#. translators: %s: rejected values.
+#: includes/class-settings-schema.php:401
+#, php-format
+msgid "These host names were not accepted and were dropped: %s"
+msgstr "שמות המארחים האלה לא התקבלו והושמטו: %s"
+
+#: includes/class-settings-schema.php:408
+msgid "The service name may only contain letters, numbers, dots, dashes and underscores. The previous value was kept."
+msgstr "שם השירות יכול להכיל רק אותיות, ספרות, נקודות, מקפים וקווים תחתונים. הערך הקודם נשמר."
+
+#: includes/class-settings-schema.php:416
+msgid "The very slow query threshold cannot be lower than the slow query threshold; it was set to the same value."
+msgstr "הסף לשאילתה איטית מאוד אינו יכול להיות נמוך מהסף לשאילתה איטית; הוא הוגדר לאותו ערך."
+
+#: includes/class-settings.php:216
+msgid "The site label may only contain letters, numbers, dots, dashes and underscores (up to 64 characters). The previous value was kept."
+msgstr "תווית האתר יכולה להכיל רק אותיות, ספרות, נקודות, מקפים וקווים תחתונים (עד 64 תווים). הערך הקודם נשמר."
+
+#: includes/class-settings.php:227
+msgid "The environment name may only contain lowercase letters, numbers, dots, dashes and underscores. The previous value was kept."
+msgstr "שם הסביבה יכול להכיל רק אותיות קטנות, ספרות, נקודות, מקפים וקווים תחתונים. הערך הקודם נשמר."
+
+#: includes/class-settings.php:237
+msgid "Unknown minimum severity. The previous value was kept."
+msgstr "רמת חומרה מינימלית לא ידועה. הערך הקודם נשמר."
+
+#: includes/class-settings.php:244
+msgid "The slow-request threshold must be between 1 and 60 seconds. The previous value was kept."
+msgstr "הסף לבקשה איטית חייב להיות בין 1 ל-60 שניות. הערך הקודם נשמר."
+
+#. translators: %s: reason the endpoint was rejected.
+#: includes/class-settings.php:272
+#, php-format
+msgid "Endpoint not saved: %s The previous value was kept."
+msgstr "נקודת הקצה לא נשמרה: %s הערך הקודם נשמר."
+
+#: includes/class-settings.php:319
+msgid "server"
+msgstr "שרת"
+
+#: includes/class-settings.php:321
+msgid "browser"
+msgstr "דפדפן"
+
+#: includes/class-settings.php:323
+msgid "read"
+msgstr "קריאה"
+
+#: includes/class-settings.php:339
+msgid "Unknown credential type."
+msgstr "סוג פרטי התחברות לא ידוע."
+
+#: includes/class-settings.php:343
+msgid "That does not look like a ZipLogger API key. Keys contain only letters, numbers and _ - . ~ + / = (8 to 256 characters). The saved key was not changed."
+msgstr "זה לא נראה כמו מפתח API של ZipLogger. מפתחות מכילים רק אותיות, ספרות ו-_ - . ~ + / = (8 עד 256 תווים). המפתח השמור לא שונה."
+
+#. translators: %s: the other credential's name (server, browser or read).
+#: includes/class-settings.php:348
+#, php-format
+msgid "That key is already used as the %s key. Create a separate key in ZipLogger so each one can be revoked on its own. The saved key was not changed."
+msgstr "המפתח הזה כבר משמש כמפתח ה%s. יש ליצור מפתח נפרד ב-ZipLogger כדי שניתן יהיה לבטל כל אחד בנפרד. המפתח השמור לא שונה."
+
+#: includes/class-settings.php:458
+msgid "The configured key is not valid."
+msgstr "המפתח שהוגדר אינו תקין."
+
+#. translators: %s: the other credential's name.
+#: includes/class-settings.php:463
+#, php-format
+msgid "This key is identical to the %s key. Use a separate key for each purpose."
+msgstr "המפתח הזה זהה למפתח ה%s. יש להשתמש במפתח נפרד לכל מטרה."
+
+#: includes/class-signal.php:93
+msgid "Logs"
+msgstr "לוגים"
+
+#: includes/class-transport.php:113
+#: includes/class-worker.php:121
+msgid "No API key is configured."
+msgstr "לא הוגדר מפתח API."
+
+#: includes/class-worker.php:421
+msgid "No API key is configured. Add one and save the settings first."
+msgstr "לא הוגדר מפתח API. יש להוסיף מפתח ולשמור קודם את ההגדרות."
+
+#: includes/class-worker.php:425
+#: includes/dashboard/class-remote.php:57
+msgid "The endpoint is not usable."
+msgstr "לא ניתן להשתמש בנקודת הקצה."
+
+#: includes/class-worker.php:440
+msgid "The test event could not be encoded."
+msgstr "לא ניתן היה לקודד את אירוע הבדיקה."
+
+#: includes/class-worker.php:451
+msgid "ZipLogger received the test event, but a drop rule in your ZipLogger workspace discarded it, so it will not appear in Search. The connection itself works. Check Log processing in ZipLogger if that is not what you want."
+msgstr "ZipLogger קיבל את אירוע הבדיקה, אך כלל השמטה בסביבת העבודה שלך ב-ZipLogger השליך אותו, ולכן הוא לא יופיע ב-Search. החיבור עצמו פועל. אם זה לא מה שרצית, כדאי לבדוק את Log processing ב-ZipLogger."
+
+#: includes/class-worker.php:453
+msgid "ZipLogger accepted the test event."
+msgstr "ZipLogger קיבל את אירוע הבדיקה."
+
+#: includes/class-worker.php:456
+msgid "ZipLogger rejected the API key. Check that it is an ingestion key, that it has not been revoked, and that you copied all of it."
+msgstr "ZipLogger דחה את מפתח ה-API. יש לוודא שזה מפתח קליטה, שהוא לא בוטל ושהועתק במלואו."
+
+#. translators: %s: sanitized error detail.
+#: includes/class-worker.php:459
+#, php-format
+msgid "The test event was not delivered: %s"
+msgstr "אירוע הבדיקה לא נמסר: %s"
+
+#: includes/dashboard/class-ajax.php:38
+msgid "You are not allowed to see this."
+msgstr "אין לך הרשאה לראות את זה."
+
+#: includes/dashboard/class-ajax.php:43
+msgid "Bad request."
+msgstr "בקשה שגויה."
+
+#: includes/dashboard/class-panels.php:59
+msgid "Loading..."
+msgstr "טוען..."
+
+#: includes/dashboard/class-panels.php:60
+msgid "Live data needs JavaScript in this screen. Everything else works without it."
+msgstr "נתונים בזמן אמת דורשים JavaScript במסך זה. כל השאר פועל גם בלעדיו."
+
+#: includes/dashboard/class-panels.php:61
+msgid "Refresh"
+msgstr "רענון"
+
+#: includes/dashboard/class-panels.php:74
+msgid "Unknown panel."
+msgstr "חלונית לא ידועה."
+
+#: includes/dashboard/class-panels.php:86
+msgid "Server errors per hour, last 24 hours"
+msgstr "שגיאות שרת לשעה, 24 השעות האחרונות"
+
+#: includes/dashboard/class-panels.php:90
+msgid "Failed browser requests per hour, last 24 hours"
+msgstr "בקשות דפדפן שנכשלו לשעה, 24 השעות האחרונות"
+
+#: includes/dashboard/class-panels.php:99
+msgid "This panel could not be built."
+msgstr "לא ניתן היה לבנות חלונית זו."
+
+#: includes/dashboard/class-panels.php:131
+#: includes/dashboard/class-panels.php:156
+msgid "Nothing in the last 24 hours."
+msgstr "אין דבר ב-24 השעות האחרונות."
+
+#: includes/dashboard/class-panels.php:133
+msgid "When"
+msgstr "מתי"
+
+#: includes/dashboard/class-panels.php:133
+msgid "Message"
+msgstr "הודעה"
+
+#: includes/dashboard/class-panels.php:138
+msgid "Search these in ZipLogger"
+msgstr "חיפוש אלה ב-ZipLogger"
+
+#: includes/dashboard/class-panels.php:190
+msgid "No measurements in the last 24 hours. They are recorded for a sample of page views once \"Core Web Vitals\" is enabled."
+msgstr "אין מדידות ב-24 השעות האחרונות. הן מתועדות עבור מדגם של צפיות בעמודים לאחר הפעלת \"Core Web Vitals\"."
+
+#: includes/dashboard/class-panels.php:192
+msgid "Core Web Vitals, 75th percentile of recent measurements"
+msgstr "Core Web Vitals, האחוזון ה-75 של המדידות האחרונות"
+
+#: includes/dashboard/class-panels.php:192
+msgid "Metric"
+msgstr "מדד"
+
+#: includes/dashboard/class-panels.php:192
+msgid "75th percentile"
+msgstr "האחוזון ה-75"
+
+#: includes/dashboard/class-panels.php:192
+msgid "Rating"
+msgstr "דירוג"
+
+#: includes/dashboard/class-panels.php:192
+msgid "Measurements"
+msgstr "מדידות"
+
+#: includes/dashboard/class-panels.php:198
+msgid "Good"
+msgstr "טוב"
+
+#: includes/dashboard/class-panels.php:198
+msgid "Needs improvement"
+msgstr "דורש שיפור"
+
+#: includes/dashboard/class-panels.php:198
+msgid "Poor"
+msgstr "חלש"
+
+#: includes/dashboard/class-panels.php:235
+msgid "No request spans in the last 24 hours. They appear once tracing is on and requests have been sampled."
+msgstr "אין ספאנים של בקשות ב-24 השעות האחרונות. הם מופיעים לאחר שהטרייסינג מופעל ובקשות נדגמו."
+
+#: includes/dashboard/class-panels.php:240
+msgid "Server request spans, last 24 hours"
+msgstr "ספאנים של בקשות שרת, 24 השעות האחרונות"
+
+#: includes/dashboard/class-panels.php:241
+msgid "Sampled requests"
+msgstr "בקשות שנדגמו"
+
+#: includes/dashboard/class-panels.php:242
+msgid "With an error status"
+msgstr "עם סטטוס שגיאה"
+
+#: includes/dashboard/class-panels.php:244
+msgid "Latest hourly p95 latency"
+msgstr "השהיית p95 השעתית האחרונה"
+
+#: includes/dashboard/class-panels.php:246
+msgid "Counts cover the requests that were sampled, not every request."
+msgstr "הספירות מכסות את הבקשות שנדגמו, לא כל בקשה."
+
+#: includes/dashboard/class-panels.php:247
+msgid "Sampled requests per hour, last 24 hours"
+msgstr "בקשות שנדגמו לשעה, 24 השעות האחרונות"
+
+#: includes/dashboard/class-panels.php:260
+msgid "Recent failed requests"
+msgstr "בקשות אחרונות שנכשלו"
+
+#: includes/dashboard/class-panels.php:261
+msgid "Recent requests"
+msgstr "בקשות אחרונות"
+
+#: includes/dashboard/class-panels.php:282
+msgid "None in the last 24 hours."
+msgstr "אין ב-24 השעות האחרונות."
+
+#. translators: 1: total count, 2: highest single hour
+#: includes/dashboard/class-panels.php:486
+#, php-format
+msgid "%1$s in total, at most %2$s in one hour."
+msgstr "%1$s בסך הכול, לכל היותר %2$s בשעה אחת."
+
+#: includes/dashboard/class-panels.php:492
+msgid "Show the numbers"
+msgstr "הצגת המספרים"
+
+#: includes/dashboard/class-panels.php:492
+msgid "Hour"
+msgstr "שעה"
+
+#: includes/dashboard/class-panels.php:492
+msgid "Count"
+msgstr "ספירה"
+
+#: includes/dashboard/class-remote.php:51
+msgid "No read key is set. Add one on the Connection tab to see live data here."
+msgstr "לא הוגדר מפתח קריאה. יש להוסיף מפתח בלשונית החיבור כדי לראות כאן נתונים בזמן אמת."
+
+#: includes/dashboard/class-remote.php:76
+msgid "Only ZipLogger's read interface can be queried from here."
+msgstr "מכאן ניתן לשלוח שאילתות רק לממשק הקריאה של ZipLogger."
+
+#: includes/dashboard/class-remote.php:147
+msgid "ZipLogger did not answer in time."
+msgstr "ZipLogger לא ענה בזמן."
+
+#: includes/dashboard/class-remote.php:148
+msgid "The secure connection to ZipLogger could not be verified."
+msgstr "לא ניתן היה לאמת את החיבור המאובטח ל-ZipLogger."
+
+#: includes/dashboard/class-remote.php:149
+msgid "ZipLogger could not be reached."
+msgstr "לא ניתן היה להתחבר ל-ZipLogger."
+
+#: includes/dashboard/class-remote.php:161
+msgid "ZipLogger answered, but not in a format this screen understands."
+msgstr "ZipLogger ענה, אך לא בפורמט שהמסך הזה מבין."
+
+#: includes/dashboard/class-remote.php:172
+msgid "ZipLogger did not accept the read key. It may be revoked, mistyped, or not have the read scope."
+msgstr "ZipLogger לא קיבל את מפתח הקריאה. ייתכן שהוא בוטל, הוקלד בטעות או שאין לו הרשאת קריאה (read scope)."
+
+#: includes/dashboard/class-remote.php:175
+msgid "This ZipLogger server does not offer the read interface (it may be switched off or older)."
+msgstr "שרת ZipLogger זה אינו מציע את ממשק הקריאה (ייתכן שהוא כבוי או בגרסה ישנה יותר)."
+
+#: includes/dashboard/class-remote.php:178
+msgid "ZipLogger is rate-limiting reads right now. Try again in a minute."
+msgstr "ZipLogger מגביל כרגע את קצב הקריאות. יש לנסות שוב בעוד דקה."
+
+#: includes/dashboard/class-remote.php:181
+msgid "ZipLogger did not accept the query."
+msgstr "ZipLogger לא קיבל את השאילתה."
+
+#: includes/dashboard/class-remote.php:184
+msgid "ZipLogger reported a problem. Try again later."
+msgstr "ZipLogger דיווח על בעיה. יש לנסות שוב מאוחר יותר."
+
+#. translators: %d: HTTP status
+#: includes/dashboard/class-remote.php:186
+#, php-format
+msgid "ZipLogger answered with HTTP %d."
+msgstr "ZipLogger ענה עם HTTP %d."

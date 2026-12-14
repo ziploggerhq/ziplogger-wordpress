@@ -69,3 +69,17 @@ docker compose -f docker-compose.e2e.yml --profile tools run --rm -T -v "$PWD/pl
 ```
 
 The file records the generation time, so it changes on every run even when no string did; regenerate it when strings change, not on every build.
+
+### Bundled languages
+
+`languages/` also holds complete translations, as `<domain>-<locale>.po` (the source, editable in Poedit or any gettext editor; kept in the repository, left out of the ZIP) and the compiled `.mo` that WordPress reads and the ZIP ships: de_DE, es_ES, fr_FR, he_IL, it_IT, ja, nl_NL, pl_PL, pt_BR, ru_RU, tr_TR and zh_CN. `Plugin::load_translations()` registers the folder on `init`. A language pack from translate.wordpress.org still wins when the site has one installed (`wp-content/languages/plugins/`): since WordPress 6.7 the bundled folder is only the fallback path of the just-in-time loader, and before 6.7 `load_plugin_textdomain()` tries the language pack first itself.
+
+After regenerating the `.pot`, bring every `.po` up to date, translate the new or changed strings (`tests/phpunit/test-translations.php` fails while any string is missing or untranslated), then compile:
+
+```bash
+docker run --rm -u 33:33 -v "$PWD/plugin/ziplogger:/src" wordpress:cli \
+  wp i18n update-po /src/languages/ziplogger-error-monitoring-session-replay.pot /src/languages/
+docker run --rm -u 33:33 -v "$PWD/plugin/ziplogger:/src" wordpress:cli wp i18n make-mo /src/languages/
+```
+
+The translations were written with an AI model and checked mechanically (placeholders, HTML, URLs, plural forms, `msgfmt -c`); corrections from native speakers are welcome, here or on translate.wordpress.org.

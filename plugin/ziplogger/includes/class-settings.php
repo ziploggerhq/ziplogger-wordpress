@@ -308,6 +308,24 @@ final class Settings {
 	}
 
 	/**
+	 * The translated name of a credential kind, as it reads inside "the %s key" sentences.
+	 *
+	 * @param string $kind server, browser or read.
+	 * @return string
+	 */
+	public static function key_label( $kind ) {
+		switch ( $kind ) {
+			case 'server':
+				return __( 'server', 'ziplogger-error-monitoring-session-replay' );
+			case 'browser':
+				return __( 'browser', 'ziplogger-error-monitoring-session-replay' );
+			case 'read':
+				return __( 'read', 'ziplogger-error-monitoring-session-replay' );
+		}
+		return (string) $kind;
+	}
+
+	/**
 	 * Store a credential of one kind. Returns an error string, or '' on success. Two different kinds
 	 * may never hold the same key: the browser key is public by design and the read key can read data,
 	 * so neither may be the private server key.
@@ -327,7 +345,7 @@ final class Settings {
 		foreach ( array_keys( self::KEY_KINDS ) as $other ) {
 			if ( $other !== $kind && self::raw_key( $other ) === $key ) {
 				/* translators: %s: the other credential's name (server, browser or read). */
-				return sprintf( __( 'That key is already used as the %s key. Create a separate key in ZipLogger so each one can be revoked on its own. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' ), $other );
+				return sprintf( __( 'That key is already used as the %s key. Create a separate key in ZipLogger so each one can be revoked on its own. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' ), self::key_label( $other ) );
 			}
 		}
 		$option = self::KEY_KINDS[ $kind ]['option'];
@@ -442,7 +460,7 @@ final class Settings {
 		foreach ( array_keys( self::KEY_KINDS ) as $other ) {
 			if ( $other !== $kind && self::key( $other ) === $key ) {
 				/* translators: %s: the other credential's name. */
-				return sprintf( __( 'This key is identical to the %s key. Use a separate key for each purpose.', 'ziplogger-error-monitoring-session-replay' ), $other );
+				return sprintf( __( 'This key is identical to the %s key. Use a separate key for each purpose.', 'ziplogger-error-monitoring-session-replay' ), self::key_label( $other ) );
 			}
 		}
 		return '';

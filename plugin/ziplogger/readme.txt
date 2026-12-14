@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,10 @@ Yes. Activate it on single sites, or for the whole network: the sites that exist
 
 It does not capture PHP errors when the request never reaches PHP (a page served by a full-page cache), does not read product analytics or replays back into WordPress (the dashboard links into ZipLogger for those), and cannot recall data already sent. See `docs/LIMITATIONS.md` in the public source repository (https://github.com/ziploggerhq/ziplogger-wordpress).
 
+= Which languages does it speak? =
+
+The settings screen, notices and WP-CLI messages are translated into Chinese (China), Dutch, French, German, Hebrew, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Spanish (Spain) and Turkish, and follow your profile language in WordPress. The translations ship inside the plugin; a language pack from translate.wordpress.org replaces the bundled one when your site has it. Corrections are welcome on translate.wordpress.org or in the public source repository.
+
 = Where is the documentation? =
 
 At https://ziplogger.dev/docs/ : the setup guide, what to do when the key or endpoint changes, reliable delivery on low-traffic sites and answers to common questions. https://ziplogger.dev/demo/ is a demo shop that shows what each module records at every step of a visit.
@@ -128,6 +132,11 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.2.0 =
+* Translations: the settings screen, admin notices and WP-CLI messages now ship in 12 languages: Chinese (China), Dutch, French, German, Hebrew, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Spanish (Spain) and Turkish. WordPress shows them in each user's profile language; a language pack from translate.wordpress.org takes precedence when one is installed.
+* The translation template is up to date with the strings added in 1.1.0.
+* No setting, collected data or behaviour changes.
 
 = 1.1.2 =
 * The plugin is now called "ZipLogger: Monitoring & Session Replay". Only the name changes: no setting, collected data or behaviour changes.
@@ -161,6 +170,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+The plugin's screens are now available in 12 more languages. No settings or behaviour change.
 
 = 1.1.2 =
 The plugin has a shorter name, "ZipLogger: Monitoring & Session Replay". Nothing else changes.

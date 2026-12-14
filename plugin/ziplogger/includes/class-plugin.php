@@ -59,6 +59,7 @@ final class Plugin {
 			Scheduler::ensure_watchdog();
 		}
 		Transport::register_hooks();
+		add_action( 'init', array( $this, 'load_translations' ), 1 );
 		if ( is_multisite() ) {
 			add_action( 'wp_initialize_site', array( Lifecycle::class, 'new_site' ), 200 );
 		}
@@ -206,6 +207,20 @@ final class Plugin {
 			$this->collectors['http'] = new Collectors\Http_Api( $this->recorder() );
 			$this->collectors['http']->register();
 		}
+	}
+
+	/**
+	 * Registers the translations bundled in languages/ (de_DE, fr_FR, he_IL and others).
+	 *
+	 * WordPress still prefers a language pack from translate.wordpress.org when one is installed in
+	 * wp-content/languages/plugins: since 6.7 the bundled folder is only the fallback path of the
+	 * just-in-time loader, and before 6.7 this function tried the language pack first itself.
+	 *
+	 * @return void
+	 */
+	public function load_translations() {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled translations; language packs still win.
+		load_plugin_textdomain( 'ziplogger-error-monitoring-session-replay', false, dirname( plugin_basename( ZIPLOGGER_FILE ) ) . '/languages' );
 	}
 
 	/**
