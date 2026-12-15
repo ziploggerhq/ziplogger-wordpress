@@ -1,0 +1,195 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { setupDom, baseConfig } from './env.mjs';
+
+let env = setupDom();
+const { boot } = await import('../src/index.js');
+const { createAgentDetection, patternToRegExp, IGNORE_SELECTOR, wantsAgentDetection, loadDetector } = await import('../src/agents.js');
+const { createConsent } = await import('../src/consent.js');
+
+const DETECTION = { enabled: true, platform: 'wordpress', sdk: 'wordpress/1.3.0', excludePaths: ['/members/**', '/private/*'], cookieName: '__zl_bv', scriptUrl: 'https://shop.example.test/wp-content/plugins/z/assets/js/ziplogger-agents.min.js?ver=1' };
+
+// The detector bundle is loaded lazily; in jsdom a fake stands in for it (window.__ziploggerActor).
+function fakeDetector(win) {
+  const seen = [];
+  win.__ziploggerActor = (client, options) => { seen.push({ client, options }); return { stop() { seen.stopped = (seen.stopped || 0) + 1; } }; };
+  return seen;
+}
+
+function page(cfgOverrides = {}, url = 'https://shop.example.test/') {
+  env = setupDom({ url });
+  const cfg = baseConfig(cfgOverrides);
+  const el = env.doc.createElement('script');
+  el.type = 'application/json';
+  el.id = 'ziplogger-config';
+  el.textContent = JSON.stringify(cfg);
+  env.doc.head.appendChild(el);
+  return { cfg, env };
+}
+
+test('path patterns become the expressions the SDK matches, like the server does', () => {
+  const deep = patternToRegExp('/members/**');
+  assert.ok(deep.test('/members'));
+  assert.ok(deep.test('/members/a/b'));
+  assert.ok(!deep.test('/membership'));
+  const one = patternToRegExp('/private/*');
+  assert.ok(one.test('/private'));
+  assert.ok(one.test('/private/x'));
+  assert.ok(!one.test('/private/x/y'));
+  const mid = patternToRegExp('/shop/*/reviews');
+  assert.ok(mid.test('/shop/hat/reviews'));
+  assert.ok(!mid.test('/shop/a/b/reviews'));
+  assert.ok(patternToRegExp('/Exact.html').test('/exact.html'), 'case-insensitive, dots literal');
+  assert.ok(!patternToRegExp('/Exact.html').test('/exactxhtml'));
+  assert.equal(patternToRegExp('no-slash'), null);
+  assert.equal(patternToRegExp(''), null);
+});
+
+test('the ignore selector covers passwords, WooCommerce payment areas and data-zl-no-track', () => {
+  for (const s of ['input[type="password"]', '#payment', '.wc_payment_methods', '.payment_box', '.wc-block-checkout__payment-method', '.wc-block-components-payment-method', '[data-zl-no-track]']) {
+    assert.ok(IGNORE_SELECTOR.split(',').includes(s), s);
+  }
+  // A valid selector list: closest() must accept it.
+  const p = page();
+  const input = p.env.doc.createElement('input');
+  input.type = 'password';
+  p.env.doc.body.appendChild(input);
+  assert.equal(input.closest(IGNORE_SELECTOR), input);
+});
+
+test('the detector gets the WordPress platform, the plugin version, the exclusions and the selector', () => {
+  const p = page();
+  const seen = [];
+  const consent = createConsent({ policy: { browser: 'none' }, cookie: 'c', honorDnt: false }, { win: p.env.win, doc: p.env.doc });
+  const client = { identity: { sessionId: 's' } };
+  const a = createAgentDetection({ cfg: { agentDetection: DETECTION }, client, consent, attach: (c, o) => { seen.push([c, o]); return { stop() {} }; } });
+  a.sync();
+  assert.equal(a.state(), 'on');
+  assert.equal(seen.length, 1);
+  const [c, o] = seen[0];
+  assert.equal(c, client);
+  assert.equal(o.platform, 'wordpress');
+  assert.equal(o.sdk, 'wordpress/1.3.0');
+  assert.equal(o.ignoreSelector, IGNORE_SELECTOR);
+  assert.equal(o.cookie, true);
+  assert.equal(o.cookieName, '__zl_bv');
+  assert.equal(o.excludePaths.length, 2);
+  assert.ok(o.excludePaths.every((r) => r instanceof RegExp));
+  a.sync();
+  assert.equal(seen.length, 1, 'started once');
+});
+
+test('the detector waits for browser consent and stops when it is withdrawn', () => {
+  const p = page();
+  const consent = createConsent({ policy: { browser: 'required' }, cookie: 'c', honorDnt: false }, { win: p.env.win, doc: p.env.doc });
+  let started = 0;
+  let stopped = 0;
+  const a = createAgentDetection({ cfg: { agentDetection: DETECTION }, client: {}, consent, attach: () => { started++; return { stop() { stopped++; } }; } });
+  a.sync();
+  assert.equal(started, 0);
+  assert.equal(a.state(), 'off');
+  consent.grant('browser');
+  a.sync();
+  assert.equal(started, 1);
+  consent.revoke('browser');
+  a.sync();
+  assert.equal(stopped, 1);
+  assert.equal(a.state(), 'off');
+});
+
+test('a detector that cannot start never breaks the page', () => {
+  const p = page();
+  const consent = createConsent({ policy: { browser: 'none' }, cookie: 'c' }, { win: p.env.win, doc: p.env.doc });
+  const a = createAgentDetection({ cfg: { agentDetection: DETECTION }, client: {}, consent, attach: () => { throw new Error('x'); } });
+  a.sync();
+  assert.equal(a.state(), 'error');
+});
+
+test('boot attaches the detector only when the site switched detection on', async () => {
+  assert.equal(wantsAgentDetection(baseConfig()), false);
+  assert.equal(wantsAgentDetection(baseConfig({ agentDetection: { enabled: false } })), false);
+
+  const off = page();
+  const none = fakeDetector(off.env.win);
+  const apiOff = boot(off.env.win, off.env.doc);
+  await off.env.settle();
+  assert.equal(apiOff.status().agentDetection, 'off');
+  assert.equal(apiOff._internal.agents, null);
+  assert.equal(none.length, 0);
+  assert.equal(off.env.doc.querySelectorAll('script[src*="ziplogger-agents"]').length, 0, 'the detector bundle is not even fetched');
+
+  const on = page({ agentDetection: DETECTION });
+  const seen = fakeDetector(on.env.win);
+  const api = boot(on.env.win, on.env.doc);
+  await on.env.settle();
+  assert.equal(api.status().agentDetection, 'on');
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].client, api._internal.client, 'the plugin\'s own client, with the plugin\'s session id');
+  assert.equal(seen[0].options.platform, 'wordpress');
+  assert.equal(seen[0].options.sdk, 'wordpress/1.3.0');
+  assert.equal(seen[0].options.ignoreSelector, IGNORE_SELECTOR);
+});
+
+test('boot keeps the detector off until browser consent is given, and stops it on withdrawal', async () => {
+  const p = page({ agentDetection: DETECTION, consent: { policy: { browser: 'required', analytics: 'required', replay: 'required', commerce: 'none' }, honorDnt: false } });
+  const seen = fakeDetector(p.env.win);
+  const api = boot(p.env.win, p.env.doc);
+  await p.env.settle();
+  assert.equal(api.status().agentDetection, 'off');
+  assert.equal(seen.length, 0);
+  api.consent.grant('browser');
+  await p.env.settle();
+  assert.equal(api.status().agentDetection, 'on');
+  assert.equal(seen.length, 1);
+  p.env.win.sessionStorage.setItem('zl_bv', '{"t":"x","e":9999999999}');
+  p.env.cookie('__zl_bv', 'token');
+  api.consent.revoke('browser');
+  assert.equal(api.status().agentDetection, 'off');
+  assert.equal(seen.stopped, 1);
+  assert.equal(p.env.win.sessionStorage.getItem('zl_bv'), null, 'the kept token is removed with the consent');
+  assert.ok(!/__zl_bv=/.test(p.env.doc.cookie), 'and so is the cookie');
+});
+
+test('without the bundle already on the page, boot fetches it once from the configured address', async () => {
+  const p = page({ agentDetection: DETECTION });
+  boot(p.env.win, p.env.doc);
+  await p.env.settle();
+  const scripts = p.env.doc.querySelectorAll('script[src*="ziplogger-agents"]');
+  assert.equal(scripts.length, 1);
+  assert.equal(scripts[0].src, DETECTION.scriptUrl);
+  assert.equal(p.env.win.ZipLoggerWP.status().agentDetection, 'loading');
+  scripts[0].dispatchEvent(new p.env.win.Event('error'));
+  await p.env.settle();
+  assert.equal(p.env.win.ZipLoggerWP.status().agentDetection, 'error', 'a blocked bundle is reported, never thrown');
+});
+
+test('the loader refuses an address that is not http(s)', async () => {
+  const p = page();
+  await assert.rejects(loadDetector(p.env.win, p.env.doc, 'javascript:alert(1)'));
+  await assert.rejects(loadDetector(p.env.win, p.env.doc, ''));
+  assert.equal(p.env.doc.querySelectorAll('script[src]').length, 0);
+});
+
+test('an excluded page is never observed (real SDK detector)', async () => {
+  const { attachActorDetector } = await import('@ziplogger/browser/actor');
+  const p = page({ agentDetection: DETECTION, consent: { policy: { browser: 'required', analytics: 'required', replay: 'required', commerce: 'none' }, honorDnt: false } }, 'https://shop.example.test/members/area');
+  p.env.win.__ziploggerActor = attachActorDetector;
+  const api = boot(p.env.win, p.env.doc);
+  api.consent.grant('browser');
+  await p.env.settle();
+  p.env.doc.dispatchEvent(new p.env.win.Event('pointermove'));
+  await p.env.settle();
+  assert.equal(p.env.callsTo('/ingest/v1/actor').length, 0);
+  // SDK 0.10.0: stop() on a detector that never started (excluded page) throws a ReferenceError. The plugin
+  // must absorb it: withdrawing consent here must not throw into the page.
+  assert.doesNotThrow(() => api.consent.revoke('browser'));
+  assert.equal(api.status().agentDetection, 'off');
+});
+
+test('the configuration the detector runs from carries no secret and nothing visitor-specific', () => {
+  const p = page({ agentDetection: DETECTION });
+  const text = p.env.doc.getElementById('ziplogger-config').textContent;
+  const cfg = JSON.parse(text);
+  assert.deepEqual(Object.keys(cfg.agentDetection).sort(), ['cookieName', 'enabled', 'excludePaths', 'platform', 'scriptUrl', 'sdk']);
+  assert.ok(!/botprotect/i.test(text));
+});

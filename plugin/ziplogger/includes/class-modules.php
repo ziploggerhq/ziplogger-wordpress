@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Modules {
 
-	const ALL = array( 'logs', 'browser', 'analytics', 'replay', 'tracing', 'woocommerce' );
+	const ALL = array( 'logs', 'browser', 'analytics', 'replay', 'tracing', 'woocommerce', 'agents' );
 
 	/**
 	 * Whether WooCommerce is loaded.
@@ -35,6 +35,10 @@ final class Modules {
 	 * @return bool
 	 */
 	public static function enabled( $module ) {
+		if ( 'agents' === $module ) {
+			$a = Settings::get()['agents'];
+			return ! empty( $a['enabled'] ) || ! empty( $a['protect'] );
+		}
 		return 'logs' === $module ? Settings::is_enabled() : Settings::module_enabled( $module );
 	}
 
@@ -79,6 +83,34 @@ final class Modules {
 					$reasons[] = __( 'No server API key is set (order and payment events are sent from the server).', 'ziplogger-error-monitoring-session-replay' );
 				}
 				break;
+			case 'agents':
+				$reasons = self::agent_blockers( Settings::get()['agents'] );
+				break;
+		}
+		return $reasons;
+	}
+
+	/**
+	 * What keeps Agent Detection from running with these settings: detection needs the public browser key,
+	 * protection needs the secret Bot Protection key.
+	 *
+	 * @param array $agents Agent Detection settings.
+	 * @return string[]
+	 */
+	public static function agent_blockers( array $agents ) {
+		$reasons = array();
+		if ( ! empty( $agents['enabled'] ) ) {
+			if ( '' === Settings::browser_key() ) {
+				$problem   = Settings::key_problem( 'browser' );
+				$reasons[] = '' !== $problem ? $problem : __( 'Detection needs a browser API key (Connection tab).', 'ziplogger-error-monitoring-session-replay' );
+			}
+			if ( '' !== Settings::endpoint_problem() ) {
+				$reasons[] = Settings::endpoint_problem();
+			}
+		}
+		if ( ! empty( $agents['protect'] ) && '' === Agents\Agents::key() ) {
+			$problem   = Settings::key_problem( 'botprotect' );
+			$reasons[] = '' !== $problem ? $problem : __( 'Protection needs a Bot Protection key (this tab).', 'ziplogger-error-monitoring-session-replay' );
 		}
 		return $reasons;
 	}
@@ -99,7 +131,7 @@ final class Modules {
 	 * @return bool
 	 */
 	public static function frontend_needed() {
-		if ( self::effective( 'browser' ) || self::effective( 'analytics' ) || self::effective( 'replay' ) ) {
+		if ( self::effective( 'browser' ) || self::effective( 'analytics' ) || self::effective( 'replay' ) || Agents\Agents::detection_effective() ) {
 			return true;
 		}
 		$s = Settings::get();

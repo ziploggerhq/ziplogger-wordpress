@@ -1,17 +1,16 @@
-# Translation of ZipLogger: Monitoring & Session Replay into Dutch.
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl_NL\n"
+"Language-Team: Dutch\n"
+"Last-Translator: ZipLogger\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-15T00:20:37+00:00\n"
+"POT-Creation-Date: 2026-12-15T00:20:37+00:00\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.2.0\n"
 "Report-Msgid-Bugs-To: https://ziplogger.ai/\n"
-"PO-Revision-Date: 2026-12-14 18:50+0000\n"
-"Last-Translator: ZipLogger\n"
-"Language-Team: Dutch\n"
-"Language: nl_NL\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Domain: ziplogger-error-monitoring-session-replay\n"
 
 #. Plugin Name of the plugin
@@ -31,9 +30,9 @@ msgstr "Foutmonitoring voor server en browser, analytics, gemaskeerde Session Re
 
 #. Author of the plugin
 #: ziplogger.php:9
-#: includes/admin/class-settings-page.php:100
-#: includes/admin/class-settings-page.php:101
-#: includes/admin/class-settings-page.php:592
+#: includes/admin/class-settings-page.php:102
+#: includes/admin/class-settings-page.php:103
+#: includes/admin/class-settings-page.php:699
 msgid "ZipLogger"
 msgstr "ZipLogger"
 
@@ -690,86 +689,145 @@ msgid "Analytics"
 msgstr "Analytics"
 
 #: includes/admin/class-settings-page.php:52
+#: includes/admin/tabs/class-agent-detection.php:34
+msgid "Agent Detection"
+msgstr "Agent Detection"
+
+#: includes/admin/class-settings-page.php:53
 msgid "Privacy and consent"
 msgstr "Privacy en toestemming"
 
-#: includes/admin/class-settings-page.php:53
+#: includes/admin/class-settings-page.php:54
 #: includes/admin/tabs/class-diagnostics.php:38
 msgid "Diagnostics"
 msgstr "Diagnose"
 
-#: includes/admin/class-settings-page.php:88
+#: includes/admin/class-settings-page.php:90
 msgid "Documentation"
 msgstr "Documentatie"
 
-#: includes/admin/class-settings-page.php:89
+#: includes/admin/class-settings-page.php:91
 msgid "Demo shop"
 msgstr "Demowinkel"
 
-#: includes/admin/class-settings-page.php:129
+#: includes/admin/class-settings-page.php:131
 msgid "Settings"
 msgstr "Instellingen"
 
-#: includes/admin/class-settings-page.php:156
+#: includes/admin/class-settings-page.php:158
 msgid "Sorry, you are not allowed to manage ZipLogger."
 msgstr "Sorry, je hebt geen toestemming om ZipLogger te beheren."
 
-#: includes/admin/class-settings-page.php:200
+#: includes/admin/class-settings-page.php:202
 msgid "Collection is on, but there is no server API key yet, so nothing can be delivered. Events wait in the local queue."
 msgstr "Het verzamelen is ingeschakeld, maar er is nog geen server-API-sleutel, dus er kan niets worden geleverd. Events wachten in de lokale wachtrij."
 
 #. translators: 1: module name, 2: what is missing.
-#: includes/admin/class-settings-page.php:236
+#: includes/admin/class-settings-page.php:238
+#: includes/admin/class-settings-page.php:304
+#: includes/admin/class-settings-page.php:309
 #, php-format
 msgid "%1$s was not switched on: %2$s"
 msgstr "%1$s is niet ingeschakeld: %2$s"
 
-#: includes/admin/class-settings-page.php:244
+#: includes/admin/class-settings-page.php:252
 msgid "Unknown settings section."
 msgstr "Onbekende instellingensectie."
 
-#: includes/admin/class-settings-page.php:252
-#: includes/admin/class-settings-page.php:362
-#: includes/admin/class-settings-page.php:364
+#: includes/admin/class-settings-page.php:260
+#: includes/admin/class-settings-page.php:469
+#: includes/admin/class-settings-page.php:471
 msgid "Settings saved."
 msgstr "Instellingen opgeslagen."
 
-#: includes/admin/class-settings-page.php:270
+#: includes/admin/class-settings-page.php:283
+msgid "The saved Bot Protection key was removed."
+msgstr "De opgeslagen Bot Protection-sleutel is verwijderd."
+
+#: includes/admin/class-settings-page.php:291
+msgid "The Bot Protection key was saved."
+msgstr "De Bot Protection-sleutel is opgeslagen."
+
+#: includes/admin/class-settings-page.php:304
+msgid "detection needs a browser API key on the Connection tab first."
+msgstr "detectie heeft eerst een browser-API-sleutel nodig op de tab Verbinding."
+
+#: includes/admin/class-settings-page.php:309
+msgid "protection needs a Bot Protection key first."
+msgstr "bescherming heeft eerst een Bot Protection-sleutel nodig."
+
+#. translators: %s: what went wrong.
+#: includes/admin/class-settings-page.php:318
+#, php-format
+msgid "The policy could not be fetched yet: %s"
+msgstr "Het beleid kon nog niet worden opgehaald: %s"
+
+#: includes/admin/class-settings-page.php:322
+msgid "Enforce mode is on: unverified visitors are now asked to verify on protected forms and APIs. If you are ever locked out, define ZIPLOGGER_DISABLE_AGENT_PROTECTION in wp-config.php."
+msgstr "De modus Afdwingen staat aan: niet-geverifieerde bezoekers wordt nu gevraagd zich te verifiëren bij beschermde formulieren en API's. Als je ooit wordt buitengesloten, definieer dan ZIPLOGGER_DISABLE_AGENT_PROTECTION in wp-config.php."
+
+#: includes/admin/class-settings-page.php:339
+msgid "Add a Bot Protection key on the Agent Detection tab first."
+msgstr "Voeg eerst een Bot Protection-sleutel toe op de tab Agent Detection."
+
+#. translators: %d: policy version.
+#: includes/admin/class-settings-page.php:349
+#, php-format
+msgid "Connected. The policy is unchanged (version %d)."
+msgstr "Verbonden. Het beleid is ongewijzigd (versie %d)."
+
+#. translators: %d: policy version.
+#: includes/admin/class-settings-page.php:352
+#, php-format
+msgid "Connected. Policy version %d was fetched."
+msgstr "Verbonden. Beleidsversie %d is opgehaald."
+
+#: includes/admin/class-settings-page.php:356
+msgid "ZipLogger refused the Bot Protection key. Check that it is a key with the botprotect scope and that it was not revoked."
+msgstr "ZipLogger heeft de Bot Protection-sleutel geweigerd. Controleer of het een sleutel met de scope botprotect is en of hij niet is ingetrokken."
+
+#. translators: %s: what went wrong.
+#: includes/admin/class-settings-page.php:359
+#, php-format
+msgid "The policy could not be fetched: %s"
+msgstr "Het beleid kon niet worden opgehaald: %s"
+
+#: includes/admin/class-settings-page.php:377
 msgid "add a browser API key on the Connection tab first."
 msgstr "voeg eerst een browser-API-sleutel toe op de tab Verbinding."
 
-#: includes/admin/class-settings-page.php:273
-#: includes/admin/class-settings-page.php:283
+#: includes/admin/class-settings-page.php:380
+#: includes/admin/class-settings-page.php:390
 msgid "add a server API key on the Connection tab first."
 msgstr "voeg eerst een server-API-sleutel toe op de tab Verbinding."
 
-#: includes/admin/class-settings-page.php:276
+#: includes/admin/class-settings-page.php:383
 msgid "browser-to-server tracing needs a browser API key."
 msgstr "tracing van browser naar server vereist een browser-API-sleutel."
 
-#: includes/admin/class-settings-page.php:280
-#: includes/class-modules.php:76
+#: includes/admin/class-settings-page.php:387
+#: includes/class-modules.php:80
 msgid "WooCommerce is not active on this site."
 msgstr "WooCommerce is niet actief op deze site."
 
 #. translators: %s: server, browser or read.
-#: includes/admin/class-settings-page.php:314
+#: includes/admin/class-settings-page.php:421
 #, php-format
 msgid "The saved %s key was removed."
 msgstr "De opgeslagen %ssleutel is verwijderd."
 
 #. translators: %s: server, browser or read.
-#: includes/admin/class-settings-page.php:322
+#: includes/admin/class-settings-page.php:429
 #, php-format
 msgid "The %s key was saved."
 msgstr "De %ssleutel is opgeslagen."
 
-#: includes/admin/class-settings-page.php:324
+#: includes/admin/class-settings-page.php:431
 msgid "ZipLogger keys normally start with \"zk_\". If sending fails, check that you copied the right key."
 msgstr "ZipLogger-sleutels beginnen normaal gesproken met \"zk_\". Als verzenden mislukt, controleer dan of je de juiste sleutel hebt gekopieerd."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:346
+#: includes/admin/class-settings-page.php:453
 #, php-format
 msgid "%d queued item collected for the previous destination will now be sent to the new one, as you chose."
 msgid_plural "%d queued items collected for the previous destination will now be sent to the new one, as you chose."
@@ -777,7 +835,7 @@ msgstr[0] "%d item in de wachtrij dat voor de vorige bestemming is verzameld, wo
 msgstr[1] "%d items in de wachtrij die voor de vorige bestemming zijn verzameld, worden nu naar de nieuwe verzonden, zoals je hebt gekozen."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:351
+#: includes/admin/class-settings-page.php:458
 #, php-format
 msgid "%d queued item collected for the previous destination was discarded, as you chose."
 msgid_plural "%d queued items collected for the previous destination were discarded, as you chose."
@@ -785,19 +843,19 @@ msgstr[0] "%d item in de wachtrij dat voor de vorige bestemming is verzameld, is
 msgstr[1] "%d items in de wachtrij die voor de vorige bestemming zijn verzameld, zijn verwijderd, zoals je hebt gekozen."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:354
+#: includes/admin/class-settings-page.php:461
 #, php-format
 msgid "%d queued item was collected for the previous key or endpoint. It is HELD, not sent, because the new key may belong to a different workspace. Choose what to do with it on the Connection tab."
 msgid_plural "%d queued items were collected for the previous key or endpoint. They are HELD, not sent, because the new key may belong to a different workspace. Choose what to do with them on the Connection tab."
 msgstr[0] "%d item in de wachtrij is verzameld voor de vorige sleutel of het vorige endpoint. Het wordt VASTGEHOUDEN, niet verzonden, omdat de nieuwe sleutel bij een andere workspace kan horen. Kies op de tab Verbinding wat ermee moet gebeuren."
 msgstr[1] "%d items in de wachtrij zijn verzameld voor de vorige sleutel of het vorige endpoint. Ze worden VASTGEHOUDEN, niet verzonden, omdat de nieuwe sleutel bij een andere workspace kan horen. Kies op de tab Verbinding wat ermee moet gebeuren."
 
-#: includes/admin/class-settings-page.php:382
+#: includes/admin/class-settings-page.php:489
 msgid "Add a server API key first."
 msgstr "Voeg eerst een server-API-sleutel toe."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:386
+#: includes/admin/class-settings-page.php:493
 #, php-format
 msgid "%d held item will now be sent to the current destination."
 msgid_plural "%d held items will now be sent to the current destination."
@@ -805,7 +863,7 @@ msgstr[0] "%d vastgehouden item wordt nu naar de huidige bestemming verzonden."
 msgstr[1] "%d vastgehouden items worden nu naar de huidige bestemming verzonden."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:392
+#: includes/admin/class-settings-page.php:499
 #, php-format
 msgid "%d held item was discarded."
 msgid_plural "%d held items were discarded."
@@ -813,59 +871,462 @@ msgstr[0] "%d vastgehouden item is verwijderd."
 msgstr[1] "%d vastgehouden items zijn verwijderd."
 
 #. translators: 1: HTTP status code, 2: number of events accepted.
-#: includes/admin/class-settings-page.php:415
+#: includes/admin/class-settings-page.php:522
 #, php-format
 msgid "ZipLogger accepted the test event (HTTP %1$d, %2$d event). \"Accepted\" means it was received and queued for indexing; it can take a short while to appear in Search."
 msgid_plural "ZipLogger accepted the test event (HTTP %1$d, %2$d events). \"Accepted\" means it was received and queued for indexing; it can take a short while to appear in Search."
 msgstr[0] "ZipLogger heeft het testevent geaccepteerd (HTTP %1$d, %2$d event). \"Geaccepteerd\" betekent dat het is ontvangen en in de wachtrij is gezet voor indexering; het kan even duren voordat het in Search verschijnt."
 msgstr[1] "ZipLogger heeft het testevent geaccepteerd (HTTP %1$d, %2$d events). \"Geaccepteerd\" betekent dat het is ontvangen en in de wachtrij is gezet voor indexering; het kan even duren voordat het in Search verschijnt."
 
-#: includes/admin/class-settings-page.php:455
+#: includes/admin/class-settings-page.php:562
 #, php-format
 msgid "The read key works. It belongs to the workspace \"%s\"."
 msgstr "De leessleutel werkt. Hij hoort bij de workspace \"%s\"."
 
-#: includes/admin/class-settings-page.php:456
+#: includes/admin/class-settings-page.php:563
 msgid "The read key works."
 msgstr "De leessleutel werkt."
 
-#: includes/admin/class-settings-page.php:489
+#: includes/admin/class-settings-page.php:596
 msgid "Server collection is switched off, so queued items are not being delivered. Turn it on to send them."
 msgstr "Het verzamelen op de server is uitgeschakeld, dus items in de wachtrij worden niet geleverd. Schakel het in om ze te verzenden."
 
 #. translators: 1: items delivered, 2: items still waiting.
-#: includes/admin/class-settings-page.php:497
+#: includes/admin/class-settings-page.php:604
 #, php-format
 msgid "Delivered %1$d items. %2$d still waiting."
 msgstr "%1$d items geleverd. %2$d wachten nog."
 
 #. translators: %s: error detail
-#: includes/admin/class-settings-page.php:500
+#: includes/admin/class-settings-page.php:607
 #, php-format
 msgid "Last error: %s"
 msgstr "Laatste fout: %s"
 
 #. translators: %d: number of items.
-#: includes/admin/class-settings-page.php:523
+#: includes/admin/class-settings-page.php:630
 #, php-format
 msgid "Cleared %d queued item."
 msgid_plural "Cleared %d queued items."
 msgstr[0] "%d item uit de wachtrij gewist."
 msgstr[1] "%d items uit de wachtrij gewist."
 
-#: includes/admin/class-settings-page.php:580
+#: includes/admin/class-settings-page.php:687
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Sorry, je hebt geen toestemming om deze pagina te bekijken."
 
-#: includes/admin/class-settings-page.php:599
+#: includes/admin/class-settings-page.php:706
 msgid "ZipLogger sections"
 msgstr "ZipLogger-secties"
 
 #. translators: 1: date and time, 2: how long ago.
-#: includes/admin/class-settings-page.php:694
+#: includes/admin/class-settings-page.php:804
 #, php-format
 msgid "%1$s (%2$s ago)"
 msgstr "%1$s (%2$s geleden)"
+
+#: includes/admin/tabs/class-agent-detection.php:35
+msgid "Tells people apart from AI agents, headless browsers and scripts, and can keep automated traffic away from your login, comment, checkout and account forms and your APIs. ZipLogger classifies each visitor from how the pointer and keys are used; a visitor classified as a person gets a short-lived signed token that this site checks locally, without asking ZipLogger on every request."
+msgstr "Onderscheidt mensen van AI-agents, headless browsers en scripts, en kan geautomatiseerd verkeer weghouden van je inlog-, reactie-, afreken- en accountformulieren en je API's. ZipLogger classificeert elke bezoeker aan de hand van hoe de aanwijzer en de toetsen worden gebruikt; een bezoeker die als persoon is geclassificeerd, krijgt een kortlevend ondertekend token dat deze site lokaal controleert, zonder bij elk verzoek ZipLogger te raadplegen."
+
+#: includes/admin/tabs/class-agent-detection.php:38
+msgid "A browser API key, for detection (Connection tab)"
+msgstr "Een browser-API-sleutel, voor detectie (tab Verbinding)"
+
+#: includes/admin/tabs/class-agent-detection.php:39
+msgid "A Bot Protection key, for protection and the status below (this tab)"
+msgstr "Een Bot Protection-sleutel, voor bescherming en de status hieronder (deze tab)"
+
+#: includes/admin/tabs/class-agent-detection.php:40
+msgid "PHP's OpenSSL extension, to check verification tokens"
+msgstr "De OpenSSL-extensie van PHP, om verificatietokens te controleren"
+
+#: includes/admin/tabs/class-agent-detection.php:42
+#: includes/admin/tabs/class-module.php:183
+msgid "Requirements"
+msgstr "Vereisten"
+
+#: includes/admin/tabs/class-agent-detection.php:44
+#: includes/admin/tabs/class-module.php:185
+msgid "(met)"
+msgstr "(voldaan)"
+
+#: includes/admin/tabs/class-agent-detection.php:44
+#: includes/admin/tabs/class-module.php:185
+msgid "(missing)"
+msgstr "(ontbreekt)"
+
+#: includes/admin/tabs/class-agent-detection.php:49
+msgid "Switched on, but not running:"
+msgstr "Ingeschakeld, maar niet actief:"
+
+#: includes/admin/tabs/class-agent-detection.php:53
+#: includes/admin/tabs/class-module.php:44
+msgid "Data collected"
+msgstr "Verzamelde gegevens"
+
+#: includes/admin/tabs/class-agent-detection.php:53
+msgid "Timing statistics of pointer movement, scrolling and key presses (intervals and their spread), plus the browser's user agent. Never pointer positions, typed text, passwords, payment details or form values. Password fields, payment areas and anything marked data-zl-no-track are ignored."
+msgstr "Timingstatistieken van aanwijzerbewegingen, scrollen en toetsaanslagen (intervallen en hun spreiding), plus de user agent van de browser. Nooit aanwijzerposities, getypte tekst, wachtwoorden, betaalgegevens of formulierwaarden. Wachtwoordvelden, betaalgedeelten en alles wat met data-zl-no-track is gemarkeerd, worden genegeerd."
+
+#: includes/admin/tabs/class-agent-detection.php:54
+#: includes/admin/tabs/class-module.php:45
+msgid "Effect on traffic"
+msgstr "Effect op verkeer"
+
+#: includes/admin/tabs/class-agent-detection.php:54
+msgid "Detection: a few small reports per page view while the visitor is being observed. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
+msgstr "Detectie: een paar kleine meldingen per paginaweergave terwijl de bezoeker wordt geobserveerd. Bescherming: één beleidsverzoek per minuut en één beslissingsrapport per minuut vanaf deze server, op de achtergrond; niets in het pad van het verzoek."
+
+#: includes/admin/tabs/class-agent-detection.php:55
+msgid "Caching"
+msgstr "Caching"
+
+#: includes/admin/tabs/class-agent-detection.php:55
+msgid "The local rule only covers form submissions, AJAX, add-to-cart and REST API writes, never plain page views, so cached pages are unaffected. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
+msgstr "De lokale regel dekt alleen formulierverzendingen, AJAX, toevoegen aan winkelwagen en schrijfacties via de REST API, nooit gewone paginaweergaven, dus pagina's in de cache worden niet beïnvloed. Pagina's die door een paginacache of CDN worden geleverd, draaien geen PHP, dus padregels van ZipLogger kunnen er ook niet op worden toegepast. Elke verificatie-, blokkeer- en foutrespons wordt als no-store gemarkeerd."
+
+#: includes/admin/tabs/class-agent-detection.php:62
+msgid "Observation window"
+msgstr "Observatievenster"
+
+#. translators: %d: seconds.
+#: includes/admin/tabs/class-agent-detection.php:66
+#: includes/admin/tabs/class-agent-detection.php:101
+#, php-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d seconde"
+msgstr[1] "%d seconden"
+
+#: includes/admin/tabs/class-agent-detection.php:68
+msgid "Not known yet (it is read from ZipLogger once a Bot Protection key works)."
+msgstr "Nog niet bekend (wordt uit ZipLogger gelezen zodra een Bot Protection-sleutel werkt)."
+
+#: includes/admin/tabs/class-agent-detection.php:70
+msgid "How long a visitor is observed before being classified. Scoring happens in ZipLogger, so this is set there, under Bot Protection, Settings, and applies to every site of the workspace."
+msgstr "Hoe lang een bezoeker wordt geobserveerd voordat die wordt geclassificeerd. De scoring gebeurt in ZipLogger, dus dit wordt daar ingesteld, onder Bot Protection, Instellingen, en geldt voor elke site van de workspace."
+
+#: includes/admin/tabs/class-agent-detection.php:73
+msgid "Save Agent Detection settings"
+msgstr "Instellingen voor Agent Detection opslaan"
+
+#: includes/admin/tabs/class-agent-detection.php:87
+#: includes/admin/tabs/class-diagnostics.php:45
+#: includes/admin/tabs/class-diagnostics.php:47
+#: includes/admin/tabs/class-diagnostics.php:67
+msgid "Yes"
+msgstr "Ja"
+
+#: includes/admin/tabs/class-agent-detection.php:88
+#: includes/admin/tabs/class-diagnostics.php:47
+#: includes/admin/tabs/class-diagnostics.php:67
+msgid "No"
+msgstr "Nee"
+
+#: includes/admin/tabs/class-agent-detection.php:89
+msgid "Agent Detection status"
+msgstr "Status van Agent Detection"
+
+#: includes/admin/tabs/class-agent-detection.php:91
+msgid "OpenSSL available"
+msgstr "OpenSSL beschikbaar"
+
+#: includes/admin/tabs/class-agent-detection.php:91
+msgid "No - tokens cannot be checked, so verification counts as unavailable and the fail mode applies"
+msgstr "Nee - tokens kunnen niet worden gecontroleerd, dus verificatie geldt als niet beschikbaar en het gedrag bij storing is van toepassing"
+
+#: includes/admin/tabs/class-agent-detection.php:92
+#: includes/admin/tabs/class-agent-detection.php:136
+msgid "Bot Protection key"
+msgstr "Bot Protection-sleutel"
+
+#: includes/admin/tabs/class-agent-detection.php:92
+msgid "Not set"
+msgstr "Niet ingesteld"
+
+#: includes/admin/tabs/class-agent-detection.php:93
+#: includes/admin/tabs/class-connection.php:90
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#: includes/admin/tabs/class-agent-detection.php:94
+msgid "Policy"
+msgstr "Beleid"
+
+#. translators: %d: policy version.
+#: includes/admin/tabs/class-agent-detection.php:94
+#, php-format
+msgid "Version %d"
+msgstr "Versie %d"
+
+#. translators: %d: policy version.
+#: includes/admin/tabs/class-agent-detection.php:94
+msgid "protection is switched off in ZipLogger, so nothing is checked"
+msgstr "bescherming is uitgeschakeld in ZipLogger, dus er wordt niets gecontroleerd"
+
+#: includes/admin/tabs/class-agent-detection.php:94
+msgid "None fetched yet"
+msgstr "Nog niets opgehaald"
+
+#: includes/admin/tabs/class-agent-detection.php:95
+msgid "Last policy change fetched"
+msgstr "Laatst opgehaalde beleidswijziging"
+
+#: includes/admin/tabs/class-agent-detection.php:95
+#: includes/admin/tabs/class-agent-detection.php:96
+#: includes/admin/tabs/class-agent-detection.php:112
+msgid "Never"
+msgstr "Nooit"
+
+#: includes/admin/tabs/class-agent-detection.php:96
+msgid "Last confirmed by ZipLogger"
+msgstr "Laatst bevestigd door ZipLogger"
+
+#: includes/admin/tabs/class-agent-detection.php:98
+#: includes/admin/tabs/class-common.php:63
+msgid "Last error"
+msgstr "Laatste fout"
+
+#: includes/admin/tabs/class-agent-detection.php:100
+msgid "Verification available"
+msgstr "Verificatie beschikbaar"
+
+#: includes/admin/tabs/class-agent-detection.php:100
+msgid "No - the fail mode of each rule applies"
+msgstr "Nee - het gedrag bij storing van elke regel is van toepassing"
+
+#: includes/admin/tabs/class-agent-detection.php:101
+msgid "Observation window (from ZipLogger)"
+msgstr "Observatievenster (uit ZipLogger)"
+
+#. translators: %d: seconds.
+#: includes/admin/tabs/class-agent-detection.php:101
+msgid "Not known yet"
+msgstr "Nog niet bekend"
+
+#: includes/admin/tabs/class-agent-detection.php:102
+msgid "Rules in force"
+msgstr "Actieve regels"
+
+#. translators: 1: number of local rules, 2: number of rules from ZipLogger.
+#: includes/admin/tabs/class-agent-detection.php:102
+#, php-format
+msgid "%1$d local, %2$d from ZipLogger"
+msgstr "%1$d lokaal, %2$d uit ZipLogger"
+
+#. translators: 1: number of local rules, 2: number of rules from ZipLogger.
+#: includes/admin/tabs/class-agent-detection.php:103
+#: includes/admin/tabs/class-agent-detection.php:203
+msgid "Mode"
+msgstr "Modus"
+
+#: includes/admin/tabs/class-agent-detection.php:103
+msgid "Enforce"
+msgstr "Afdwingen"
+
+#: includes/admin/tabs/class-agent-detection.php:103
+msgid "Monitor (nothing is blocked)"
+msgstr "Monitoren (er wordt niets geblokkeerd)"
+
+#: includes/admin/tabs/class-agent-detection.php:105
+msgid "Emergency switch"
+msgstr "Noodschakelaar"
+
+#: includes/admin/tabs/class-agent-detection.php:105
+msgid "ZIPLOGGER_DISABLE_AGENT_PROTECTION is set in wp-config.php: no request is checked."
+msgstr "ZIPLOGGER_DISABLE_AGENT_PROTECTION is ingesteld in wp-config.php: er wordt geen enkel verzoek gecontroleerd."
+
+#: includes/admin/tabs/class-agent-detection.php:111
+msgid "Decisions, last 24 hours"
+msgstr "Beslissingen, laatste 24 uur"
+
+#: includes/admin/tabs/class-agent-detection.php:111
+#: includes/admin/tabs/class-common.php:88
+msgid "None"
+msgstr "Geen"
+
+#: includes/admin/tabs/class-agent-detection.php:112
+msgid "Last report sent"
+msgstr "Laatste rapport verzonden"
+
+#: includes/admin/tabs/class-agent-detection.php:113
+msgid "Background task (WP-Cron)"
+msgstr "Achtergrondtaak (WP-Cron)"
+
+#. translators: %s: date and time.
+#: includes/admin/tabs/class-agent-detection.php:113
+#, php-format
+msgid "Scheduled, next run %s"
+msgstr "Gepland, volgende uitvoering %s"
+
+#. translators: %s: date and time.
+#: includes/admin/tabs/class-agent-detection.php:113
+msgid "Not scheduled"
+msgstr "Niet gepland"
+
+#: includes/admin/tabs/class-agent-detection.php:116
+msgid "Recent errors"
+msgstr "Recente fouten"
+
+#: includes/admin/tabs/class-agent-detection.php:123
+msgid "Test connection"
+msgstr "Verbinding testen"
+
+#: includes/admin/tabs/class-agent-detection.php:125
+msgid "Fetches the protection policy from ZipLogger now with the Bot Protection key and shows the result."
+msgstr "Haalt nu het beschermingsbeleid op uit ZipLogger met de Bot Protection-sleutel en toont het resultaat."
+
+#: includes/admin/tabs/class-agent-detection.php:140
+msgid "Set by the ZIPLOGGER_BOTPROTECT_KEY constant:"
+msgstr "Ingesteld door de constante ZIPLOGGER_BOTPROTECT_KEY:"
+
+#: includes/admin/tabs/class-agent-detection.php:140
+msgid "Set by the ZIPLOGGER_BOTPROTECT_KEY environment variable:"
+msgstr "Ingesteld door de omgevingsvariabele ZIPLOGGER_BOTPROTECT_KEY:"
+
+#: includes/admin/tabs/class-agent-detection.php:145
+#: includes/admin/tabs/class-connection.php:175
+msgid "A key is saved:"
+msgstr "Er is een sleutel opgeslagen:"
+
+#: includes/admin/tabs/class-agent-detection.php:147
+#: includes/admin/tabs/class-connection.php:177
+msgid "The stored key is not valid."
+msgstr "De opgeslagen sleutel is niet geldig."
+
+#: includes/admin/tabs/class-agent-detection.php:149
+#: includes/admin/tabs/class-connection.php:179
+msgid "No key saved."
+msgstr "Geen sleutel opgeslagen."
+
+#: includes/admin/tabs/class-agent-detection.php:153
+#: includes/admin/tabs/class-connection.php:185
+msgid "Paste a new key to replace the saved one"
+msgstr "Plak een nieuwe sleutel om de opgeslagen sleutel te vervangen"
+
+#: includes/admin/tabs/class-agent-detection.php:153
+#: includes/admin/tabs/class-connection.php:185
+msgid "Paste a key (zk_...)"
+msgstr "Plak een sleutel (zk_...)"
+
+#: includes/admin/tabs/class-agent-detection.php:158
+#: includes/admin/tabs/class-connection.php:192
+msgid "Remove the saved key"
+msgstr "De opgeslagen sleutel verwijderen"
+
+#. translators: %s: constant name
+#: includes/admin/tabs/class-agent-detection.php:162
+#: includes/admin/tabs/class-connection.php:196
+#, php-format
+msgid "Or define %s in wp-config.php."
+msgstr "Of definieer %s in wp-config.php."
+
+#: includes/admin/tabs/class-agent-detection.php:164
+msgid "A key with the botprotect scope (ZipLogger, Settings, API keys). It is a secret: this server uses it to fetch the protection policy and to report decisions, and it never appears in a page, a script or a log. Not the browser key."
+msgstr "Een sleutel met de scope botprotect (ZipLogger, Instellingen, API-sleutels). Hij is geheim: deze server gebruikt hem om het beschermingsbeleid op te halen en beslissingen te melden, en hij verschijnt nooit in een pagina, een script of een log. Niet de browsersleutel."
+
+#: includes/admin/tabs/class-agent-detection.php:180
+#: includes/admin/tabs/class-agent-detection.php:186
+msgid "Detection"
+msgstr "Detectie"
+
+#: includes/admin/tabs/class-agent-detection.php:181
+msgid "Runs in visitors' browsers with the browser key, under the \"browser\" consent category. On its own it only labels sessions, logs and replays as person, bot or unknown in ZipLogger; it never blocks anything."
+msgstr "Draait in de browsers van bezoekers met de browsersleutel, onder de toestemmingscategorie \"browser\". Op zichzelf labelt het in ZipLogger alleen sessies, logs en replays als persoon, bot of onbekend; het blokkeert nooit iets."
+
+#: includes/admin/tabs/class-agent-detection.php:187
+msgid "Detect people, AI agents and bots in the browser"
+msgstr "Mensen, AI-agents en bots in de browser detecteren"
+
+#: includes/admin/tabs/class-agent-detection.php:191
+#: includes/admin/tabs/class-agent-detection.php:197
+msgid "Protection"
+msgstr "Bescherming"
+
+#: includes/admin/tabs/class-agent-detection.php:192
+msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule. Start in Monitor mode and watch the decisions before you enforce."
+msgstr "Controleert het verificatietoken op deze server. Dekt inloggen, registratie en wachtwoordherstel, reacties, het afrekenen van WooCommerce (inclusief de blok-checkout), toevoegen aan winkelwagen en accountformulieren, admin-ajax voor bezoekers die niet zijn ingelogd, en schrijfacties via de REST API, plus alle padregels die in ZipLogger zijn ingesteld. Gewone paginaweergaven vallen nooit onder de lokale regel. Begin in de modus Monitoren en bekijk de beslissingen voordat je overschakelt naar Afdwingen."
+
+#: includes/admin/tabs/class-agent-detection.php:198
+msgid "Check visitors on forms and APIs (needs the Bot Protection key)"
+msgstr "Bezoekers controleren bij formulieren en API's (vereist de Bot Protection-sleutel)"
+
+#: includes/admin/tabs/class-agent-detection.php:205
+msgid "Monitor: record what would happen, block nothing"
+msgstr "Monitoren: vastleggen wat er zou gebeuren, niets blokkeren"
+
+#: includes/admin/tabs/class-agent-detection.php:206
+msgid "Enforce: challenge and block"
+msgstr "Afdwingen: verificatie vragen en blokkeren"
+
+#: includes/admin/tabs/class-agent-detection.php:208
+msgid "In Monitor mode rules from ZipLogger are monitored too, even ones set to enforce there."
+msgstr "In de modus Monitoren worden ook regels uit ZipLogger alleen gemonitord, zelfs als ze daar op Afdwingen staan."
+
+#: includes/admin/tabs/class-agent-detection.php:213
+msgid "Human score needed"
+msgstr "Vereiste menselijkheidsscore"
+
+#: includes/admin/tabs/class-agent-detection.php:217
+msgid "A visitor whose verified human score is at least this passes the local rule; below it they are asked to verify."
+msgstr "Een bezoeker met een geverifieerde menselijkheidsscore van minstens deze waarde komt door de lokale regel; daaronder wordt gevraagd zich te verifiëren."
+
+#: includes/admin/tabs/class-agent-detection.php:222
+msgid "Block AI agents"
+msgstr "AI-agents blokkeren"
+
+#: includes/admin/tabs/class-agent-detection.php:223
+msgid "Block AI crawlers and agents, and automated browsers"
+msgstr "AI-crawlers en -agents blokkeren, en geautomatiseerde browsers"
+
+#: includes/admin/tabs/class-agent-detection.php:228
+msgid "Block scripted automation"
+msgstr "Gescripte automatisering blokkeren"
+
+#: includes/admin/tabs/class-agent-detection.php:229
+msgid "Block scrapers and other unidentified automation"
+msgstr "Scrapers en andere niet-geïdentificeerde automatisering blokkeren"
+
+#: includes/admin/tabs/class-agent-detection.php:230
+msgid "Search engines, link previews and uptime monitors are never blocked by these two switches."
+msgstr "Zoekmachines, linkvoorbeelden en uptimemonitors worden nooit door deze twee schakelaars geblokkeerd."
+
+#: includes/admin/tabs/class-agent-detection.php:235
+msgid "Signed-in users"
+msgstr "Ingelogde gebruikers"
+
+#: includes/admin/tabs/class-agent-detection.php:236
+msgid "Never check signed-in users"
+msgstr "Ingelogde gebruikers nooit controleren"
+
+#: includes/admin/tabs/class-agent-detection.php:237
+msgid "Administrators are never checked, whatever this says."
+msgstr "Beheerders worden nooit gecontroleerd, ongeacht deze instelling."
+
+#: includes/admin/tabs/class-agent-detection.php:242
+msgid "If ZipLogger cannot be reached"
+msgstr "Als ZipLogger niet bereikbaar is"
+
+#: includes/admin/tabs/class-agent-detection.php:244
+msgid "Let visitors through (fail open, recommended)"
+msgstr "Bezoekers doorlaten (fail open, aanbevolen)"
+
+#: includes/admin/tabs/class-agent-detection.php:245
+msgid "Refuse unverified visitors (fail closed)"
+msgstr "Niet-geverifieerde bezoekers weigeren (fail closed)"
+
+#: includes/admin/tabs/class-agent-detection.php:247
+msgid "Applies to the local rule. Rules from ZipLogger carry their own fail mode."
+msgstr "Geldt voor de lokale regel. Regels uit ZipLogger hebben hun eigen gedrag bij storing."
+
+#: includes/admin/tabs/class-agent-detection.php:252
+msgid "Never check these paths"
+msgstr "Deze paden nooit controleren"
+
+#: includes/admin/tabs/class-agent-detection.php:254
+msgid "URL paths starting with \"/\" (one per line; * matches within one segment, ** matches anything). Also not observed by the browser detector."
+msgstr "URL-paden die beginnen met \"/\" (één per regel; * komt overeen binnen één segment, ** komt overeen met alles). Worden ook niet geobserveerd door de browserdetector."
 
 #: includes/admin/tabs/class-common.php:30
 msgid "Server collection is off"
@@ -972,10 +1433,6 @@ msgstr "Laatste succes"
 msgid "Dropped"
 msgstr "Verworpen"
 
-#: includes/admin/tabs/class-common.php:63
-msgid "Last error"
-msgstr "Laatste fout"
-
 #. translators: %s: number
 #: includes/admin/tabs/class-common.php:84
 #, php-format
@@ -992,10 +1449,6 @@ msgstr "(%s niet opgeslagen: verworpen door een regel in je ZipLogger-workspace)
 #: includes/admin/tabs/class-common.php:86
 msgid "None yet"
 msgstr "Nog geen"
-
-#: includes/admin/tabs/class-common.php:88
-msgid "None"
-msgstr "Geen"
 
 #: includes/admin/tabs/class-common.php:102
 msgid "WP-Cron is disabled on this site (DISABLE_WP_CRON). Delivery only happens if a system cron runs \"wp cron event run --due-now\" or \"wp ziplogger flush\"."
@@ -1196,10 +1649,6 @@ msgstr "Omgeving"
 msgid "Detect automatically (currently: %s)"
 msgstr "Automatisch detecteren (momenteel: %s)"
 
-#: includes/admin/tabs/class-connection.php:90
-msgid "Endpoint"
-msgstr "Endpoint"
-
 #: includes/admin/tabs/class-connection.php:93
 msgid "The configured endpoint cannot be used:"
 msgstr "Het geconfigureerde endpoint kan niet worden gebruikt:"
@@ -1299,36 +1748,6 @@ msgstr "Ingesteld door de omgevingsvariabele %s:"
 msgid "To change it, edit wp-config.php or the server environment. A key saved in the database is ignored while this is set."
 msgstr "Bewerk wp-config.php of de serveromgeving om dit te wijzigen. Een sleutel die in de database is opgeslagen, wordt genegeerd zolang dit is ingesteld."
 
-#: includes/admin/tabs/class-connection.php:175
-msgid "A key is saved:"
-msgstr "Er is een sleutel opgeslagen:"
-
-#: includes/admin/tabs/class-connection.php:177
-msgid "The stored key is not valid."
-msgstr "De opgeslagen sleutel is niet geldig."
-
-#: includes/admin/tabs/class-connection.php:179
-msgid "No key saved."
-msgstr "Geen sleutel opgeslagen."
-
-#: includes/admin/tabs/class-connection.php:185
-msgid "Paste a new key to replace the saved one"
-msgstr "Plak een nieuwe sleutel om de opgeslagen sleutel te vervangen"
-
-#: includes/admin/tabs/class-connection.php:185
-msgid "Paste a key (zk_...)"
-msgstr "Plak een sleutel (zk_...)"
-
-#: includes/admin/tabs/class-connection.php:192
-msgid "Remove the saved key"
-msgstr "De opgeslagen sleutel verwijderen"
-
-#. translators: %s: constant name
-#: includes/admin/tabs/class-connection.php:196
-#, php-format
-msgid "Or define %s in wp-config.php."
-msgstr "Of definieer %s in wp-config.php."
-
 #: includes/admin/tabs/class-diagnostics.php:39
 msgid "Everything here is local to your site. The downloadable report contains no API keys or personal data."
 msgstr "Alles hier is lokaal op je site. Het downloadbare rapport bevat geen API-sleutels of persoonsgegevens."
@@ -1350,12 +1769,6 @@ msgid "HTTPS site"
 msgstr "HTTPS-site"
 
 #: includes/admin/tabs/class-diagnostics.php:45
-#: includes/admin/tabs/class-diagnostics.php:47
-#: includes/admin/tabs/class-diagnostics.php:67
-msgid "Yes"
-msgstr "Ja"
-
-#: includes/admin/tabs/class-diagnostics.php:45
 msgid "No - browser monitoring works on HTTP, but keys travel unencrypted from visitors' browsers"
 msgstr "Nee - browsermonitoring werkt via HTTP, maar sleutels gaan onversleuteld vanuit de browsers van bezoekers"
 
@@ -1374,11 +1787,6 @@ msgstr "Ingeschakeld (draait wanneer de site bezoek krijgt)"
 #: includes/admin/tabs/class-diagnostics.php:47
 msgid "Persistent object cache"
 msgstr "Persistente objectcache"
-
-#: includes/admin/tabs/class-diagnostics.php:47
-#: includes/admin/tabs/class-diagnostics.php:67
-msgid "No"
-msgstr "Nee"
 
 #: includes/admin/tabs/class-diagnostics.php:49
 msgid "Page cache"
@@ -1433,48 +1841,52 @@ msgstr "Actief"
 msgid "Blocked by"
 msgstr "Geblokkeerd door"
 
-#: includes/admin/tabs/class-diagnostics.php:71
+#: includes/admin/tabs/class-diagnostics.php:73
 msgid "Delivery"
 msgstr "Levering"
 
-#: includes/admin/tabs/class-diagnostics.php:75
+#: includes/admin/tabs/class-diagnostics.php:77
 #: includes/admin/tabs/class-logs.php:94
-#: includes/admin/tabs/class-overview.php:81
+#: includes/admin/tabs/class-overview.php:82
 msgid "Worker (WP-Cron)"
 msgstr "Worker (WP-Cron)"
 
-#: includes/admin/tabs/class-diagnostics.php:76
+#: includes/admin/tabs/class-diagnostics.php:78
 msgid "Queue size"
 msgstr "Grootte van de wachtrij"
 
-#: includes/admin/tabs/class-diagnostics.php:77
+#: includes/admin/tabs/class-diagnostics.php:79
 msgid "Items in retry"
 msgstr "Items in nieuwe poging"
 
-#: includes/admin/tabs/class-diagnostics.php:78
+#: includes/admin/tabs/class-diagnostics.php:80
 msgid "Leases expired after a crash (recovered automatically)"
 msgstr "Leases verlopen na een crash (automatisch hersteld)"
 
-#: includes/admin/tabs/class-diagnostics.php:81
+#: includes/admin/tabs/class-diagnostics.php:83
 msgid "Report"
 msgstr "Rapport"
 
-#: includes/admin/tabs/class-diagnostics.php:82
+#: includes/admin/tabs/class-diagnostics.php:84
 msgid "Download diagnostics (JSON)"
 msgstr "Diagnose downloaden (JSON)"
 
 #. translators: this is a check result line.
-#: includes/admin/tabs/class-diagnostics.php:120
+#: includes/admin/tabs/class-diagnostics.php:122
 msgid "The browser key is different from the server key"
 msgstr "De browsersleutel verschilt van de serversleutel"
 
-#: includes/admin/tabs/class-diagnostics.php:124
+#: includes/admin/tabs/class-diagnostics.php:126
 msgid "The read key is different from the server and browser keys"
 msgstr "De leessleutel verschilt van de server- en browsersleutel"
 
-#: includes/admin/tabs/class-diagnostics.php:128
-msgid "Only the browser key can be delivered to visitors; the server and read keys are never placed in a page or script"
-msgstr "Alleen de browsersleutel kan aan bezoekers worden geleverd; de server- en leessleutel worden nooit in een pagina of script geplaatst"
+#: includes/admin/tabs/class-diagnostics.php:130
+msgid "The Bot Protection key is different from every other key"
+msgstr "De Bot Protection-sleutel verschilt van alle andere sleutels"
+
+#: includes/admin/tabs/class-diagnostics.php:134
+msgid "Only the browser key can be delivered to visitors; the server, read and Bot Protection keys are never placed in a page or script"
+msgstr "Alleen de browsersleutel kan aan bezoekers worden geleverd; de server-, lees- en Bot Protection-sleutel worden nooit in een pagina of script geplaatst"
 
 #: includes/admin/tabs/class-logs.php:30
 msgid "Captures PHP warnings, uncaught exceptions and fatal errors without changing how PHP or WordPress report them, plus optional operational events. Events are redacted, stored in a small local queue and delivered in the background; your pages never wait for ZipLogger."
@@ -1637,17 +2049,9 @@ msgid "not delivered"
 msgstr "niet geleverd"
 
 #: includes/admin/tabs/class-logs.php:101
-#: includes/admin/tabs/class-overview.php:91
+#: includes/admin/tabs/class-overview.php:92
 msgid "Actions"
 msgstr "Acties"
-
-#: includes/admin/tabs/class-module.php:44
-msgid "Data collected"
-msgstr "Verzamelde gegevens"
-
-#: includes/admin/tabs/class-module.php:45
-msgid "Effect on traffic"
-msgstr "Effect op verkeer"
 
 #: includes/admin/tabs/class-module.php:46
 msgid "Effect on storage"
@@ -1781,18 +2185,6 @@ msgstr "Bestellingen worden opgeslagen in de high-performance bestellingstabelle
 msgid "Orders are stored as WordPress posts - supported"
 msgstr "Bestellingen worden opgeslagen als WordPress-berichten - ondersteund"
 
-#: includes/admin/tabs/class-module.php:183
-msgid "Requirements"
-msgstr "Vereisten"
-
-#: includes/admin/tabs/class-module.php:185
-msgid "(met)"
-msgstr "(voldaan)"
-
-#: includes/admin/tabs/class-module.php:185
-msgid "(missing)"
-msgstr "(ontbreekt)"
-
 #: includes/admin/tabs/class-module.php:204
 msgid "Server-side spans carry no visitor identifiers. Browser-to-server tracing follows the \"browser\" consent policy (Privacy and consent tab)."
 msgstr "Spans aan de serverzijde bevatten geen bezoekers-ID's. Tracing van browser naar server volgt het toestemmingsbeleid \"browser\" (tab Privacy en toestemming)."
@@ -1845,27 +2237,31 @@ msgstr "Traces van verzoeken en uitgaande aanroepen, vanaf de server (en optione
 msgid "Shopping journey, orders, payments and refunds"
 msgstr "Winkelreis, bestellingen, betalingen en terugbetalingen"
 
-#: includes/admin/tabs/class-overview.php:60
+#: includes/admin/tabs/class-overview.php:52
+msgid "Person, bot or AI agent labels from the browser, and optional checks on forms and APIs"
+msgstr "Labels persoon, bot of AI-agent vanuit de browser, en optionele controles op formulieren en API's"
+
+#: includes/admin/tabs/class-overview.php:61
 msgid "On"
 msgstr "Aan"
 
-#: includes/admin/tabs/class-overview.php:63
+#: includes/admin/tabs/class-overview.php:64
 msgid "On, but not running"
 msgstr "Aan, maar niet actief"
 
-#: includes/admin/tabs/class-overview.php:66
+#: includes/admin/tabs/class-overview.php:67
 msgid "Off"
 msgstr "Uit"
 
-#: includes/admin/tabs/class-overview.php:78
+#: includes/admin/tabs/class-overview.php:79
 msgid "Server delivery"
 msgstr "Serverlevering"
 
-#: includes/admin/tabs/class-overview.php:83
+#: includes/admin/tabs/class-overview.php:84
 msgid "Worker last ran"
 msgstr "Laatste uitvoering van de worker"
 
-#: includes/admin/tabs/class-overview.php:86
+#: includes/admin/tabs/class-overview.php:87
 msgid "Oldest waiting item"
 msgstr "Oudste wachtende item"
 
@@ -2031,6 +2427,33 @@ msgstr "Bij het deactiveren van de plugin blijven je instellingen en eventuele e
 msgid "Save privacy settings"
 msgstr "Privacy-instellingen opslaan"
 
+#: includes/agents/class-guard.php:406
+msgid "Please confirm that you are a person, then place your order again."
+msgstr "Bevestig dat je een mens bent en plaats je bestelling daarna opnieuw."
+
+#. translators: %s: address of the verification page.
+#: includes/agents/class-guard.php:418
+#, php-format
+msgid "Please confirm that you are a person, then try again: %s"
+msgstr "Bevestig dat je een mens bent en probeer het daarna opnieuw: %s"
+
+#: includes/agents/class-guard.php:426
+#: includes/agents/class-guard.php:437
+msgid "This request was blocked because it looks automated."
+msgstr "Dit verzoek is geblokkeerd omdat het geautomatiseerd lijkt."
+
+#: includes/agents/class-guard.php:443
+msgid "This page cannot check visitors right now. Please try again in a minute."
+msgstr "Deze pagina kan bezoekers op dit moment niet controleren. Probeer het over een minuut opnieuw."
+
+#: includes/agents/class-guard.php:448
+msgid "Please try again shortly"
+msgstr "Probeer het zo meteen opnieuw"
+
+#: includes/agents/class-guard.php:475
+msgid "Verify now"
+msgstr "Nu verifiëren"
+
 #: includes/class-endpoint.php:68
 msgid "The URL is empty, too long, or contains spaces or control characters."
 msgstr "De URL is leeg, te lang, of bevat spaties of stuurtekens."
@@ -2089,18 +2512,26 @@ msgstr "De hostnaam kon niet worden omgezet. Controleer de spelling of probeer h
 msgid "The host resolves to a private or reserved address, which is not allowed."
 msgstr "De host verwijst naar een privé- of gereserveerd adres, wat niet is toegestaan."
 
-#: includes/class-modules.php:55
-#: includes/class-modules.php:71
+#: includes/class-modules.php:59
+#: includes/class-modules.php:75
 msgid "No server API key is set."
 msgstr "Er is geen server-API-sleutel ingesteld."
 
-#: includes/class-modules.php:63
+#: includes/class-modules.php:67
 msgid "No browser API key is set (Connection tab)."
 msgstr "Er is geen browser-API-sleutel ingesteld (tab Verbinding)."
 
-#: includes/class-modules.php:79
+#: includes/class-modules.php:83
 msgid "No server API key is set (order and payment events are sent from the server)."
 msgstr "Er is geen server-API-sleutel ingesteld (bestel- en betalingsevents worden vanaf de server verzonden)."
+
+#: includes/class-modules.php:105
+msgid "Detection needs a browser API key (Connection tab)."
+msgstr "Detectie vereist een browser-API-sleutel (tab Verbinding)."
+
+#: includes/class-modules.php:113
+msgid "Protection needs a Bot Protection key (this tab)."
+msgstr "Bescherming vereist een Bot Protection-sleutel (deze tab)."
 
 #: includes/class-privacy-policy.php:50
 msgid "Suggested text:"
@@ -2145,111 +2576,119 @@ msgid "When a page is slow because of the database, the timing of the slow queri
 msgstr "Wanneer een pagina traag is door de database, worden de timing van de trage query's en het deel van de site dat ze heeft uitgevoerd verzonden. De waarden in die query's (die kunnen bevatten wat je hebt ingevoerd, zoals een zoekterm of een e-mailadres) worden vervangen voordat ze deze site verlaten, tenzij de eigenaren van de site ervoor hebben gekozen volledige query's in ZipLogger te bewaren."
 
 #: includes/class-privacy-policy.php:86
+msgid "To tell people apart from bots and automated agents, this site measures, in your browser, the timing of pointer movement, scrolling and key presses (intervals and their spread), and sends these statistics with your browser's user agent to ZipLogger. Pointer positions, what you type, passwords, payment details and form values are never measured or sent. When you are recognised as a person, a short-lived signed token is stored in a cookie named __zl_bv; this site checks it when you submit forms such as sign-in, comments or checkout. The token contains no name and no IP address. Without it, you may be asked to confirm that you are a person."
+msgstr "Om mensen te onderscheiden van bots en geautomatiseerde agents meet deze site in je browser de timing van aanwijzerbewegingen, scrollen en toetsaanslagen (intervallen en hun spreiding), en verzendt deze statistieken samen met de user agent van je browser naar ZipLogger. Aanwijzerposities, wat je typt, wachtwoorden, betaalgegevens en formulierwaarden worden nooit gemeten of verzonden. Wanneer je als mens wordt herkend, wordt een kortlevend ondertekend token opgeslagen in een cookie met de naam __zl_bv; deze site controleert dat token wanneer je formulieren verzendt, zoals inloggen, reacties of afrekenen. Het token bevat geen naam en geen IP-adres. Zonder dit token kan je worden gevraagd om te bevestigen dat je een mens bent."
+
+#: includes/class-privacy-policy.php:89
 msgid "When an order is placed, changes status or is refunded, its amount, currency, number of items, payment method and status are sent under a reference that is not the order number. Names, addresses, email addresses, phone numbers, order keys and payment details are never sent. If you have consented to analytics, a cookie named ziplogger_v (seven days) lets the order be counted together with your visit."
 msgstr "Wanneer een bestelling wordt geplaatst, van status verandert of wordt terugbetaald, worden het bedrag, de valuta, het aantal artikelen, de betaalmethode en de status verzonden onder een referentie die niet het bestelnummer is. Namen, adressen, e-mailadressen, telefoonnummers, bestelsleutels en betaalgegevens worden nooit verzonden. Als je toestemming hebt gegeven voor analytics, zorgt een cookie met de naam ziplogger_v (zeven dagen) ervoor dat de bestelling samen met je bezoek kan worden geteld."
 
-#: includes/class-privacy-policy.php:89
+#: includes/class-privacy-policy.php:92
 msgid "Your choice about consent is stored in a cookie named ziplogger_consent (six months). You can withdraw your consent at any time; this stops the collection and removes the identifiers from your browser. The \"Do Not Track\" and \"Global Privacy Control\" signals of your browser are respected."
 msgstr "Je keuze over toestemming wordt opgeslagen in een cookie met de naam ziplogger_consent (zes maanden). Je kunt je toestemming op elk moment intrekken; dit stopt het verzamelen en verwijdert de ID's uit je browser. De signalen \"Do Not Track\" en \"Global Privacy Control\" van je browser worden gerespecteerd."
 
 #. translators: %s: link to the ZipLogger privacy policy.
-#: includes/class-privacy-policy.php:94
+#: includes/class-privacy-policy.php:97
 #, php-format
 msgid "How long ZipLogger keeps the information depends on the site's plan. ZipLogger's own privacy policy is at %s."
 msgstr "Hoe lang ZipLogger de informatie bewaart, hangt af van het abonnement van de site. Het eigen privacybeleid van ZipLogger staat op %s."
 
 #. translators: %s: setting name.
-#: includes/class-settings-schema.php:364
+#: includes/class-settings-schema.php:391
 #, php-format
 msgid "\"%s\" must be a whole number. The previous value was kept."
 msgstr "\"%s\" moet een geheel getal zijn. De vorige waarde is behouden."
 
 #. translators: 1: setting name, 2: value that was used instead.
-#: includes/class-settings-schema.php:370
+#: includes/class-settings-schema.php:397
 #, php-format
 msgid "\"%1$s\" was outside the allowed range and was set to %2$d."
 msgstr "\"%1$s\" lag buiten het toegestane bereik en is ingesteld op %2$d."
 
 #. translators: %s: rejected values.
-#: includes/class-settings-schema.php:383
+#: includes/class-settings-schema.php:414
 #, php-format
 msgid "These selectors were not accepted and were dropped: %s"
 msgstr "Deze selectors zijn niet geaccepteerd en zijn verwijderd: %s"
 
 #. translators: %s: rejected values.
-#: includes/class-settings-schema.php:392
+#: includes/class-settings-schema.php:423
 #, php-format
 msgid "These paths were not accepted (they must start with \"/\") and were dropped: %s"
 msgstr "Deze paden zijn niet geaccepteerd (ze moeten beginnen met \"/\") en zijn verwijderd: %s"
 
 #. translators: %s: rejected values.
-#: includes/class-settings-schema.php:401
+#: includes/class-settings-schema.php:432
 #, php-format
 msgid "These host names were not accepted and were dropped: %s"
 msgstr "Deze hostnamen zijn niet geaccepteerd en zijn verwijderd: %s"
 
-#: includes/class-settings-schema.php:408
+#: includes/class-settings-schema.php:439
 msgid "The service name may only contain letters, numbers, dots, dashes and underscores. The previous value was kept."
 msgstr "De servicenaam mag alleen letters, cijfers, punten, streepjes en underscores bevatten. De vorige waarde is behouden."
 
-#: includes/class-settings-schema.php:416
+#: includes/class-settings-schema.php:447
 msgid "The very slow query threshold cannot be lower than the slow query threshold; it was set to the same value."
 msgstr "De drempelwaarde voor zeer trage query's kan niet lager zijn dan de drempelwaarde voor trage query's; hij is op dezelfde waarde ingesteld."
 
-#: includes/class-settings.php:216
+#: includes/class-settings.php:223
 msgid "The site label may only contain letters, numbers, dots, dashes and underscores (up to 64 characters). The previous value was kept."
 msgstr "Het sitelabel mag alleen letters, cijfers, punten, streepjes en underscores bevatten (maximaal 64 tekens). De vorige waarde is behouden."
 
-#: includes/class-settings.php:227
+#: includes/class-settings.php:234
 msgid "The environment name may only contain lowercase letters, numbers, dots, dashes and underscores. The previous value was kept."
 msgstr "De naam van de omgeving mag alleen kleine letters, cijfers, punten, streepjes en underscores bevatten. De vorige waarde is behouden."
 
-#: includes/class-settings.php:237
+#: includes/class-settings.php:244
 msgid "Unknown minimum severity. The previous value was kept."
 msgstr "Onbekende minimale ernst. De vorige waarde is behouden."
 
-#: includes/class-settings.php:244
+#: includes/class-settings.php:251
 msgid "The slow-request threshold must be between 1 and 60 seconds. The previous value was kept."
 msgstr "De drempelwaarde voor trage verzoeken moet tussen 1 en 60 seconden liggen. De vorige waarde is behouden."
 
 #. translators: %s: reason the endpoint was rejected.
-#: includes/class-settings.php:272
+#: includes/class-settings.php:279
 #, php-format
 msgid "Endpoint not saved: %s The previous value was kept."
 msgstr "Endpoint niet opgeslagen: %s De vorige waarde is behouden."
 
-#: includes/class-settings.php:319
+#: includes/class-settings.php:326
 msgid "server"
 msgstr "server"
 
-#: includes/class-settings.php:321
+#: includes/class-settings.php:328
 msgid "browser"
 msgstr "browser"
 
-#: includes/class-settings.php:323
+#: includes/class-settings.php:330
 msgid "read"
 msgstr "lees"
 
-#: includes/class-settings.php:339
+#: includes/class-settings.php:332
+msgid "Bot Protection"
+msgstr "Bot Protection"
+
+#: includes/class-settings.php:348
 msgid "Unknown credential type."
 msgstr "Onbekend type inloggegevens."
 
-#: includes/class-settings.php:343
+#: includes/class-settings.php:352
 msgid "That does not look like a ZipLogger API key. Keys contain only letters, numbers and _ - . ~ + / = (8 to 256 characters). The saved key was not changed."
 msgstr "Dat lijkt niet op een ZipLogger-API-sleutel. Sleutels bevatten alleen letters, cijfers en _ - . ~ + / = (8 tot 256 tekens). De opgeslagen sleutel is niet gewijzigd."
 
 #. translators: %s: the other credential's name (server, browser or read).
-#: includes/class-settings.php:348
+#: includes/class-settings.php:357
 #, php-format
 msgid "That key is already used as the %s key. Create a separate key in ZipLogger so each one can be revoked on its own. The saved key was not changed."
 msgstr "Die sleutel wordt al gebruikt als %ssleutel. Maak een aparte sleutel aan in ZipLogger, zodat elke sleutel afzonderlijk kan worden ingetrokken. De opgeslagen sleutel is niet gewijzigd."
 
-#: includes/class-settings.php:458
+#: includes/class-settings.php:467
 msgid "The configured key is not valid."
 msgstr "De geconfigureerde sleutel is niet geldig."
 
 #. translators: %s: the other credential's name.
-#: includes/class-settings.php:463
+#: includes/class-settings.php:472
 #, php-format
 msgid "This key is identical to the %s key. Use a separate key for each purpose."
 msgstr "Deze sleutel is identiek aan de %ssleutel. Gebruik voor elk doel een aparte sleutel."

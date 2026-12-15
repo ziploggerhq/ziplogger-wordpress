@@ -28,6 +28,7 @@ final class Frontend {
 	const CONFIG_ID      = 'ziplogger-config';
 	const SCRIPT         = 'assets/js/ziplogger.min.js';
 	const RECORDER       = 'assets/js/ziplogger-recorder.min.js';
+	const AGENTS         = 'assets/js/ziplogger-agents.min.js';
 	const CONTEXT_ACTION = 'ziplogger_context';
 	const HINT_COOKIE    = 'ziplogger_li';
 
@@ -208,6 +209,19 @@ final class Frontend {
 			),
 			'page'        => self::page(),
 		);
+		if ( Agents\Agents::detection_effective() ) {
+			// The same for every visitor (cache-safe), and nothing secret: no Bot Protection key, no token.
+			$agents                   = $s['agents'];
+			$config['agentDetection'] = array(
+				'enabled'      => true,
+				'platform'     => 'wordpress',
+				'sdk'          => 'wordpress/' . ZIPLOGGER_VERSION,
+				'excludePaths' => Agents\Agents::exclusions( $agents ),
+				'cookieName'   => Agents\Agents::cookie_name( Agents\Agents::client_active() ? Agents\Policy_Client::policy() : null ),
+				// The detector is its own bundle, loaded only on pages where detection runs.
+				'scriptUrl'    => ZIPLOGGER_URL . self::AGENTS . '?ver=' . self::asset_version( self::AGENTS ),
+			);
+		}
 		if ( Endpoint::insecure_allowed() ) {
 			$config['allowInsecureEndpoint'] = true;
 		}

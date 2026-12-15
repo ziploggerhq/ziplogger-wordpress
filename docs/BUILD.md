@@ -18,7 +18,7 @@ wordpress_ziplogger/
 docker run --rm -v "$PWD:/work" -w /work/frontend node:22-alpine sh -c "npm ci --no-audit --no-fund && node build.mjs"
 ```
 
-This writes `plugin/ziplogger/assets/js/ziplogger.min.js`, `ziplogger-recorder.min.js`, `manifest.json` (sizes, SHA-256, exact dependency versions) and `THIRD-PARTY-LICENSES.txt`.
+This writes `plugin/ziplogger/assets/js/ziplogger.min.js`, `ziplogger-recorder.min.js`, `ziplogger-agents.min.js`, `manifest.json` (sizes, SHA-256, exact dependency versions) and `THIRD-PARTY-LICENSES.txt`.
 
 It is deterministic: the versions of `@ziplogger/browser`, `@rrweb/record`, `web-vitals`, `esbuild` and `jsdom` are exact in `frontend/package.json` and locked in `package-lock.json`; the output contains no timestamps or absolute paths; line endings are normalised. Running it twice on the same lockfile gives byte-identical files (the manifest's hashes are how you check).
 

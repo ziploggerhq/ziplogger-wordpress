@@ -70,6 +70,10 @@ Server request spans (method, a route *name* — never the URL — status, durat
 - **Identity.** A shopper who agreed to analytics gets a first-party cookie `ziplogger_v` (random anonymous and session ids) on cart/checkout pages and after adding to cart. When an order is created, those two ids (and, for a signed-in customer, the pseudonym of their user id) are stored in a private order field (`_ziplogger_identity`) so that a payment webhook arriving hours later can be attributed. **Without consent nothing about the visitor is stored**; the events then carry only the order's opaque reference (one "visitor" per order, so revenue and conversion counts stay right and nobody is followed).
 - The policy for the **commerce** category defaults to "none" (order and payment events are operational data). If you set it to "required", only orders whose customer consented at checkout are reported, including their later webhooks.
 
+### Agent Detection
+- **Detection** (browser, with the browser key, `browser` consent category): **timing statistics** of pointer movement, scrolling, clicks and key presses (intervals, speeds and their spread, summarized in the browser), sent with the user agent, the page path without the query string and the plugin's session id. **Never** pointer positions, typed text, which keys were pressed, passwords, payment details or form values. Password fields, WooCommerce payment areas and anything marked `data-zl-no-track` are not measured at all. A visitor ZipLogger recognises as a person gets a short-lived signed token (`__zl_bv` cookie and `zl_bv` in `sessionStorage`); it carries the classification, a score, the session id and a hash of the user agent, no name and no IP address.
+- **Protection** (server, with the Bot Protection key): checks that token locally on sign-in, registration, comments, checkout, account forms, anonymous AJAX and REST writes. Once a minute it reports decision counts, up to 200 sample decisions (path without the query string, method, outcome, reason, category) and recent errors. **No IP addresses, cookies, user agents or form contents** are sent. Details: [AGENT-DETECTION.md](AGENT-DETECTION.md).
+
 ### Dashboard
 Reads recent errors, trends, vitals, request stats and traces back with the **read key**, on the server, for administrators only. The browser never receives the key and never contacts ZipLogger for this.
 
@@ -84,7 +88,10 @@ Reads recent errors, trends, vitals, request stats and traces back with the **re
 | `ziplogger_v` | Cookie, 7 days, `SameSite=Lax` | Links order events to the browsing visitor | WooCommerce module on, analytics allowed, on cart/checkout pages or after adding to cart |
 | `ziplogger_li` | Cookie (lasts as long as the sign-in cookie), readable by script | A hint that someone is signed in (value `1`), so anonymous visitors never ask the server about roles or identity. Not a credential; the server never trusts it | Sign-in, while a browser module is on |
 
-Withdrawing consent removes `zl_anon`, `zl_sess`, `zl_replay` and `ziplogger_v`.
+| `__zl_bv` | Cookie, minutes (the token's lifetime), `SameSite=Lax`, `Path=/` | Agent Detection: the signed token that says this browser was recently recognised as a person. Set by the script; after a challenge, set again by the server as `HttpOnly` | Agent Detection on, browser allowed, the visitor recognised as a person |
+| `zl_bv` | `sessionStorage` | The same token, for the next page of the tab | As above |
+
+Withdrawing consent removes `zl_anon`, `zl_sess`, `zl_replay` and `ziplogger_v`, and withdrawing `browser` consent removes `zl_bv` and the script-set `__zl_bv` (an `HttpOnly` copy expires within minutes).
 
 ## Retention
 

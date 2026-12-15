@@ -109,6 +109,8 @@ class Test_Admin extends ZL_TestCase {
 			'held'        => array( 'handle_held', 'ziplogger_held', array( 'choice' => 'discard' ) ),
 			'diagnostics' => array( 'handle_diagnostics', 'ziplogger_diagnostics', array() ),
 			'test_read'   => array( 'handle_test_read', 'ziplogger_test_read', array() ),
+			'agents_save' => array( 'handle_save', 'ziplogger_save', array( 'section' => 'agents', 'tab' => 'agents', 'ziplogger' => array( 'agents' => array( 'protect' => '1' ) ), 'key' => array( 'botprotect' => 'zk_botprotect_secret_key_0123456789' ) ) ),
+			'agents_test' => array( 'handle_agents_test', 'ziplogger_agents_test', array() ),
 		);
 	}
 
@@ -157,7 +159,7 @@ class Test_Admin extends ZL_TestCase {
 	}
 
 	public function test_no_handler_is_reachable_without_logging_in() {
-		foreach ( array( 'save', 'test', 'flush', 'clear', 'held', 'diagnostics' ) as $action ) {
+		foreach ( array( 'save', 'test', 'flush', 'clear', 'held', 'diagnostics', 'test_read', 'agents_test' ) as $action ) {
 			$this->assertFalse( has_action( 'admin_post_nopriv_ziplogger_' . $action ), "$action must not be registered for logged-out visitors" );
 		}
 	}

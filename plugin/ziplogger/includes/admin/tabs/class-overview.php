@@ -49,6 +49,7 @@ final class Overview {
 			'replay'      => __( 'Masked recordings of sampled sessions, from the browser', 'ziplogger-error-monitoring-session-replay' ),
 			'tracing'     => __( 'Request and outbound-call traces, from the server (and optionally the browser)', 'ziplogger-error-monitoring-session-replay' ),
 			'woocommerce' => __( 'Shopping journey, orders, payments and refunds', 'ziplogger-error-monitoring-session-replay' ),
+			'agents'      => __( 'Person, bot or AI agent labels from the browser, and optional checks on forms and APIs', 'ziplogger-error-monitoring-session-replay' ),
 		);
 		$tab_for = array(
 			'logs' => 'logs',

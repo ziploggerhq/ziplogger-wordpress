@@ -55,7 +55,7 @@ final class Privacy_Policy {
 			)
 		);
 
-		if ( ! empty( $s['browser']['enabled'] ) || ! empty( $s['analytics']['enabled'] ) || ! empty( $s['replay']['enabled'] ) || ( ! empty( $s['tracing']['enabled'] ) && ! empty( $s['tracing']['browser'] ) ) ) {
+		if ( ! empty( $s['browser']['enabled'] ) || ! empty( $s['analytics']['enabled'] ) || ! empty( $s['replay']['enabled'] ) || ( ! empty( $s['tracing']['enabled'] ) && ! empty( $s['tracing']['browser'] ) ) || ! empty( $s['agents']['enabled'] ) ) {
 			$parts[] = esc_html__( 'Information collected in your browser is sent directly from your browser to ZipLogger, so ZipLogger\'s servers receive your IP address and browser details (such as the user agent) with each request, as any website you connect to does. For usage events, ZipLogger uses the IP address only to work out an approximate location (country, region and city) and the browser details to record the browser, operating system and device type; the IP address is not stored with the event. How ZipLogger handles the connection itself is described in its privacy policy, linked below.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		if ( ! empty( $s['enabled'] ) ) {
@@ -81,6 +81,9 @@ final class Privacy_Policy {
 			if ( ! empty( $s['tracing']['slow_queries'] ) ) {
 				$parts[] = esc_html__( 'When a page is slow because of the database, the timing of the slow queries and the part of the site that ran them are sent. The values in those queries (which can include what you entered, such as a search term or an email address) are replaced before they leave this site, unless the site\'s owners chose to keep complete queries in ZipLogger.', 'ziplogger-error-monitoring-session-replay' );
 			}
+		}
+		if ( ! empty( $s['agents']['enabled'] ) || ! empty( $s['agents']['protect'] ) ) {
+			$parts[] = esc_html__( 'To tell people apart from bots and automated agents, this site measures, in your browser, the timing of pointer movement, scrolling and key presses (intervals and their spread), and sends these statistics with your browser\'s user agent to ZipLogger. Pointer positions, what you type, passwords, payment details and form values are never measured or sent. When you are recognised as a person, a short-lived signed token is stored in a cookie named __zl_bv; this site checks it when you submit forms such as sign-in, comments or checkout. The token contains no name and no IP address. Without it, you may be asked to confirm that you are a person.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		if ( ! empty( $s['woocommerce']['enabled'] ) ) {
 			$parts[] = esc_html__( 'When an order is placed, changes status or is refunded, its amount, currency, number of items, payment method and status are sent under a reference that is not the order number. Names, addresses, email addresses, phone numbers, order keys and payment details are never sent. If you have consented to analytics, a cookie named ziplogger_v (seven days) lets the order be counted together with your visit.', 'ziplogger-error-monitoring-session-replay' );

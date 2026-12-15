@@ -80,6 +80,8 @@ final class Plugin {
 		Queries\Slow_Queries::maybe_start();
 		// WooCommerce order, payment and refund events, and the compatibility declarations.
 		Commerce\Integration::register();
+		// Agent Detection: the policy client's cron and, when protection is on, the early request check.
+		Agents\Agents::register();
 		// Suggested text for the site's privacy policy (Tools, Privacy).
 		Privacy_Policy::register();
 		// Tells the WordPress Consent API plugin that this plugin honours its consent signals.

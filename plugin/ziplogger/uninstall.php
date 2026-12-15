@@ -32,6 +32,7 @@ if ( ! function_exists( 'ziplogger_uninstall_current_site' ) ) {
 
 		wp_clear_scheduled_hook( 'ziplogger_deliver' );
 		wp_clear_scheduled_hook( 'ziplogger_watchdog' );
+		wp_clear_scheduled_hook( 'ziplogger_agents_tick' );
 
 		$settings = get_option( 'ziplogger_settings', array() );
 		if ( ! is_array( $settings ) || empty( $settings['delete_on_uninstall'] ) ) {
@@ -46,15 +47,21 @@ if ( ! function_exists( 'ziplogger_uninstall_current_site' ) ) {
 		delete_option( 'ziplogger_api_key' );
 		delete_option( 'ziplogger_browser_key' );
 		delete_option( 'ziplogger_read_key' );
+		delete_option( 'ziplogger_botprotect_key' );
+		delete_option( 'ziplogger_agents_policy' );
+		delete_option( 'ziplogger_agents_samples' );
 		delete_option( 'ziplogger_secret' );
 		delete_option( 'ziplogger_db_version' );
 		delete_option( 'ziplogger_sql_text_mode' );
 
-		// One-shot admin notices, keyed by user id. Deleted through the API so any object cache stays coherent.
-		$like  = $wpdb->esc_like( '_transient_ziplogger_notices_' ) . '%';
-		$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the pattern is bound with prepare(); the lookup is of this plugin's own transient names.
-		foreach ( (array) $names as $name ) {
-			delete_transient( substr( $name, strlen( '_transient_' ) ) );
+		// One-shot admin notices (keyed by user id), the Agent Detection refresh lock and cached crawler checks.
+		// Deleted through the API so any object cache stays coherent.
+		foreach ( array( 'ziplogger_notices_', 'ziplogger_agents_lock', 'ziplogger_bpc_' ) as $ziplogger_prefix ) {
+			$like  = $wpdb->esc_like( '_transient_' . $ziplogger_prefix ) . '%';
+			$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the pattern is bound with prepare(); the lookup is of this plugin's own transient names.
+			foreach ( (array) $names as $name ) {
+				delete_transient( substr( $name, strlen( '_transient_' ) ) );
+			}
 		}
 	}
 }

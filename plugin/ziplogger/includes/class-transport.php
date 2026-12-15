@@ -322,6 +322,45 @@ final class Transport {
 	}
 
 	/**
+	 * One request to ZipLogger outside the delivery queue (the Bot Protection policy and its reports), with
+	 * the same hardening as send(): certificates verified, redirects never followed, the response size
+	 * capped, and the request marked as the plugin's own so tracing and the HTTP collectors ignore it.
+	 *
+	 * @param string $url  Full URL (built from a validated endpoint).
+	 * @param array  $args wp_remote_request() arguments; method, headers, body, timeout.
+	 * @return array|\WP_Error
+	 */
+	public static function remote( $url, array $args ) {
+		$args            = array_merge(
+			array(
+				'method'              => 'GET',
+				'timeout'             => 10,
+				'httpversion'         => '1.1',
+				'blocking'            => true,
+				'decompress'          => true,
+				'limit_response_size' => 1048576,
+				'user-agent'          => self::user_agent(),
+				'headers'             => array(),
+			),
+			$args,
+			array(
+				'redirection'         => 0,
+				'sslverify'           => true,
+				'ziplogger_transport' => true,
+			)
+		);
+		self::$in_flight = true;
+		try {
+			$response = wp_remote_request( $url, $args );
+		} catch ( \Throwable $e ) {
+			$response = new \WP_Error( 'ziplogger_exception', $e->getMessage() );
+		} finally {
+			self::$in_flight = false;
+		}
+		return $response;
+	}
+
+	/**
 	 * User-Agent: product, version and platform. No site URL and nothing identifying.
 	 *
 	 * @return string

@@ -68,6 +68,8 @@ final class Diagnostics {
 		}
 		echo '</tbody></table>';
 
+		Agent_Detection::status_section( \ZipLogger\WordPress\Agents\Status::snapshot(), 'diagnostics' );
+
 		echo '<h3>' . esc_html__( 'Delivery', 'ziplogger-error-monitoring-session-replay' ) . '</h3>';
 		Common::delivery_table( $h );
 		Common::held_panel( $h );
@@ -124,8 +126,12 @@ final class Diagnostics {
 				'label' => __( 'The read key is different from the server and browser keys', 'ziplogger-error-monitoring-session-replay' ),
 			),
 			array(
+				'ok'    => '' === Settings::key( 'botprotect' ) || '' === Settings::key_problem( 'botprotect' ),
+				'label' => __( 'The Bot Protection key is different from every other key', 'ziplogger-error-monitoring-session-replay' ),
+			),
+			array(
 				'ok'    => true,
-				'label' => __( 'Only the browser key can be delivered to visitors; the server and read keys are never placed in a page or script', 'ziplogger-error-monitoring-session-replay' ),
+				'label' => __( 'Only the browser key can be delivered to visitors; the server, read and Bot Protection keys are never placed in a page or script', 'ziplogger-error-monitoring-session-replay' ),
 			),
 		);
 
@@ -165,15 +171,17 @@ final class Diagnostics {
 			),
 			'credentials' => $creds,
 			'key_sources' => array(
-				'server'  => Settings::key_source( 'server' ),
-				'browser' => Settings::key_source( 'browser' ),
-				'read'    => Settings::key_source( 'read' ),
+				'server'     => Settings::key_source( 'server' ),
+				'browser'    => Settings::key_source( 'browser' ),
+				'read'       => Settings::key_source( 'read' ),
+				'botprotect' => Settings::key_source( 'botprotect' ),
 			),
 			'endpoint'    => array(
 				'host'    => Settings::endpoint_host(),
 				'problem' => $redactor->diagnostic( Settings::endpoint_problem() ),
 			),
 			'modules'     => $modules,
+			'agents'      => \ZipLogger\WordPress\Agents\Status::report(),
 			'queue'       => array(
 				'by_signal' => $queue->counts_by_signal(),
 				'held'      => $h['held'],
@@ -195,6 +203,7 @@ final class Diagnostics {
 				),
 				'tracing'      => $s['tracing'],
 				'woocommerce'  => $s['woocommerce'],
+				'agents'       => $s['agents'],
 			),
 		);
 	}

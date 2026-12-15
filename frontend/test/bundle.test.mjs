@@ -10,14 +10,32 @@ import { baseConfig } from './env.mjs';
 const dir = new URL('../../plugin/ziplogger/assets/js/', import.meta.url);
 const main = new URL('ziplogger.min.js', dir);
 const recorder = new URL('ziplogger-recorder.min.js', dir);
+const agents = new URL('ziplogger-agents.min.js', dir);
 
 test('both bundles, the manifest and the licences exist', () => {
-  for (const f of ['ziplogger.min.js', 'ziplogger-recorder.min.js', 'manifest.json', 'THIRD-PARTY-LICENSES.txt']) assert.ok(existsSync(new URL(f, dir)), f);
+  for (const f of ['ziplogger.min.js', 'ziplogger-recorder.min.js', 'ziplogger-agents.min.js', 'manifest.json', 'THIRD-PARTY-LICENSES.txt']) assert.ok(existsSync(new URL(f, dir)), f);
 });
 
 test('size budgets (measured at build time; a jump needs a decision, not an accident)', () => {
   assert.ok(statSync(main).size < 90000, `main bundle is ${statSync(main).size} bytes`);
   assert.ok(statSync(recorder).size < 120000, `recorder bundle is ${statSync(recorder).size} bytes`);
+  assert.ok(statSync(agents).size < 60000, `agents bundle is ${statSync(agents).size} bytes`);
+});
+
+test('the actor detector is its own bundle: sites without Agent Detection never download it', () => {
+  const text = readFileSync(main, 'utf8');
+  const det = readFileSync(agents, 'utf8');
+  assert.ok(det.includes('/ingest/v1/actor'), 'the detector posts to the actor endpoint');
+  assert.ok(det.includes('__ziploggerActor'));
+  assert.ok(!text.includes('/ingest/v1/actor'), 'the main bundle has no detector');
+  assert.ok(text.includes('__ziploggerActor'), 'the main bundle has the loader');
+});
+
+test('the built detector bundle publishes attachActorDetector and nothing else', () => {
+  const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'https://shop.example.test/', runScripts: 'outside-only' });
+  dom.window.eval(readFileSync(agents, 'utf8'));
+  assert.equal(typeof dom.window.__ziploggerActor, 'function');
+  assert.equal(dom.window.ZipLoggerWP, undefined);
 });
 
 test('the main bundle does not contain the recorder (rrweb loads lazily, only for recorded sessions)', () => {
@@ -33,7 +51,7 @@ test('the main bundle does not contain the recorder (rrweb loads lazily, only fo
 });
 
 test('no secret, no server key, no eval, no look-behind in what ships', () => {
-  for (const url of [main, recorder]) {
+  for (const url of [main, recorder, agents]) {
     const text = readFileSync(url, 'utf8');
     assert.ok(!/zk_(?:live|test|server)_[A-Za-z0-9]{8,}/.test(text), 'no key material');
     assert.ok(!/\beval\s*\(/.test(text), 'no eval');

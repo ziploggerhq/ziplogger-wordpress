@@ -66,6 +66,7 @@ final class Scheduler {
 	public static function clear() {
 		wp_clear_scheduled_hook( self::HOOK_DELIVER );
 		wp_clear_scheduled_hook( self::HOOK_WATCHDOG );
+		Agents\Agents::clear_schedule();
 	}
 
 	/**

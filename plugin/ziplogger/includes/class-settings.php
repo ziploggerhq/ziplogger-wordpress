@@ -31,22 +31,29 @@ final class Settings {
 	 *  server   private ingestion key: PHP sends logs, events and traces with it. Never leaves the server.
 	 *  browser  ingestion-only key that is delivered to every visitor's browser. Public by design.
 	 *  read     key with the read scope, used by the admin dashboard on the server. Never in a page.
+	 *  botprotect  key with the botprotect scope: fetches the Agent Detection policy and reports decisions.
+	 *              Secret; used on the server only, never printed into a page, a script or a log.
 	 */
 	const KEY_KINDS = array(
-		'server'  => array(
+		'server'     => array(
 			'constant' => 'ZIPLOGGER_API_KEY',
 			'env'      => 'ZIPLOGGER_API_KEY',
 			'option'   => 'ziplogger_api_key',
 		),
-		'browser' => array(
+		'browser'    => array(
 			'constant' => 'ZIPLOGGER_BROWSER_KEY',
 			'env'      => 'ZIPLOGGER_BROWSER_KEY',
 			'option'   => 'ziplogger_browser_key',
 		),
-		'read'    => array(
+		'read'       => array(
 			'constant' => 'ZIPLOGGER_READ_KEY',
 			'env'      => 'ZIPLOGGER_READ_KEY',
 			'option'   => 'ziplogger_read_key',
+		),
+		'botprotect' => array(
+			'constant' => 'ZIPLOGGER_BOTPROTECT_KEY',
+			'env'      => 'ZIPLOGGER_BOTPROTECT_KEY',
+			'option'   => 'ziplogger_botprotect_key',
 		),
 	);
 
@@ -321,6 +328,8 @@ final class Settings {
 				return __( 'browser', 'ziplogger-error-monitoring-session-replay' );
 			case 'read':
 				return __( 'read', 'ziplogger-error-monitoring-session-replay' );
+			case 'botprotect':
+				return __( 'Bot Protection', 'ziplogger-error-monitoring-session-replay' );
 		}
 		return (string) $kind;
 	}

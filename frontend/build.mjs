@@ -3,6 +3,7 @@
 //   assets/js/ziplogger.min.js           the plugin's script: official ZipLogger browser client + replay
 //                                        controller, glue, Core Web Vitals. Loaded on pages that need it.
 //   assets/js/ziplogger-recorder.min.js  rrweb's record(). Loaded lazily, only when a session is recorded.
+//   assets/js/ziplogger-agents.min.js    the SDK's actor detector. Loaded lazily, only with Agent Detection on.
 //
 // Plus assets/js/manifest.json (sizes, hashes, exact dependency versions) and
 // THIRD-PARTY-LICENSES.txt (the licence text of every package that ended up inside a bundle).
@@ -46,6 +47,7 @@ const common = {
 const bundles = [
   { name: 'ziplogger.min.js', entry: 'src/entry.js', plugins: [stubRrweb] },
   { name: 'ziplogger-recorder.min.js', entry: 'src/recorder-entry.js', plugins: [] },
+  { name: 'ziplogger-agents.min.js', entry: 'src/agents-entry.js', plugins: [] },
 ];
 
 function packageOf(inputPath) {

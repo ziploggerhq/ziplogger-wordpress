@@ -16,10 +16,11 @@ import { installTracing } from './tracing.js';
 import { createAnalytics, maskEndpointIds } from './analytics.js';
 import { createReplay, replayOptions } from './replay.js';
 import { createCommerce } from './commerce.js';
+import { createAgentDetection, wantsAgentDetection, loadDetector } from './agents.js';
 import { attachRum } from '@ziplogger/browser/rum';
 import { safePath, safeUrl, randomHex, scrubText, scrubStack, cleanProperties, guard, truncate } from './util.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.3.0';
 const ENDPOINT_RE = /^https:\/\/[^\s/]+/i;
 
 export function readConfig(doc) {
@@ -228,6 +229,11 @@ export function boot(win, doc, override) {
     } catch (e) { rum = null; }
   }
 
+  // Agent Detection: person, bot or AI agent. Browser consent, like errors and performance.
+  const agents = wantsAgentDetection(cfg)
+    ? createAgentDetection({ win: win, doc: doc, cfg: cfg, client: client, consent: consent, load: function () { return loadDetector(win, doc, cfg.agentDetection.scriptUrl); } })
+    : null;
+
   if (m.replay && ownFetch && navigation) {
     replay = createReplay({
       win: win,
@@ -260,6 +266,7 @@ export function boot(win, doc, override) {
       }
     }
     if (category === 'browser' && !allowed && client && client._queue) client._queue.length = 0;
+    if (category === 'browser' && agents) agents.sync();
     if (category === 'replay' && replay) {
       if (allowed) replay.evaluate(); else replay.withdraw();
     }
@@ -294,11 +301,12 @@ export function boot(win, doc, override) {
         allowed: { browser: consent.allows('browser'), analytics: consent.allows('analytics'), replay: consent.allows('replay'), commerce: consent.allows('commerce') },
         replay: replay ? replay.state() : { state: 'off', reason: '' },
         rum: rum ? rum.state : 'off',
+        agentDetection: agents ? agents.state() : 'off',
         persistedIds: identity.persisted(),
         dropped: client ? client.dropped : 0,
       };
     },
-    _internal: { client: client, identity: identity, consent: consent, tracing: tracing, analytics: analytics, replay: replay },
+    _internal: { client: client, identity: identity, consent: consent, tracing: tracing, analytics: analytics, replay: replay, agents: agents },
   };
 
   win.ZipLoggerWP = Object.assign(win.ZipLoggerWP && !win.ZipLoggerWP.booted ? win.ZipLoggerWP : {}, api);
@@ -308,6 +316,7 @@ export function boot(win, doc, override) {
   if (commerce) commerce.start();
   syncAuth();
   if (replay) replay.evaluate();
+  if (agents) agents.sync();
 
   // A command queue for code that runs before this script: window.ziploggerQueue.push(['track', 'name', {}]).
   try {

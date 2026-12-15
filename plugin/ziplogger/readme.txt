@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,7 @@ ZipLogger connects your WordPress site to [ZipLogger](https://ziplogger.ai/). It
 * **Session replay**: masked recordings of a sample of sessions. All text and all inputs are masked by default; password and payment fields, address blocks, and the login, account, cart and checkout pages are never recorded; administrators and editors are excluded. Consent-aware, with duration and size limits.
 * **Tracing**: request spans, outbound HTTP spans and optional browser-to-server correlation using W3C Trace Context, with parent-aware sampling. Trace headers go only to your own site and to hosts you list.
 * **WooCommerce**: product views, cart changes and checkout start from the browser; **authoritative** order created, payment completed or failed, status changed and refund events from the server, with exact amounts in the currency's minor units and opaque order references. Works with the classic and block checkouts and with High-Performance Order Storage. A thank-you page is never treated as proof of payment.
+* **Agent Detection**: tells people apart from AI agents, headless browsers and scripts, from timing statistics of pointer and key use measured in the browser (never positions, typed text or form values). Optional **protection** checks a signed verification token on the server and can challenge or block automated traffic on sign-in, registration, comments, WooCommerce checkout, add-to-cart and account forms, anonymous AJAX and REST API writes. Monitor mode first; search engines are never blocked.
 * **Dashboard** (Settings, ZipLogger): what is on and why something is blocked, delivery health, and, with an optional read-only key, recent errors, trends, Core Web Vitals, request statistics and traces read back from ZipLogger, on the server only.
 
 = Built to be safe on a real site =
@@ -48,6 +49,7 @@ The service address is `https://app.ziplogger.ai` unless you enter your own (sel
 * **Browser monitoring** (sent by the visitor's browser with your browser key, on the visitor's pages): JavaScript errors and failing or slow requests (sanitized message and stack; the page path without its query string; the host, method, status and duration of requests), page-load timing and Core Web Vitals. Nothing is stored on the visitor's device.
 * **Analytics** (sent by the visitor's browser, by default only after the visitor consents): page views, client-side navigation, the interactions you allowlist and custom events, tied together by a random identifier stored in the visitor's browser. Optionally a one-way pseudonym of a signed-in user.
 * **Session replay** (sent by the visitor's browser, only for a sample of sessions and only after the visitor consents): a recording of the page in which all text and form fields are masked; payment and password fields, and the sign-in, account, cart and checkout pages, are never recorded.
+* **Agent Detection** (sent by the visitor's browser with your browser key, under the "browser" consent category): timing statistics of pointer movement, scrolling and key presses, with the user agent and the page path; never positions, typed text, passwords, payment details or form values. A visitor recognised as a person gets a short-lived signed token in a first-party cookie. **Protection** (from your web server, with your Bot Protection key): the protection policy is fetched once a minute, and counts and samples of decisions (path, method, outcome, reason, category; no IP addresses, cookies or form contents) are reported once a minute.
 * **Dashboard** (your web server asks ZipLogger, with your read key, only for administrators): recent errors, trends, Core Web Vitals, request statistics and traces of your own site, for display in the WordPress admin.
 
 Browser-side data is sent directly from the visitor's browser to ZipLogger, so ZipLogger's servers receive the visitor's IP address and browser details (such as the user agent) with each request, as any website does. For usage events, ZipLogger uses the IP address only to work out an approximate location (country, region, city) and the browser details to record browser, operating system and device type; the IP address is not stored with the event.
@@ -65,7 +67,7 @@ The browser scripts bundle: the ZipLogger browser client (`@ziplogger/browser`, 
 3. Press "Send test event".
 4. Switch on the modules you want, each on its own tab, and review "Privacy and consent".
 
-Keys can also be set in `wp-config.php` (`ZIPLOGGER_API_KEY`, `ZIPLOGGER_BROWSER_KEY`, `ZIPLOGGER_READ_KEY`). See `docs/SETUP.md`.
+Keys can also be set in `wp-config.php` (`ZIPLOGGER_API_KEY`, `ZIPLOGGER_BROWSER_KEY`, `ZIPLOGGER_READ_KEY`, `ZIPLOGGER_BOTPROTECT_KEY`). See `docs/SETUP.md`.
 
 == Frequently Asked Questions ==
 
@@ -101,6 +103,14 @@ No. Password, one-time-code and payment fields are never recorded in replays, an
 
 Yes: the page carries no visitor-specific data. Optimization plugins are asked (through attributes on the script tag) not to delay or combine it; see `docs/TROUBLESHOOTING.md`.
 
+= Can it block AI agents and bots? =
+
+Yes, with Agent Detection (new in 1.3.0, off by default). Detection runs in the browser and labels each visit as person, bot or unknown in ZipLogger. Protection, with a Bot Protection key, checks a short-lived signed token on your server on sign-in, registration, comments, WooCommerce checkout, add-to-cart and account forms, anonymous AJAX and REST API writes. Plain page views are never challenged by the plugin's own rule, so page caches keep working. Start in Monitor mode, which blocks nothing and counts what would have happened, then switch to Enforce. Search engines, link previews and uptime monitors are never blocked, signed-in users are not checked by default and administrators never are. If ZipLogger cannot be reached, visitors are let through by default. See `docs/AGENT-DETECTION.md`.
+
+= What does Agent Detection collect? =
+
+Only timing statistics of pointer movement, scrolling and key presses (intervals and their spread), with the browser's user agent and the page path. Never pointer positions, what was typed, passwords, payment details or form values; password fields and WooCommerce payment areas are not measured at all. It follows the "browser" consent category.
+
 = Does it work on multisite? =
 
 Yes. Activate it on single sites, or for the whole network: the sites that exist are set up when you activate (the first 200 of a very large network; any other site is set up on its first request), and sites created later are set up when they are created. Each site keeps its own settings, queue, schedule and keys. Keys defined in wp-config.php (ZIPLOGGER_API_KEY and the others) apply to every site of the network.
@@ -132,6 +142,15 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: Agent Detection (Settings, ZipLogger, Agent Detection), off by default. Detection runs in the visitor's browser and tells people apart from AI agents, headless browsers and scripts, from timing statistics of pointer and key use only (never positions, typed text, passwords, payment details or form values). It follows the "browser" consent category, and the detector is a separate script loaded only where detection runs.
+* New: optional protection with a Bot Protection key. The server checks ZipLogger's signed verification token locally (no request to ZipLogger on the visitor's request path) on sign-in, registration and password reset, comments, WooCommerce checkout (classic and block), add-to-cart and account forms, AJAX for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule.
+* Monitor mode (the default) blocks nothing and counts what would have happened. Enforce mode challenges unverified visitors (redirect to ZipLogger's verification page, a JSON 401 for AJAX and REST, WooCommerce's own error at checkout) and blocks the categories you select: "Block AI agents" and "Block scripted automation". Search engines, link previews and uptime monitors are never blocked; crawler claims are confirmed by DNS.
+* Signed-in users are not checked by default, administrators never are, and paths can be excluded. If ZipLogger cannot be reached, visitors are let through by default (fail open). Every challenge and block is sent with Cache-Control: no-store. Emergency switch: ZIPLOGGER_DISABLE_AGENT_PROTECTION in wp-config.php.
+* The Bot Protection key is write-only in the settings screen and is never printed in a page, a script, the Diagnostics report or a log. Status, the observation window set in ZipLogger, 24-hour decision counts and a "Test connection" button are on the Agent Detection and Diagnostics tabs.
+* Updated the bundled ZipLogger browser SDK to 0.10.0.
+* Existing settings are kept on upgrade; nothing changes until Agent Detection is switched on.
 
 = 1.2.0 =
 * Translations: the settings screen, admin notices and WP-CLI messages now ship in 12 languages: Chinese (China), Dutch, French, German, Hebrew, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Spanish (Spain) and Turkish. WordPress shows them in each user's profile language; a language pack from translate.wordpress.org takes precedence when one is installed.
@@ -170,6 +189,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds Agent Detection: tell people apart from AI agents and bots, and optionally protect forms and APIs. Off by default; no existing setting changes.
 
 = 1.2.0 =
 The plugin's screens are now available in 12 more languages. No settings or behaviour change.

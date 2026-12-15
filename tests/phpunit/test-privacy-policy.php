@@ -27,7 +27,7 @@ class Test_Privacy_Policy extends ZL_TestCase {
 		$text = Privacy_Policy::content();
 		$this->assertStringContainsString( 'ZipLogger', $text );
 		$this->assertStringContainsString( 'https://ziplogger.ai/privacy', $text );
-		foreach ( array( 'zl_anon', 'ziplogger_consent', 'recording of the page', 'ziplogger_v', 'trace identifier', 'Server errors' ) as $absent ) {
+		foreach ( array( 'zl_anon', 'ziplogger_consent', 'recording of the page', 'ziplogger_v', 'trace identifier', 'Server errors', '__zl_bv' ) as $absent ) {
 			$this->assertStringNotContainsString( $absent, $text, $absent );
 		}
 	}
@@ -61,6 +61,13 @@ class Test_Privacy_Policy extends ZL_TestCase {
 		$text = Privacy_Policy::content();
 		$this->assertStringContainsString( 'ziplogger_v', $text );
 		$this->assertStringContainsString( 'never sent', $text );
+		$this->configure( array( 'enabled' => true, 'agents' => array( 'enabled' => true ) ) );
+		$text = Privacy_Policy::content();
+		$this->assertStringContainsString( '__zl_bv', $text );
+		$this->assertStringContainsString( 'what you type, passwords, payment details and form values are never measured', $text );
+		$this->assertStringContainsString( 'IP address', $text, 'Browser-side collection names what every browser request reveals.' );
+		$this->configure( array( 'enabled' => true, 'agents' => array( 'protect' => true ) ) );
+		$this->assertStringContainsString( '__zl_bv', Privacy_Policy::content(), 'Protection alone uses the token cookie too.' );
 	}
 
 	public function test_the_endpoint_host_is_named_and_the_text_is_well_formed_html() {

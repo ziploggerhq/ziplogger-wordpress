@@ -16,7 +16,15 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Settings_Schema {
 
-	const MODULES = array( 'browser', 'analytics', 'replay', 'tracing', 'woocommerce', 'consent' );
+	const MODULES = array( 'browser', 'analytics', 'replay', 'tracing', 'woocommerce', 'consent', 'agents' );
+
+	/**
+	 * Agent Detection choices that are not plain booleans or numbers.
+	 */
+	const AGENT_CHOICES = array(
+		'mode'      => array( 'monitor', 'enforce' ),
+		'fail_mode' => array( 'open', 'closed' ),
+	);
 
 	/**
 	 * Consent categories the plugin gates on. "browser" covers browser errors and performance, which
@@ -104,6 +112,19 @@ final class Settings_Schema {
 				'commerce'       => 'none',
 				'wp_consent_api' => true,
 			),
+			// Agent Detection (docs/AGENT-DETECTION.md). Everything off; Monitor before Enforce. The observation
+			// window is not here: scoring is centralised in ZipLogger (Bot Protection, Settings).
+			'agents'                => array(
+				'enabled'          => false,
+				'protect'          => false,
+				'mode'             => 'monitor',
+				'human_threshold'  => 85,
+				'block_ai'         => true,
+				'block_automation' => true,
+				'exempt_signed_in' => true,
+				'fail_mode'        => 'open',
+				'exclude_paths'    => '',
+			),
 			'on_destination_change' => 'hold',
 		);
 	}
@@ -151,6 +172,9 @@ final class Settings_Schema {
 		}
 		if ( 'product_identifier' === $key ) {
 			return in_array( $value, array( 'id', 'sku', 'none' ), true ) ? $value : 'id';
+		}
+		if ( 'agents' === $module && isset( self::AGENT_CHOICES[ $key ] ) ) {
+			return in_array( $value, self::AGENT_CHOICES[ $key ], true ) ? $value : $fallback;
 		}
 		if ( 'exclude_roles' === $key ) {
 			return self::roles( is_array( $value ) ? $value : array() );
@@ -201,6 +225,8 @@ final class Settings_Schema {
 			'slow_query_max'     => array( 1, 200 ),
 			'repeat_min_calls'   => array( 3, 1000 ),
 			'slow_query_sample'  => array( 1, 100 ),
+			// Agent Detection: below 50% a "person" is a coin toss.
+			'human_threshold'    => array( 50, 100 ),
 		);
 		$range = isset( $ranges[ $key ] ) ? $ranges[ $key ] : array( 0, PHP_INT_MAX );
 		return is_numeric( $value ) ? (int) max( $range[0], min( $range[1], (int) $value ) ) : $fallback;
@@ -313,6 +339,7 @@ final class Settings_Schema {
 			'tracing'     => array( 'tracing' ),
 			'woocommerce' => array( 'woocommerce' ),
 			'privacy'     => array( 'consent' ),
+			'agents'      => array( 'agents' ),
 		);
 	}
 
@@ -373,6 +400,10 @@ final class Settings_Schema {
 			}
 			if ( 'product_identifier' === $key ) {
 				$new[ $key ] = in_array( $value, array( 'id', 'sku', 'none' ), true ) ? $value : $current[ $key ];
+				continue;
+			}
+			if ( 'agents' === $module && isset( self::AGENT_CHOICES[ $key ] ) ) {
+				$new[ $key ] = in_array( $value, self::AGENT_CHOICES[ $key ], true ) ? $value : $current[ $key ];
 				continue;
 			}
 			if ( in_array( $key, array( 'interaction_selectors', 'block_selector', 'mask_selector' ), true ) ) {

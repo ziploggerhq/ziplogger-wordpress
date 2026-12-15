@@ -2,18 +2,23 @@
   "generator": "ziplogger-wordpress-frontend",
   "bundles": {
     "ziplogger.min.js": {
-      "bytes": 80060,
-      "sha256": "6cae0b8d9b3eaccef8a87527a19721d0e67cee18a1623ea2bc079f276aebe78a",
+      "bytes": 84639,
+      "sha256": "fc8a099261ac0ef756d2bfde99a4aaa94db152a9c831f938310eed926bca34d6",
       "source": "src/entry.js"
     },
     "ziplogger-recorder.min.js": {
       "bytes": 74774,
       "sha256": "5a1fe19020bd56ecd7c7c276425bb6eda082cd99608e9400a8f17c1e2959f1f4",
       "source": "src/recorder-entry.js"
+    },
+    "ziplogger-agents.min.js": {
+      "bytes": 48685,
+      "sha256": "f2bb28287a0a9fe82ce50b194c8413e3ebe2fd2923956c69adbdfde507521e69",
+      "source": "src/agents-entry.js"
     }
   },
   "dependencies": {
-    "@ziplogger/browser": "0.8.0",
+    "@ziplogger/browser": "0.10.0",
     "@rrweb/record": "2.1.6",
     "web-vitals": "6.2.3"
   },
@@ -31,9 +36,10 @@
     },
     {
       "name": "@ziplogger/browser",
-      "version": "0.8.0",
+      "version": "0.10.0",
       "license": "MIT",
       "bundles": [
+        "ziplogger-agents.min.js",
         "ziplogger.min.js"
       ]
     },
