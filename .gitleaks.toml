@@ -13,6 +13,7 @@ useDefault = true
 description = "Synthetic test values"
 regexes = [
   '''abcd1234efgh5678''',
+  '''zbs_0123456789abcdef01234567''',
   '''abcdefgh12345678''',
   '''anon_0123456789abcdef0123.sess_abcdef01234567890123''',
   '''zk_[A-Za-z0-9_]*(test|const|env|public|private|read_only|workspace|distinct|e2e|placeholder|wrong|AbCdEf)[A-Za-z0-9_]*''',

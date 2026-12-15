@@ -41,7 +41,7 @@ final class Fields {
 	 * Render the rows of a module form from a field specification.
 	 *
 	 * Spec keys: key, type (checkbox|number|select|textarea|text|roles|section), label, help, and per type:
-	 * min/max/step/unit (number), options (select), rows (textarea), placeholder, status (section: a callable
+	 * problem (why the setting has no effect now), min/max/step/unit (number), options (select), rows (textarea), placeholder, status (section: a callable
 	 * returning [label, value] lines shown under the heading).
 	 *
 	 * @param string  $module Module.
@@ -147,6 +147,9 @@ final class Fields {
 							$desc // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $desc is ' aria-describedby="' . esc_attr( $hid ) . '"', built above from an escaped value.
 						);
 				}
+			}
+			if ( ! empty( $spec['problem'] ) ) {
+				echo '<p class="ziplogger-error"><strong>' . esc_html( $spec['problem'] ) . '</strong></p>';
 			}
 			if ( '' !== $help ) {
 				echo '<p class="description" id="' . esc_attr( $hid ) . '">' . esc_html( $help ) . '</p>';

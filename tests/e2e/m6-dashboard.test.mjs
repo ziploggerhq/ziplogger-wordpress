@@ -148,6 +148,7 @@ test('a key without the read scope is reported as not accepted, in every panel, 
 });
 
 test('when ZipLogger is down the dashboard still renders and says so', async () => {
+  wp(['transient', 'delete', '--all']); // A good answer is kept for a minute.
   await mock.control({ mode: 'down' });
   const r = runBrowser('adminDashboard', { tabs: ['logs', 'tracing'] });
   await mock.control({ mode: 'ok' });

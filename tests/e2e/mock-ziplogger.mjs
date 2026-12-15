@@ -15,6 +15,9 @@
 // Browser-facing endpoints (CORS: any origin, like the real service) are modelled too:
 //   GET  /ingest/v1/replay/config   the recording switch (control.replayConfig overrides the answer)
 //   POST /ingest/v1/replay          replay chunks (gzip accepted); a repeated (session, sequence) is acknowledged, not stored twice
+//   GET  /bot/v1/policy             the Bot Protection rules (botprotect scope only; 401 for every other key, like the real service)
+//   POST /bot/v1/report             what the plugin decided
+//   GET  /__bot-token?ua=           (control) a verification token for a person, signed with the key in the policy
 //   ANY  /third-party/*             a stand-in for a third-party site, so tests can see exactly which headers reached it
 import http from 'node:http';
 import crypto from 'node:crypto';
@@ -22,7 +25,7 @@ import zlib from 'node:zlib';
 import { createReadModel } from './mock-read-model.mjs';
 
 const PORT = Number(process.env.PORT || 5081);
-const KEYS = Object.fromEntries((process.env.MOCK_KEYS || 'zk_e2e_server_key_0000000000:ingest,zk_e2e_browser_key_00000000:ingest,zk_e2e_read_key_000000000000:read,zk_e2e_wrong_scope_key_000000:ingest')
+const KEYS = Object.fromEntries((process.env.MOCK_KEYS || 'zk_e2e_server_key_0000000000:ingest,zk_e2e_browser_key_00000000:ingest,zk_e2e_read_key_000000000000:read,zk_e2e_wrong_scope_key_000000:ingest,zk_e2e_botprotect_key_00000000:botprotect,zk_e2e_botprotect_key_11111111:botprotect')
   .split(',').map((p) => p.split(':')));
 const MAX_BODY = Number(process.env.MOCK_MAX_BODY || 32 * 1024 * 1024);
 
@@ -143,6 +146,24 @@ const CAPTURE = new Map([
   ['/v1/metrics', { ok: 200, reply: () => ({}) }],
 ]);
 
+// Bot Protection: one signing key per run, its public half in the policy.
+const bot = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
+const botJwk = bot.publicKey.export({ format: 'jwk' });
+const botPolicy = () => ({
+  format: 1, version: 7, generatedAt: new Date().toISOString(), tenant: 'e2e', site: 'zbs_e2e', enabled: true,
+  verifyUrl: `http://mock:${PORT}/verify?site=zbs_e2e`, cookieName: '__zl_bv', headerName: 'X-ZipLogger-Verification', tokenParam: '__zlbv',
+  keys: [{ kid: 'e2e-1', x: botJwk.x, y: botJwk.y }], revokedBefore: null, revokedTokenIds: [], exclusions: [], trustedAutomation: [], rules: [],
+  blockPageHtml: '<h1>E2E block page</h1><a href="{{verifyUrl}}">Verify</a>', refreshSeconds: 30, reportSeconds: 60, unavailableAfterSeconds: 180,
+  ...(control.botPolicy || {}),
+});
+function botToken(ua, cls = 'human', sid = 's1') {
+  const b64 = (v) => Buffer.from(v).toString('base64url');
+  const now = Math.floor(Date.now() / 1000);
+  const uah = crypto.createHash('sha256').update(ua).digest().subarray(0, 16).toString('base64url');
+  const input = `${b64(JSON.stringify({ alg: 'ES256', typ: 'zlbv', kid: 'e2e-1' }))}.${b64(JSON.stringify({ v: 1, iss: 'ziplogger', tid: 'e2e', site: 'zbs_e2e', sid, cls, hs: { human: 0.97, bot: 0.02 }[cls] ?? 0.5, uah, iat: now - 5, exp: now + 600, jti: crypto.randomUUID() }))}`;
+  return `${input}.${crypto.sign('sha256', Buffer.from(input), { key: bot.privateKey, dsaEncoding: 'ieee-p1363' }).toString('base64url')}`;
+}
+
 const grafana = createReadModel({ received, KEYS, json });
 
 const server = http.createServer(async (req, res) => {
@@ -162,6 +183,8 @@ const server = http.createServer(async (req, res) => {
   if (path === '/__stats') {
     return json(res, 200, { total: received.length, byPath: received.reduce((m, r) => ((m[r.path] = (m[r.path] || 0) + 1), m), {}), control });
   }
+
+  if (path === '/__bot-token') return json(res, 200, { token: botToken(url.searchParams.get('ua') || '') });
 
   if (req.method === 'OPTIONS') { cors(req, res); res.writeHead(204); return res.end(); }
   cors(req, res);
@@ -214,6 +237,22 @@ const server = http.createServer(async (req, res) => {
     } catch (e) { entry.outcome = 400; return json(res, 400, { error: 'Invalid replay chunk' }); }
     entry.outcome = 202;
     return json(res, 202, { accepted: true });
+  }
+
+  if (path === '/bot/v1/policy' || path === '/bot/v1/report') {
+    if (KEYS[String(req.headers['x-api-key'])] !== 'botprotect') { entry.outcome = 401; return json(res, 401, { error: 'Invalid API key' }); }
+    entry.outcome = path.endsWith('report') ? 202 : 200;
+    return json(res, entry.outcome, path.endsWith('report') ? {} : botPolicy());
+  }
+
+  // An actor report: the verdict is whatever the test set with control.actor.
+  if (path === '/ingest/v1/actor' && req.method === 'POST') {
+    if (!KEYS[String(req.headers['x-api-key'])]) { entry.outcome = 401; return json(res, 401, { error: 'Invalid API key' }); }
+    const classification = control.actor || 'unknown';
+    const { sessionId } = JSON.parse(entry.body);
+    entry.outcome = 200;
+    return json(res, 200, { classification, confidence: 0.9, humanScore: 0.5, status: classification === 'unknown' ? 'observing' : 'verified', nonce: null, nextReportMs: 60000,
+      token: botToken(String(req.headers['user-agent']), classification, sessionId), tokenExpiresAt: Math.floor(Date.now() / 1000) + 600 });
   }
 
   if (path.startsWith('/third-party')) {

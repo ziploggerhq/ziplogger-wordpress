@@ -9,6 +9,7 @@ namespace ZipLogger\WordPress\Admin\Tabs;
 
 use ZipLogger\WordPress\Admin\Fields;
 use ZipLogger\WordPress\Admin\Settings_Page;
+use ZipLogger\WordPress\Agents\Agents;
 use ZipLogger\WordPress\Agents\Status;
 use ZipLogger\WordPress\Agents\Token;
 use ZipLogger\WordPress\Modules;
@@ -36,7 +37,7 @@ final class Agent_Detection {
 
 		$items = array(
 			array( '' !== Settings::browser_key(), __( 'A browser API key, for detection (Connection tab)', 'ziplogger-error-monitoring-session-replay' ) ),
-			array( '' !== \ZipLogger\WordPress\Agents\Agents::key(), __( 'A Bot Protection key, for protection and the status below (this tab)', 'ziplogger-error-monitoring-session-replay' ) ),
+			array( '' !== Agents::key(), __( 'A Bot Protection key, for protection and the status below (this tab)', 'ziplogger-error-monitoring-session-replay' ) ),
 			array( Token::crypto_available(), __( 'PHP\'s OpenSSL extension, to check verification tokens', 'ziplogger-error-monitoring-session-replay' ) ),
 		);
 		echo '<h3>' . esc_html__( 'Requirements', 'ziplogger-error-monitoring-session-replay' ) . '</h3><ul class="ziplogger-requirements">';
@@ -69,11 +70,63 @@ final class Agent_Detection {
 		}
 		echo '<p class="description">' . esc_html__( 'How long a visitor is observed before being classified. Scoring happens in ZipLogger, so this is set there, under Bot Protection, Settings, and applies to every site of the workspace.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
 		echo '</td></tr></tbody></table>';
-		Fields::render_module_rows( 'agents', self::fields(), $s['agents'] );
+		Fields::render_module_rows( 'agents', self::fields( Agents::protection_problem() ), $s['agents'] );
 		submit_button( __( 'Save Agent Detection settings', 'ziplogger-error-monitoring-session-replay' ) );
 		echo '</form>';
 
 		self::status_section( $status, 'agents' );
+	}
+
+	/**
+	 * The lasting answer to "is this site protected?", from what protection does now and not from what was last
+	 * saved. Shown on every tab while protection is switched on but not working (it cannot be dismissed); on the Agent
+	 * Detection tab it is always shown, so "switched off" never looks like "broken".
+	 *
+	 * @param string $tab Current tab.
+	 * @return void
+	 */
+	public static function protection_notice( $tab ) {
+		$state   = Agents::protection_state();
+		$problem = Agents::protection_problem();
+		if ( '' === $problem && 'agents' !== $tab ) {
+			return;
+		}
+		$lines = array();
+		if ( '' === $problem ) {
+			$type = 'off' === $state ? 'info' : 'success';
+			if ( 'enforce' === $state ) {
+				$title = __( 'Bot Protection is working: unverified visitors are checked on forms and APIs.', 'ziplogger-error-monitoring-session-replay' );
+			} elseif ( 'monitor' === $state ) {
+				$title = __( 'Bot Protection is working in Monitor mode: decisions are recorded and nothing is blocked.', 'ziplogger-error-monitoring-session-replay' );
+			} else {
+				$title = __( 'Bot Protection is switched off in these settings: forms and APIs are not checked.', 'ziplogger-error-monitoring-session-replay' );
+			}
+		} else {
+			$by_key = in_array( $state, array( 'missing_key', 'invalid_key', 'refused_key' ), true );
+			$type   = $by_key ? 'error' : 'warning';
+			$title  = __( 'Bot Protection is switched on but NOT working.', 'ziplogger-error-monitoring-session-replay' );
+
+			$lines[] = $problem;
+			$closed  = 'closed' === Agents::settings()['fail_mode'] && Agents::protection_active() && ! in_array( $state, array( 'emergency_off', 'off_in_ziplogger' ), true );
+			$lines[] = $closed
+				? __( 'Visitors who are not verified are refused on forms and APIs, because you chose to fail closed.', 'ziplogger-error-monitoring-session-replay' )
+				: __( 'Bots can use your forms and APIs until this is fixed.', 'ziplogger-error-monitoring-session-replay' );
+			if ( $by_key && in_array( Settings::key_location( 'botprotect' ), array( 'constant', 'environment' ), true ) ) {
+				$lines[] = __( 'To fix it, correct ZIPLOGGER_BOTPROTECT_KEY in wp-config.php or the environment. It must be a ZipLogger API key created with "Bot Protection middleware" ticked; it starts with "zk_".', 'ziplogger-error-monitoring-session-replay' );
+			} elseif ( $by_key ) {
+				$lines[] = __( 'To fix it, open Settings, API keys in ZipLogger, tick "Bot Protection middleware", create a key (it starts with "zk_"), then paste it into "Bot Protection key" on the Agent Detection tab and save.', 'ziplogger-error-monitoring-session-replay' );
+			} elseif ( 'unconfirmed' === $state ) {
+				$lines[] = __( 'Press "Test connection" on the Agent Detection tab to see the reason. Protection starts working again by itself when ZipLogger answers.', 'ziplogger-error-monitoring-session-replay' );
+			}
+		}
+		echo '<div class="notice notice-' . esc_attr( $type ) . ' ziplogger-protection" data-ziplogger-protection="' . esc_attr( $state ) . '"><p><strong>' . esc_html( $title ) . '</strong></p>';
+		if ( $lines ) {
+			echo '<p>' . esc_html( implode( ' ', $lines ) ) . '</p>';
+			if ( 'agents' !== $tab ) {
+				echo '<p><a href="' . esc_url( Settings_Page::url( 'agents' ) ) . '">' . esc_html__( 'Agent Detection', 'ziplogger-error-monitoring-session-replay' ) . '</a></p>';
+			}
+		}
+		echo '</div>';
 	}
 
 	/**
@@ -100,7 +153,7 @@ final class Agent_Detection {
 		Settings_Page::row( __( 'Verification available', 'ziplogger-error-monitoring-session-replay' ), $st['verification_available'] ? $yes : __( 'No - the fail mode of each rule applies', 'ziplogger-error-monitoring-session-replay' ) );
 		Settings_Page::row( __( 'Observation window (from ZipLogger)', 'ziplogger-error-monitoring-session-replay' ), $st['observation_seconds'] > 0 ? sprintf( /* translators: %d: seconds. */ _n( '%d second', '%d seconds', $st['observation_seconds'], 'ziplogger-error-monitoring-session-replay' ), $st['observation_seconds'] ) : __( 'Not known yet', 'ziplogger-error-monitoring-session-replay' ) );
 		Settings_Page::row( __( 'Rules in force', 'ziplogger-error-monitoring-session-replay' ), sprintf( /* translators: 1: number of local rules, 2: number of rules from ZipLogger. */ __( '%1$d local, %2$d from ZipLogger', 'ziplogger-error-monitoring-session-replay' ), $st['local_rules'], $st['ziplogger_rules'] ) );
-		Settings_Page::row( __( 'Mode', 'ziplogger-error-monitoring-session-replay' ), 'enforce' === $st['mode'] ? __( 'Enforce', 'ziplogger-error-monitoring-session-replay' ) : __( 'Monitor (nothing is blocked)', 'ziplogger-error-monitoring-session-replay' ) );
+		Settings_Page::row( __( 'Mode', 'ziplogger-error-monitoring-session-replay' ), ( 'enforce' === $st['mode'] ? __( 'Enforce', 'ziplogger-error-monitoring-session-replay' ) : __( 'Monitor (nothing is blocked)', 'ziplogger-error-monitoring-session-replay' ) ) . ( $st['protection_running'] ? '' : ' - ' . __( 'not in effect', 'ziplogger-error-monitoring-session-replay' ) ) );
 		if ( $st['disabled_by_constant'] ) {
 			Settings_Page::row( __( 'Emergency switch', 'ziplogger-error-monitoring-session-replay' ), __( 'ZIPLOGGER_DISABLE_AGENT_PROTECTION is set in wp-config.php: no request is checked.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
@@ -132,12 +185,13 @@ final class Agent_Detection {
 	 */
 	private static function key_row() {
 		$source  = Settings::key_source( 'botprotect' );
+		$where   = Settings::key_location( 'botprotect' );
 		$problem = Settings::key_problem( 'botprotect' );
 		echo '<tr><th scope="row"><label for="ziplogger-key-botprotect">' . esc_html__( 'Bot Protection key', 'ziplogger-error-monitoring-session-replay' ) . '</label></th><td>';
-		if ( 'constant' === $source || 'environment' === $source ) {
+		if ( 'constant' === $where || 'environment' === $where ) {
 			printf(
 				'<p><strong>%1$s</strong> <code>%2$s</code></p>',
-				esc_html( 'constant' === $source ? __( 'Set by the ZIPLOGGER_BOTPROTECT_KEY constant:', 'ziplogger-error-monitoring-session-replay' ) : __( 'Set by the ZIPLOGGER_BOTPROTECT_KEY environment variable:', 'ziplogger-error-monitoring-session-replay' ) ),
+				esc_html( 'constant' === $where ? __( 'Set by the ZIPLOGGER_BOTPROTECT_KEY constant:', 'ziplogger-error-monitoring-session-replay' ) : __( 'Set by the ZIPLOGGER_BOTPROTECT_KEY environment variable:', 'ziplogger-error-monitoring-session-replay' ) ),
 				esc_html( Settings::key_hint( 'botprotect' ) )
 			);
 		} else {
@@ -171,9 +225,10 @@ final class Agent_Detection {
 	/**
 	 * The settings fields.
 	 *
+	 * @param string $problem Why protection is switched on but not working ('' when it works or is off).
 	 * @return array[]
 	 */
-	public static function fields() {
+	public static function fields( $problem = '' ) {
 		return array(
 			array(
 				'type'  => 'section',
@@ -196,6 +251,8 @@ final class Agent_Detection {
 				'type'           => 'checkbox',
 				'label'          => __( 'Protection', 'ziplogger-error-monitoring-session-replay' ),
 				'checkbox_label' => __( 'Check visitors on forms and APIs (needs the Bot Protection key)', 'ziplogger-error-monitoring-session-replay' ),
+				/* translators: %s: why protection is not working. */
+				'problem'        => '' !== $problem ? sprintf( __( 'Protection is not working: %s', 'ziplogger-error-monitoring-session-replay' ), $problem ) : '',
 			),
 			array(
 				'key'     => 'mode',

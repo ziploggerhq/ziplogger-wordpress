@@ -85,7 +85,7 @@ final class Policy_Client {
 	}
 
 	/**
-	 * The state: lastSuccess, lastAttempt, lastFetch (200), lastError, lastErrorAt, lastReport, lastReportStatus,
+	 * The state: lastSuccess, lastAttempt, lastFetch (200), lastStatus, lastError, lastErrorAt, lastReport, lastReportStatus,
 	 * observationSeconds, observationAt.
 	 *
 	 * @return array
@@ -128,6 +128,126 @@ final class Policy_Client {
 		$state = $this->state();
 		$last  = isset( $state['lastSuccess'] ) ? (int) $state['lastSuccess'] : 0;
 		return $last > 0 && Clock::time() - $last <= self::unavailable_after( $policy );
+	}
+
+	/**
+	 * Whether the last answer about the key was a refusal. A later success, or a new key, clears it.
+	 *
+	 * @return bool
+	 */
+	public function key_refused() {
+		$state = $this->state();
+		if ( isset( $state['lastStatus'] ) ) {
+			return in_array( (int) $state['lastStatus'], array( 401, 403 ), true );
+		}
+		// State written before 1.3.2 has no status, only the message.
+		return isset( $state['lastError'] ) && 1 === preg_match( '/^policy fetch answered (401|403)$/', (string) $state['lastError'] );
+	}
+
+	/**
+	 * Ask ZipLogger whether a key may read the protection policy, without storing anything: the key, the policy
+	 * and the state in use stay as they are.
+	 *
+	 * @param string $key     Candidate key (already checked for its format).
+	 * @param int    $timeout Seconds.
+	 * @return array{result:string,message:string,policy:array|null,at:int} result is accepted, refused or unknown.
+	 */
+	public static function probe( $key, $timeout = 8 ) {
+		$answer = static function ( $result, $message, $policy = null ) {
+			return array(
+				'result'  => $result,
+				'message' => $message,
+				'policy'  => $policy,
+				'at'      => Clock::time(),
+			);
+		};
+		$base   = Settings::endpoint_base();
+		if ( '' !== Endpoint::preflight( $base ) ) {
+			return $answer( 'unknown', 'the endpoint cannot be used' );
+		}
+		$response = self::request_policy( $base, $key, $timeout );
+		if ( is_wp_error( $response ) ) {
+			return $answer( 'unknown', 'no answer: ' . $response->get_error_code() );
+		}
+		$status = (int) wp_remote_retrieve_response_code( $response );
+		if ( 401 === $status || 403 === $status ) {
+			return $answer( 'refused', 'HTTP ' . $status );
+		}
+		$policy = 200 === $status ? json_decode( (string) wp_remote_retrieve_body( $response ), true ) : null;
+		return self::acceptable( $policy ) ? $answer( 'accepted', '', $policy ) : $answer( 'unknown', 'HTTP ' . $status );
+	}
+
+	/**
+	 * Start over with the policy a new key just fetched.
+	 *
+	 * @param array $policy  Policy.
+	 * @param int   $now     When it was asked for.
+	 * @param int   $timeout Seconds for the observation window.
+	 * @return void
+	 */
+	public function adopt( array $policy, $now, $timeout = 5 ) {
+		$this->forget();
+		$this->update_state( array( 'lastAttempt' => $now ) );
+		$this->store( $policy );
+		$this->success( true, $now, 200 );
+		$this->refresh_observation( $policy, $timeout );
+	}
+
+	/**
+	 * The settings screen shows whether protection works, so an old answer is renewed before it is shown (on a quiet
+	 * site WP-Cron may not have run for a while). At most every 15 seconds, and only for an administrator.
+	 *
+	 * @return void
+	 */
+	public function refresh_for_screen() {
+		$state = $this->state();
+		$last  = isset( $state['lastAttempt'] ) ? (int) $state['lastAttempt'] : 0;
+		if ( ! Agents::client_active() || Clock::time() - $last < 15 || ( $this->verification_available() && ! $this->stale() ) ) {
+			return;
+		}
+		$this->refresh( self::LAZY_TIMEOUT );
+	}
+
+	/**
+	 * GET the policy.
+	 *
+	 * @param string $base    Endpoint base.
+	 * @param string $key     Key.
+	 * @param int    $timeout Seconds.
+	 * @param array  $headers Extra headers.
+	 * @return array|\WP_Error
+	 */
+	private static function request_policy( $base, $key, $timeout, array $headers = array() ) {
+		return Transport::remote(
+			rtrim( $base, '/' ) . '/bot/v1/policy',
+			array(
+				'method'  => 'GET',
+				'timeout' => max( 1, (int) $timeout ),
+				'headers' => array_merge(
+					array(
+						'X-Api-Key'            => $key,
+						'X-ZipLogger-Instance' => Agents::instance_id(),
+						'Accept'               => 'application/json',
+					),
+					$headers
+				),
+			)
+		);
+	}
+
+	/**
+	 * Store a fetched policy.
+	 *
+	 * @param array $policy Policy.
+	 * @return void
+	 */
+	private function store( array $policy ) {
+		if ( false === get_option( Agents::OPTION_POLICY, false ) ) {
+			add_option( Agents::OPTION_POLICY, $policy, '', 'no' );
+		} else {
+			update_option( Agents::OPTION_POLICY, $policy, false );
+		}
+		self::$policy = $policy;
 	}
 
 	/**
@@ -219,29 +339,18 @@ final class Policy_Client {
 		if ( '' !== $pre ) {
 			return $this->fail( 0, 'the endpoint cannot be used' );
 		}
-		$headers = array(
-			'X-Api-Key'            => $key,
-			'X-ZipLogger-Instance' => Agents::instance_id(),
-			'Accept'               => 'application/json',
-		);
+		$headers = array();
 		$current = self::policy();
 		if ( null !== $current && isset( $current['version'] ) && is_numeric( $current['version'] ) ) {
 			$headers['If-None-Match'] = '"v' . (int) $current['version'] . '"';
 		}
-		$response = Transport::remote(
-			rtrim( $base, '/' ) . '/bot/v1/policy',
-			array(
-				'method'  => 'GET',
-				'timeout' => max( 1, (int) $timeout ),
-				'headers' => $headers,
-			)
-		);
+		$response = self::request_policy( $base, $key, $timeout, $headers );
 		if ( is_wp_error( $response ) ) {
 			return $this->fail( 0, 'policy fetch failed: ' . $response->get_error_code() );
 		}
 		$status = (int) wp_remote_retrieve_response_code( $response );
 		if ( 304 === $status && null !== $current ) {
-			$this->success( false, $now );
+			$this->success( false, $now, 304 );
 			return self::result( true, 304, false, 'unchanged' );
 		}
 		if ( $status < 200 || $status >= 300 ) {
@@ -251,13 +360,8 @@ final class Policy_Client {
 		if ( ! self::acceptable( $policy ) ) {
 			return $this->fail( $status, 'policy response was not a policy this version understands' );
 		}
-		if ( false === get_option( Agents::OPTION_POLICY, false ) ) {
-			add_option( Agents::OPTION_POLICY, $policy, '', 'no' );
-		} else {
-			update_option( Agents::OPTION_POLICY, $policy, false );
-		}
-		self::$policy = $policy;
-		$this->success( true, $now );
+		$this->store( $policy );
+		$this->success( true, $now, $status );
 		$this->refresh_observation( $policy, max( 1, (int) $timeout ) );
 		return self::result( true, $status, true, 'updated' );
 	}
@@ -352,11 +456,13 @@ final class Policy_Client {
 	 *
 	 * @param bool $fetched A new policy was stored.
 	 * @param int  $now     When the policy was asked for: freshness counts from the question, not from the answer.
+	 * @param int  $status  HTTP status.
 	 * @return void
 	 */
-	private function success( $fetched, $now ) {
+	private function success( $fetched, $now, $status ) {
 		$values = array(
 			'lastSuccess' => $now,
+			'lastStatus'  => $status,
 			'lastError'   => '',
 		);
 		if ( $fetched ) {
@@ -376,6 +482,7 @@ final class Policy_Client {
 		$this->update_state(
 			array(
 				'lastError'   => $message,
+				'lastStatus'  => (int) $status,
 				'lastErrorAt' => Clock::time(),
 			)
 		);

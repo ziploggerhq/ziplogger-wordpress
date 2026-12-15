@@ -75,7 +75,7 @@ class Test_Privacy_Policy extends ZL_TestCase {
 		$text = Privacy_Policy::content();
 		$this->assertStringContainsString( 'app.ziplogger.ai', $text );
 		$this->assertSame( substr_count( $text, '<p>' ), substr_count( $text, '</p>' ) );
-		$this->assertSame( $text, wp_kses_post( $text ), 'Nothing in it needs stripping.' );
+		$this->assertSame( $text, str_replace( '&#39;', '&#039;', wp_kses_post( $text ) ), 'Nothing in it needs stripping (WordPress 7.2 writes an apostrophe as &#39;).' );
 	}
 
 	public function test_hostile_settings_cannot_inject_markup() {

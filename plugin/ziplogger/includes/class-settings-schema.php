@@ -361,6 +361,14 @@ final class Settings_Schema {
 				'errors' => array(),
 			);
 		}
+		// Every form carries at least one field that is always sent. Without any, this is not the form (a broken or
+		// hand-made request), and reading its missing checkboxes as "off" would switch the module off.
+		if ( ! $post ) {
+			return array(
+				'values' => $current,
+				'errors' => array(),
+			);
+		}
 
 		foreach ( $d[ $module ] as $key => $fallback ) {
 			if ( 'consent' === $module ) {

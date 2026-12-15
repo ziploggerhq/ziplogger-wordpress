@@ -2,9 +2,9 @@
 Contributors: ahaliav
 Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,16 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 == Changelog ==
 
+= 1.3.2 =
+* Fixed (Agent Detection): the public site key (zbs_...) was accepted as the Bot Protection key, and the site then stayed unprotected without saying so. It is now refused, with an explanation of which key to use. The same goes for anything that does not look like a ZipLogger API key.
+* A new Bot Protection key is checked with ZipLogger before it is saved. A key that ZipLogger refuses, or that cannot be checked right now, never replaces a key that works.
+* The Agent Detection tab now always says whether Bot Protection is working, in Monitor mode, switched off, or switched on but not working, and why. While it is switched on but not working, every ZipLogger tab shows the reason and how to fix it. The message stays until it is fixed.
+* Saving the settings without a key no longer switches Protection off silently. Protection, and every other module that is on, stays as you set it while its key is missing, and is shown as not running.
+* Ticking "Remove the saved key" while pasting a new key now replaces the key; before, the new key was ignored.
+* Agent Detection checks visitors sooner: the first report is sent half a second after the page opens, so the check happens at the observation window set in ZipLogger.
+* Fixed (Agent Detection): with two tabs open, a tab that was not classified yet could replace the result of the other one, so a detected bot was let in again. The bundled ZipLogger browser SDK is now 0.10.2.
+* Existing settings and working keys are kept on upgrade. If the site key was saved by mistake, the settings screen now tells you.
+
 = 1.3.1 =
 * Security (Agent Detection): writing a protected address differently (an encoded slash, "..", ";x=1", "/index.php/" in front, a very long path) no longer gets around a path rule set in ZipLogger. Every way the site could read the address is checked and the strictest answer applies; an excluded path is left alone only when every reading of it is excluded.
 * Security (Agent Detection): adding "rest_route" to a sign-in, comment or cart address no longer skips the check, and a REST API write is checked however its address is written.
@@ -196,6 +206,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+If you use Bot Protection, update and open Settings, ZipLogger: the plugin now tells you when a wrong or missing key leaves your site unprotected. Settings are kept.
 
 = 1.3.1 =
 Security fix for Agent Detection in Enforce mode: specially written addresses could get around protection. Update if you use it.

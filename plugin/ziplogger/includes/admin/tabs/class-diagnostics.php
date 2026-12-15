@@ -126,7 +126,7 @@ final class Diagnostics {
 				'label' => __( 'The read key is different from the server and browser keys', 'ziplogger-error-monitoring-session-replay' ),
 			),
 			array(
-				'ok'    => '' === Settings::key( 'botprotect' ) || '' === Settings::key_problem( 'botprotect' ),
+				'ok'    => '' === Settings::key( 'botprotect' ) || Settings::is_site_key( Settings::key( 'botprotect' ) ) || '' === Settings::key_problem( 'botprotect' ),
 				'label' => __( 'The Bot Protection key is different from every other key', 'ziplogger-error-monitoring-session-replay' ),
 			),
 			array(

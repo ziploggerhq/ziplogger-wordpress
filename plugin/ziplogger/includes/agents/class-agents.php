@@ -79,13 +79,88 @@ final class Agents {
 	}
 
 	/**
-	 * Whether this server enforces (or monitors) rules: switched on and a Bot Protection key is set.
+	 * Whether this server applies rules to requests: switched on and a usable Bot Protection key is set. Whether
+	 * that protects anything right now is protection_state()'s question.
+	 *
+	 * A site that chose to fail closed and has the public site key saved (accepted before 1.3.2) was refusing
+	 * unverified visitors; updating the plugin must not quietly open it, so it keeps doing that until the key is fixed.
 	 *
 	 * @return bool
 	 */
 	public static function protection_active() {
 		$a = self::settings();
-		return ! empty( $a['protect'] ) && '' !== self::key();
+		if ( empty( $a['protect'] ) ) {
+			return false;
+		}
+		return '' !== self::key() || ( 'closed' === $a['fail_mode'] && Settings::is_site_key( Settings::key( 'botprotect' ) ) );
+	}
+
+	/**
+	 * What protection is really doing. The administrator's switch is only half of it, so every screen asks this.
+	 *
+	 *  - off              switched off by the administrator
+	 *  - missing_key      switched on, but no key is set
+	 *  - invalid_key      switched on, but the key cannot be used (a site key, malformed, shared with another slot)
+	 *  - refused_key      switched on, but ZipLogger refuses the key (revoked, or without the botprotect scope)
+	 *  - emergency_off    ZIPLOGGER_DISABLE_AGENT_PROTECTION
+	 *  - no_openssl       tokens cannot be checked, so the fail mode applies
+	 *  - unconfirmed      ZipLogger has not confirmed the policy recently (or ever), so the fail mode applies
+	 *  - off_in_ziplogger the workspace switched protection off
+	 *  - monitor, enforce working
+	 *
+	 * @return string
+	 */
+	public static function protection_state() {
+		$a = self::settings();
+		if ( empty( $a['protect'] ) ) {
+			return 'off';
+		}
+		if ( '' === self::key() ) {
+			return 'none' === Settings::key_source( 'botprotect' ) ? 'missing_key' : 'invalid_key';
+		}
+		if ( Guard::disabled_by_constant() ) {
+			return 'emergency_off';
+		}
+		$client = new Policy_Client();
+		if ( $client->key_refused() ) {
+			return 'refused_key';
+		}
+		if ( ! Token::crypto_available() ) {
+			return 'no_openssl';
+		}
+		if ( ! $client->verification_available() ) {
+			return 'unconfirmed';
+		}
+		$policy = Policy_Client::policy();
+		if ( empty( $policy['enabled'] ) ) {
+			return 'off_in_ziplogger';
+		}
+		return 'enforce' === $a['mode'] ? 'enforce' : 'monitor';
+	}
+
+	/**
+	 * Why protection is switched on but not working ('' when it works, or when it is off on purpose).
+	 *
+	 * @return string
+	 */
+	public static function protection_problem() {
+		switch ( self::protection_state() ) {
+			case 'missing_key':
+				return __( 'No Bot Protection key is set.', 'ziplogger-error-monitoring-session-replay' );
+			case 'invalid_key':
+				return Settings::key_problem( 'botprotect' );
+			case 'refused_key':
+				return __( 'ZipLogger refuses the Bot Protection key: it was revoked, or it was created without the "Bot Protection middleware" permission.', 'ziplogger-error-monitoring-session-replay' );
+			case 'emergency_off':
+				return __( 'ZIPLOGGER_DISABLE_AGENT_PROTECTION is set in wp-config.php: no request is checked.', 'ziplogger-error-monitoring-session-replay' );
+			case 'no_openssl':
+				return __( 'PHP\'s OpenSSL extension is missing, so verification tokens cannot be checked.', 'ziplogger-error-monitoring-session-replay' );
+			case 'unconfirmed':
+				return __( 'ZipLogger has not confirmed the key and the protection rules recently.', 'ziplogger-error-monitoring-session-replay' );
+			case 'off_in_ziplogger':
+				return __( 'Bot Protection is switched off in ZipLogger, so nothing is checked.', 'ziplogger-error-monitoring-session-replay' );
+		}
+		return '';
 	}
 
 	/**

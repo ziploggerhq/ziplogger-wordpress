@@ -9,8 +9,8 @@
 		"test": "node --test test/*.test.mjs"
 	},
 	"dependencies": {
-		"@ziplogger/browser": "0.10.0",
 		"@rrweb/record": "2.1.6",
+		"@ziplogger/browser": "0.10.2",
 		"web-vitals": "6.2.3"
 	},
 	"devDependencies": {

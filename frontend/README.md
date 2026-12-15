@@ -4,15 +4,17 @@ The plugin ships three minified scripts, built from the readable sources in this
 
 | Shipped file (`plugin/ziplogger/assets/js/`) | Built from |
 | --- | --- |
-| `ziplogger.min.js` | `src/entry.js` and the modules it imports, bundled with the ZipLogger browser client (`@ziplogger/browser` 0.10.0) and Google's `web-vitals` 6.2.3 |
+| `ziplogger.min.js` | `src/entry.js` and the modules it imports, bundled with the ZipLogger browser client (`@ziplogger/browser` 0.10.2) and Google's `web-vitals` 6.2.3 |
 | `ziplogger-recorder.min.js` | `src/recorder-entry.js`, which bundles rrweb's recorder (`@rrweb/record` 2.1.6). Loaded only for recorded sessions |
 | `ziplogger-agents.min.js` | `src/agents-entry.js`, which bundles the actor detector of `@ziplogger/browser` (`@ziplogger/browser/actor`). Loaded only on pages where Agent Detection runs |
 
 Everything that decides what the scripts do is in `src/`. The bundler is esbuild 0.28.2. Dependency versions are pinned exactly in `package.json` and locked, with integrity hashes, in `package-lock.json`.
 
-## `@ziplogger/browser` 0.10.0
+## `@ziplogger/browser` 0.10.2
 
-Plugin 1.3.0 is built against `@ziplogger/browser` **0.10.0** (it adds the actor detector used by Agent Detection). The bundles were first built from a local `npm pack` of the SDK source, before 0.10.0 was on npm. After it was published (2026-12-15, with provenance), `package-lock.json` was re-locked to the registry's integrity hash; the published files match the SDK commit apart from line endings, and a clean `npm ci && npm run build` gives byte-identical bundles.
+Plugin 1.3.2 is built against `@ziplogger/browser` **0.10.2**, installed from npm. Since 0.10.1 its actor detector sends the first report half a second after the page opens, so the check lands at the observation window set in ZipLogger; since 0.10.2 a tab that is still undecided does not overwrite the verdict of another tab.
+
+Plugin 1.3.0 was built against `@ziplogger/browser` **0.10.0** (it adds the actor detector used by Agent Detection). The bundles were first built from a local `npm pack` of the SDK source, before 0.10.0 was on npm. After it was published (2026-12-15, with provenance), `package-lock.json` was re-locked to the registry's integrity hash; the published files match the SDK commit apart from line endings, and a clean `npm ci && npm run build` gives byte-identical bundles.
 
 ## Rebuild
 

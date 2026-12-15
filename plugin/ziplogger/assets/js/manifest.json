@@ -3,7 +3,7 @@
   "bundles": {
     "ziplogger.min.js": {
       "bytes": 84639,
-      "sha256": "86aac42d06e3c8dde59190b7a920376403523952dbc937515bdb6b614004c304",
+      "sha256": "9e0237f13815be9b6ed30c43245e3536588fc26fb18095036bd3ddcd180afd9c",
       "source": "src/entry.js"
     },
     "ziplogger-recorder.min.js": {
@@ -12,14 +12,14 @@
       "source": "src/recorder-entry.js"
     },
     "ziplogger-agents.min.js": {
-      "bytes": 48685,
-      "sha256": "f2bb28287a0a9fe82ce50b194c8413e3ebe2fd2923956c69adbdfde507521e69",
+      "bytes": 49068,
+      "sha256": "5a05c259ba1b7529339304e008ff8737b4b9e717d2041d7aa11ef91d9b2eb548",
       "source": "src/agents-entry.js"
     }
   },
   "dependencies": {
-    "@ziplogger/browser": "0.10.0",
     "@rrweb/record": "2.1.6",
+    "@ziplogger/browser": "0.10.2",
     "web-vitals": "6.2.3"
   },
   "tools": {
@@ -36,7 +36,7 @@
     },
     {
       "name": "@ziplogger/browser",
-      "version": "0.10.0",
+      "version": "0.10.2",
       "license": "MIT",
       "bundles": [
         "ziplogger-agents.min.js",

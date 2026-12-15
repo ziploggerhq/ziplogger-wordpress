@@ -435,7 +435,7 @@ export default {
     if (args.testRead) {
       await page.goto(`${site}/wp-admin/options-general.php?page=ziplogger&tab=connection`, { waitUntil: 'load' });
       await Promise.all([page.waitForNavigation(), page.click('input[value="Test the read key"]')]);
-      readTest = await page.evaluate(() => (document.querySelector('.notice') || {}).innerText || '');
+      readTest = await page.evaluate(() => (document.querySelector('.notice:not(.update-nag)') || {}).innerText || '');
     }
     let refresh = null;
     if (args.refresh) {
@@ -447,6 +447,71 @@ export default {
     }
     await context.close();
     return { tabs, readTest, refresh, xApiKeyRequests: headersSeen, requests: log.requests.map((r) => r.url), pageErrors: log.pageErrors };
+  },
+
+  /** The Agent Detection form, filled in and saved step by step as an administrator does. */
+  async protectionSettings({ browser, site, args }) {
+    const { context, page, log } = await open(browser);
+    // With protection working, the sign-in form is protected too: this administrator has been verified.
+    const ua = await page.evaluate(() => navigator.userAgent);
+    const { token } = await (await fetch(`http://mock:5081/__bot-token?ua=${encodeURIComponent(ua)}`)).json();
+    await context.addCookies([{ name: '__zl_bv', value: token, url: site }]);
+    await login(page, site, 'admin', 'e2e-admin-pass-1');
+    const read = () => page.evaluate(() => {
+      const banner = document.querySelector('[data-ziplogger-protection]');
+      const box = document.querySelector('[name="ziplogger[agents][protect]"][type=checkbox]');
+      return {
+        state: banner && banner.getAttribute('data-ziplogger-protection'),
+        banner: banner ? banner.innerText : '',
+        bannerVisible: !!(banner && banner.getClientRects().length),
+        dismissible: !!(banner && banner.querySelector('.notice-dismiss')),
+        notices: [...document.querySelectorAll('.notice:not([data-ziplogger-protection])')].map((n) => n.innerText).join(' | '),
+        protect: box ? box.checked : null,
+        html: document.documentElement.outerHTML,
+      };
+    });
+    const tab = (name) => page.goto(`${site}/wp-admin/options-general.php?page=ziplogger&tab=${name}`, { waitUntil: 'load' });
+    const out = [];
+    for (const step of args.steps) {
+      await tab(step.tab || 'agents');
+      if (step.key !== undefined) await page.fill('[name="key[botprotect]"]', step.key);
+      if (step.remove) await page.check('[name="remove_key[botprotect]"]');
+      if (step.protect !== undefined) await page.setChecked('[name="ziplogger[agents][protect]"][type=checkbox]', step.protect);
+      if (step.mode) await page.selectOption('[name="ziplogger[agents][mode]"]', step.mode);
+      if (step.fill) for (const [name, value] of Object.entries(step.fill)) await page.fill(`[name="${name}"]`, value);
+      if (!step.view) {
+        const form = page.locator('form', { has: page.locator(`input[name="section"][value="${step.tab || 'agents'}"]`) });
+        await Promise.all([page.waitForNavigation(), form.locator('[type=submit]').first().click()]);
+      }
+      const saved = await read();
+      await page.reload({ waitUntil: 'load' });
+      const again = await read();
+      await tab('overview');
+      const overview = await read();
+      if (step.shot) { await tab(step.tab || 'agents'); await page.screenshot({ path: `out/protection-${step.shot}.png` }); }
+      out.push({ saved, again, overview });
+    }
+    await context.close();
+    return { steps: out, pageErrors: log.pageErrors };
+  },
+
+  /** Tabs of one browser share the verification cookie; each tab is its own session with its own verdict. */
+  async verdictTabs({ browser, site, args }) {
+    const { context, page, log } = await open(browser);
+    const seen = [];
+    for (const actor of args.verdicts) {
+      await fetch('http://mock:5081/__control', { method: 'POST', body: JSON.stringify({ mode: 'ok', actor }) });
+      const tab = seen.length ? await context.newPage() : page;
+      const answered = tab.waitForResponse((r) => r.url().includes('/ingest/v1/actor') && r.request().method() === 'POST', { timeout: 20000 });
+      await tab.goto(`${site}/`, { waitUntil: 'load' });
+      await answered;
+      await sleep(500);
+      const cookie = (await context.cookies(site)).find((c) => c.name === '__zl_bv');
+      const claims = cookie && JSON.parse(Buffer.from(decodeURIComponent(cookie.value).split('.')[1], 'base64url').toString());
+      seen.push({ actor, cookie: claims && claims.cls, sid: claims && claims.sid });
+    }
+    await context.close();
+    return { seen, pageErrors: log.pageErrors };
   },
 
   /** A non-administrator asking the panel endpoint directly. */

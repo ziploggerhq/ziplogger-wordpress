@@ -123,7 +123,7 @@ class Test_Agents_Admin extends ZL_TestCase {
 		$this->assertFalse( Settings::get()['agents']['protect'] );
 	}
 
-	public function test_protection_is_not_switched_on_without_a_key() {
+	public function test_without_keys_detection_is_refused_and_protection_is_never_reported_as_working() {
 		$this->login();
 		$r = $this->submit(
 			'handle_save',
@@ -142,9 +142,10 @@ class Test_Agents_Admin extends ZL_TestCase {
 		$this->assertInstanceOf( ZL_Agents_Admin_Redirect::class, $r );
 		$this->assertStringContainsString( 'tab=agents', $r->location );
 		$s = Settings::get()['agents'];
-		$this->assertFalse( $s['protect'] );
+		$this->assertTrue( $s['protect'], 'The request is remembered, so the warning lasts until it is resolved.' );
+		$this->assertFalse( Agents::protection_active() );
+		$this->assertSame( 'missing_key', Agents::protection_state() );
 		$this->assertFalse( $s['enabled'], 'Detection needs the browser key.' );
-		$this->assertStringContainsString( 'Bot Protection key', $this->notice_text() );
 		$this->assertStringContainsString( 'browser API key', $this->notice_text() );
 	}
 
@@ -198,7 +199,9 @@ class Test_Agents_Admin extends ZL_TestCase {
 		);
 		$this->assertSame( '', Settings::key( 'botprotect' ) );
 		$this->assertNull( Policy_Client::policy() );
-		$this->assertFalse( Settings::get()['agents']['protect'] );
+		$this->assertTrue( Settings::get()['agents']['protect'], 'Removing the key is not switching protection off.' );
+		$this->assertFalse( Agents::protection_active() );
+		$this->assertSame( 'missing_key', Agents::protection_state() );
 		$this->assertSame( 0, Agents::next_tick() );
 	}
 

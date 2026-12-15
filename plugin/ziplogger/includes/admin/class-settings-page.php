@@ -7,6 +7,8 @@
 
 namespace ZipLogger\WordPress\Admin;
 
+use ZipLogger\WordPress\Agents\Agents;
+use ZipLogger\WordPress\Agents\Policy_Client;
 use ZipLogger\WordPress\Clock;
 use ZipLogger\WordPress\Destination;
 use ZipLogger\WordPress\Health;
@@ -228,8 +230,9 @@ final class Settings_Page {
 				$errors          = $checked['errors'];
 
 				// A module cannot be switched on while something it needs is missing: say so instead of
-				// pretending it runs.
-				if ( ! empty( $new[ $section ]['enabled'] ) ) {
+				// pretending it runs. One that was already on stays on (and is shown as not running), so saving
+				// another field never switches it off behind the administrator's back.
+				if ( ! empty( $new[ $section ]['enabled'] ) && empty( $current[ $section ]['enabled'] ) ) {
 					$blockers = $this->blockers_if_enabled( $section, $new );
 					if ( $blockers ) {
 						$new[ $section ]['enabled'] = false;
@@ -271,26 +274,9 @@ final class Settings_Page {
 	 * @return array{errors:string[],notices:array[]}
 	 */
 	private function save_agents( array $post, array $current ) {
-		$notices  = array();
-		$errors   = array();
-		$new_keys = isset( $post['key'] ) && is_array( $post['key'] ) ? $post['key'] : array();
-		$remove   = isset( $post['remove_key'] ) && is_array( $post['remove_key'] ) ? $post['remove_key'] : array();
-		$changed  = false;
-		if ( ! empty( $remove['botprotect'] ) ) {
-			Settings::remove_key( 'botprotect' );
-			( new \ZipLogger\WordPress\Agents\Policy_Client() )->forget();
-			$changed   = true;
-			$notices[] = array( 'success', __( 'The saved Bot Protection key was removed.', 'ziplogger-error-monitoring-session-replay' ) );
-		} elseif ( isset( $new_keys['botprotect'] ) && is_string( $new_keys['botprotect'] ) && '' !== trim( $new_keys['botprotect'] ) ) {
-			$error = Settings::save_key( 'botprotect', $new_keys['botprotect'] );
-			if ( '' !== $error ) {
-				$errors[] = $error;
-			} else {
-				( new \ZipLogger\WordPress\Agents\Policy_Client() )->forget(); // A new key may belong to another workspace.
-				$changed   = true;
-				$notices[] = array( 'success', __( 'The Bot Protection key was saved.', 'ziplogger-error-monitoring-session-replay' ) );
-			}
-		}
+		$key     = $this->save_botprotect_key( $post );
+		$notices = $key['notices'];
+		$errors  = $key['errors'];
 
 		$module  = isset( $post['ziplogger']['agents'] ) && is_array( $post['ziplogger']['agents'] ) ? $post['ziplogger']['agents'] : array();
 		$checked = Settings_Schema::validate_module( 'agents', $module, $current['agents'] );
@@ -298,33 +284,85 @@ final class Settings_Page {
 		$values  = $checked['values'];
 		$errors  = array_merge( $errors, $checked['errors'] );
 		$label   = self::tabs()['agents'];
-		if ( ! empty( $values['enabled'] ) && '' === Settings::browser_key() ) {
+		if ( ! empty( $values['enabled'] ) && empty( $current['agents']['enabled'] ) && '' === Settings::browser_key() ) {
 			$values['enabled'] = false;
 			/* translators: 1: module name, 2: what is missing. */
 			$errors[] = sprintf( __( '%1$s was not switched on: %2$s', 'ziplogger-error-monitoring-session-replay' ), $label, __( 'detection needs a browser API key on the Connection tab first.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
-		if ( ! empty( $values['protect'] ) && '' === \ZipLogger\WordPress\Agents\Agents::key() ) {
-			$values['protect'] = false;
-			/* translators: 1: module name, 2: what is missing. */
-			$errors[] = sprintf( __( '%1$s was not switched on: %2$s', 'ziplogger-error-monitoring-session-replay' ), $label, __( 'protection needs a Bot Protection key first.', 'ziplogger-error-monitoring-session-replay' ) );
-		}
+		// Protection without a working key is kept as asked, and every tab says that it is not working and why (see
+		// Agent_Detection::protection_notice()): switching it off here would hide that the site is unprotected.
 		$new['agents'] = $values;
 		Settings::save( $new );
-		\ZipLogger\WordPress\Agents\Agents::sync_schedule();
-		if ( $changed && \ZipLogger\WordPress\Agents\Agents::client_active() ) {
-			$result = ( new \ZipLogger\WordPress\Agents\Policy_Client() )->refresh( 5 );
-			if ( ! $result['ok'] ) {
-				/* translators: %s: what went wrong. */
-				$notices[] = array( 'warning', sprintf( __( 'The policy could not be fetched yet: %s', 'ziplogger-error-monitoring-session-replay' ), $result['message'] ) );
-			}
-		}
-		if ( ! empty( $values['protect'] ) && 'enforce' === $values['mode'] && 'enforce' !== $current['agents']['mode'] ) {
+		Agents::sync_schedule();
+		$was_enforcing = ! empty( $current['agents']['protect'] ) && 'enforce' === $current['agents']['mode'];
+		if ( ! $was_enforcing && 'enforce' === Agents::protection_state() ) {
 			$notices[] = array( 'warning', __( 'Enforce mode is on: unverified visitors are now asked to verify on protected forms and APIs. If you are ever locked out, define ZIPLOGGER_DISABLE_AGENT_PROTECTION in wp-config.php.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
 		return array(
 			'errors'  => $errors,
 			'notices' => $notices,
 		);
+	}
+
+	/**
+	 * Apply the Bot Protection key fields of a submission. A new key replaces the saved one only when it has the
+	 * right format and ZipLogger accepts it, so a wrong key never costs a site its working protection.
+	 *
+	 * @param array $post Unslashed request.
+	 * @return array{errors:string[],notices:array[]}
+	 */
+	private function save_botprotect_key( array $post ) {
+		$out    = array(
+			'errors'  => array(),
+			'notices' => array(),
+		);
+		$key    = isset( $post['key']['botprotect'] ) && is_string( $post['key']['botprotect'] ) ? trim( $post['key']['botprotect'] ) : '';
+		$remove = ! empty( $post['remove_key']['botprotect'] );
+		if ( '' === $key && ! $remove ) {
+			return $out;
+		}
+		if ( '' === $key ) {
+			Settings::remove_key( 'botprotect' );
+			( new Policy_Client() )->forget();
+			$out['notices'][] = array( 'success', __( 'The saved Bot Protection key was removed.', 'ziplogger-error-monitoring-session-replay' ) );
+			return $out;
+		}
+
+		// With a new key, "remove" means "replace": nothing is removed until the new key is known to work.
+		$error = Settings::check_key( 'botprotect', $key );
+		if ( '' !== $error ) {
+			$out['errors'][] = $error;
+			return $out;
+		}
+		if ( in_array( Settings::key_location( 'botprotect' ), array( 'constant', 'environment' ), true ) ) {
+			$out['errors'][] = __( 'The Bot Protection key is set in wp-config.php or the environment, so the key you entered was not saved. Change it there.', 'ziplogger-error-monitoring-session-replay' );
+			return $out;
+		}
+		$client = new Policy_Client();
+		$probe  = Policy_Client::probe( $key );
+		if ( 'refused' === $probe['result'] ) {
+			$out['errors'][] = __( 'ZipLogger refused that key, so it was not saved. Use a key created with "Bot Protection middleware" ticked (ZipLogger, Settings, API keys) that was not revoked. The server, browser and read keys do not work here. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
+			return $out;
+		}
+		if ( 'unknown' === $probe['result'] && '' !== Agents::key() && ! $client->key_refused() && null !== Policy_Client::policy() ) {
+			/* translators: %s: what went wrong. */
+			$out['errors'][] = sprintf( __( 'The new key could not be checked with ZipLogger (%s), so the saved key was kept. Try again in a few minutes.', 'ziplogger-error-monitoring-session-replay' ), $probe['message'] );
+			return $out;
+		}
+		$error = Settings::save_key( 'botprotect', $key );
+		if ( '' !== $error ) {
+			$out['errors'][] = $error;
+			return $out;
+		}
+		if ( 'accepted' === $probe['result'] ) {
+			$client->adopt( $probe['policy'], $probe['at'] );
+			$out['notices'][] = array( 'success', __( 'The Bot Protection key was saved, and ZipLogger accepted it.', 'ziplogger-error-monitoring-session-replay' ) );
+		} else {
+			$client->forget(); // A new key may belong to another workspace.
+			/* translators: %s: what went wrong. */
+			$out['notices'][] = array( 'warning', sprintf( __( 'The Bot Protection key was saved, but ZipLogger could not confirm it yet (%s). Protection works once it does.', 'ziplogger-error-monitoring-session-replay' ), $probe['message'] ) );
+		}
+		return $out;
 	}
 
 	/**
@@ -335,14 +373,15 @@ final class Settings_Page {
 	public function handle_agents_test() {
 		$this->authorize( 'ziplogger_agents_test' );
 		$tab = $this->tab_of( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified in authorize(); the tab is validated.
-		if ( '' === \ZipLogger\WordPress\Agents\Agents::key() ) {
-			$this->finish( array( array( 'error', __( 'Add a Bot Protection key on the Agent Detection tab first.', 'ziplogger-error-monitoring-session-replay' ) ) ), $tab );
+		if ( '' === Agents::key() ) {
+			$problem = Settings::key_problem( 'botprotect' );
+			$this->finish( array( array( 'error', '' !== $problem ? $problem : __( 'Add a Bot Protection key on the Agent Detection tab first.', 'ziplogger-error-monitoring-session-replay' ) ) ), $tab );
 			return;
 		}
-		$client = new \ZipLogger\WordPress\Agents\Policy_Client();
+		$client = new Policy_Client();
 		$result = $client->refresh( 10 );
 		if ( $result['ok'] ) {
-			$policy  = \ZipLogger\WordPress\Agents\Policy_Client::policy();
+			$policy  = Policy_Client::policy();
 			$version = null !== $policy && isset( $policy['version'] ) ? (int) $policy['version'] : 0;
 			if ( 304 === $result['status'] ) {
 				/* translators: %d: policy version. */
@@ -358,7 +397,7 @@ final class Settings_Page {
 			/* translators: %s: what went wrong. */
 			$notice = array( 'error', sprintf( __( 'The policy could not be fetched: %s', 'ziplogger-error-monitoring-session-replay' ), $result['message'] ) );
 		}
-		\ZipLogger\WordPress\Agents\Agents::sync_schedule();
+		Agents::sync_schedule();
 		$this->finish( array( $notice ), $tab );
 	}
 
@@ -414,6 +453,9 @@ final class Settings_Page {
 		$new_keys     = isset( $post['key'] ) && is_array( $post['key'] ) ? $post['key'] : array();
 		$remove       = isset( $post['remove_key'] ) && is_array( $post['remove_key'] ) ? $post['remove_key'] : array();
 		foreach ( array_keys( Settings::KEY_KINDS ) as $kind ) {
+			if ( 'botprotect' === $kind ) {
+				continue; // Not a field of this tab; handled below exactly as on its own tab.
+			}
 			if ( ! empty( $remove[ $kind ] ) ) {
 				Settings::remove_key( $kind );
 				$keys_changed = true;
@@ -433,6 +475,13 @@ final class Settings_Page {
 				}
 			}
 		}
+
+		$botprotect = $this->save_botprotect_key( $post );
+		$notices    = array_merge( $notices, $botprotect['notices'] );
+		foreach ( $botprotect['errors'] as $error ) {
+			$notices[] = array( 'error', $error );
+		}
+		Agents::sync_schedule();
 
 		// Whatever was blocking delivery (a wrong key, a wrong URL) may just have been fixed, so saving
 		// always lifts the pauses and lets the worker try again.
@@ -690,7 +739,8 @@ final class Settings_Page {
 		$tabs     = self::tabs();
 		$tab      = isset( $tabs[ $tab ] ) ? $tab : 'overview';
 		$settings = Settings::get();
-		$health   = Health::snapshot();
+		( new Policy_Client() )->refresh_for_screen();
+		$health = Health::snapshot();
 
 		echo '<div class="wrap ziplogger-wrap">';
 		printf(
@@ -702,6 +752,7 @@ final class Settings_Page {
 		// WordPress moves notices to this marker, so they land under the header band and not inside it.
 		echo '<hr class="wp-header-end" />';
 		$this->render_notices();
+		Tabs\Agent_Detection::protection_notice( $tab );
 
 		echo '<nav class="nav-tab-wrapper ziplogger-tabs" aria-label="' . esc_attr__( 'ZipLogger sections', 'ziplogger-error-monitoring-session-replay' ) . '">';
 		foreach ( $tabs as $slug => $label ) {

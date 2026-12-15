@@ -108,9 +108,12 @@ final class Modules {
 				$reasons[] = Settings::endpoint_problem();
 			}
 		}
-		if ( ! empty( $agents['protect'] ) && '' === Agents\Agents::key() ) {
-			$problem   = Settings::key_problem( 'botprotect' );
-			$reasons[] = '' !== $problem ? $problem : __( 'Protection needs a Bot Protection key (this tab).', 'ziplogger-error-monitoring-session-replay' );
+		if ( ! empty( $agents['protect'] ) ) {
+			$problem = Agents\Agents::protection_problem();
+			if ( '' !== $problem ) {
+				/* translators: %s: why protection is not working. */
+				$reasons[] = sprintf( __( 'Protection is not working: %s', 'ziplogger-error-monitoring-session-replay' ), $problem );
+			}
 		}
 		return $reasons;
 	}

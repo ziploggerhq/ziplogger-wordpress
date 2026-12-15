@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Spanish (Spain)\n"
 "Last-Translator: ZipLogger\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-15T00:20:37+00:00\n"
+"PO-Revision-Date: 2026-12-15T18:13:45+00:00\n"
 "POT-Creation-Date: 2026-12-15T00:20:37+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.2.0\n"
@@ -30,9 +30,9 @@ msgstr "Monitorización de errores del servidor y del navegador, analítica, rep
 
 #. Author of the plugin
 #: ziplogger.php:9
-#: includes/admin/class-settings-page.php:102
-#: includes/admin/class-settings-page.php:103
-#: includes/admin/class-settings-page.php:699
+#: includes/admin/class-settings-page.php:104
+#: includes/admin/class-settings-page.php:105
+#: includes/admin/class-settings-page.php:749
 msgid "ZipLogger"
 msgstr "ZipLogger"
 
@@ -43,7 +43,7 @@ msgstr "https://ziplogger.ai/"
 
 #: includes/admin/class-module-specs.php:59
 #: includes/admin/class-module-specs.php:68
-#: includes/admin/class-settings-page.php:47
+#: includes/admin/class-settings-page.php:49
 #: includes/admin/tabs/class-privacy.php:35
 msgid "Browser monitoring"
 msgstr "Monitorización del navegador"
@@ -227,7 +227,7 @@ msgstr "Se envían como eventos de analítica, así que solo con el consentimien
 
 #: includes/admin/class-module-specs.php:217
 #: includes/admin/class-module-specs.php:226
-#: includes/admin/class-settings-page.php:49
+#: includes/admin/class-settings-page.php:51
 #: includes/admin/tabs/class-privacy.php:37
 #: includes/admin/tabs/class-privacy.php:59
 msgid "Session replay"
@@ -338,7 +338,7 @@ msgid "Spans share your ZipLogger ingest volume with logs. Sampling controls how
 msgstr "Los spans comparten con los registros tu volumen de ingesta de ZipLogger. El muestreo controla cuántas peticiones generan una traza; la cola local dedica a los spans como máximo la mitad de su capacidad."
 
 #: includes/admin/class-module-specs.php:309
-#: includes/admin/class-settings-page.php:50
+#: includes/admin/class-settings-page.php:52
 #: includes/admin/tabs/class-privacy.php:38
 msgid "Tracing"
 msgstr "Trazado"
@@ -554,7 +554,7 @@ msgid "In ZipLogger: Settings, Data, SQL text in traces (workspace administrator
 msgstr "En ZipLogger: Settings, Data, SQL text in traces (solo administradores del espacio de trabajo). Este plugin no puede guardar más de lo que permite ese ajuste."
 
 #: includes/admin/class-module-specs.php:494
-#: includes/admin/class-settings-page.php:51
+#: includes/admin/class-settings-page.php:53
 #: includes/admin/tabs/class-privacy.php:39
 msgid "WooCommerce"
 msgstr "WooCommerce"
@@ -669,165 +669,175 @@ msgstr "Líneas de pedido"
 msgid "Include a short list of items (identifier, quantity, price) in order and refund events"
 msgstr "Incluir una lista breve de artículos (identificador, cantidad, precio) en los eventos de pedido y de reembolso"
 
-#: includes/admin/class-settings-page.php:44
+#: includes/admin/class-settings-page.php:46
 msgid "Overview"
 msgstr "Resumen"
 
-#: includes/admin/class-settings-page.php:45
+#: includes/admin/class-settings-page.php:47
 msgid "Connection"
 msgstr "Conexión"
 
-#: includes/admin/class-settings-page.php:46
+#: includes/admin/class-settings-page.php:48
 #: includes/admin/tabs/class-logs.php:29
 #: includes/admin/tabs/class-privacy.php:34
 msgid "Server logs"
 msgstr "Registros del servidor"
 
-#: includes/admin/class-settings-page.php:48
+#: includes/admin/class-settings-page.php:50
 #: includes/admin/tabs/class-privacy.php:36
 msgid "Analytics"
 msgstr "Analítica"
 
-#: includes/admin/class-settings-page.php:52
-#: includes/admin/tabs/class-agent-detection.php:34
+#: includes/admin/class-settings-page.php:54
+#: includes/admin/tabs/class-agent-detection.php:35
+#: includes/admin/tabs/class-agent-detection.php:126
 msgid "Agent Detection"
 msgstr "Detección de agentes"
 
-#: includes/admin/class-settings-page.php:53
+#: includes/admin/class-settings-page.php:55
 msgid "Privacy and consent"
 msgstr "Privacidad y consentimiento"
 
-#: includes/admin/class-settings-page.php:54
+#: includes/admin/class-settings-page.php:56
 #: includes/admin/tabs/class-diagnostics.php:38
 msgid "Diagnostics"
 msgstr "Diagnóstico"
 
-#: includes/admin/class-settings-page.php:90
+#: includes/admin/class-settings-page.php:92
 msgid "Documentation"
 msgstr "Documentación"
 
-#: includes/admin/class-settings-page.php:91
+#: includes/admin/class-settings-page.php:93
 msgid "Demo shop"
 msgstr "Tienda de demostración"
 
-#: includes/admin/class-settings-page.php:131
+#: includes/admin/class-settings-page.php:133
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/admin/class-settings-page.php:158
+#: includes/admin/class-settings-page.php:160
 msgid "Sorry, you are not allowed to manage ZipLogger."
 msgstr "Lo siento, no tienes permisos para gestionar ZipLogger."
 
-#: includes/admin/class-settings-page.php:202
+#: includes/admin/class-settings-page.php:204
 msgid "Collection is on, but there is no server API key yet, so nothing can be delivered. Events wait in the local queue."
 msgstr "La recopilación está activada, pero aún no hay ninguna clave de API de servidor, así que no se puede entregar nada. Los eventos esperan en la cola local."
 
 #. translators: 1: module name, 2: what is missing.
-#: includes/admin/class-settings-page.php:238
-#: includes/admin/class-settings-page.php:304
-#: includes/admin/class-settings-page.php:309
+#: includes/admin/class-settings-page.php:241
+#: includes/admin/class-settings-page.php:290
 #, php-format
 msgid "%1$s was not switched on: %2$s"
 msgstr "%1$s no se ha activado: %2$s"
 
-#: includes/admin/class-settings-page.php:252
+#: includes/admin/class-settings-page.php:255
 msgid "Unknown settings section."
 msgstr "Sección de ajustes desconocida."
 
-#: includes/admin/class-settings-page.php:260
-#: includes/admin/class-settings-page.php:469
-#: includes/admin/class-settings-page.php:471
+#: includes/admin/class-settings-page.php:263
+#: includes/admin/class-settings-page.php:518
+#: includes/admin/class-settings-page.php:520
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: includes/admin/class-settings-page.php:283
-msgid "The saved Bot Protection key was removed."
-msgstr "Se ha eliminado la clave de Bot Protection guardada."
-
-#: includes/admin/class-settings-page.php:291
-msgid "The Bot Protection key was saved."
-msgstr "Se ha guardado la clave de Bot Protection."
-
-#: includes/admin/class-settings-page.php:304
+#: includes/admin/class-settings-page.php:290
 msgid "detection needs a browser API key on the Connection tab first."
 msgstr "la detección necesita primero una clave de API de navegador en la pestaña Conexión."
 
-#: includes/admin/class-settings-page.php:309
-msgid "protection needs a Bot Protection key first."
-msgstr "la protección necesita primero una clave de Bot Protection."
-
-#. translators: %s: what went wrong.
-#: includes/admin/class-settings-page.php:318
-#, php-format
-msgid "The policy could not be fetched yet: %s"
-msgstr "Aún no se ha podido obtener la política: %s"
-
-#: includes/admin/class-settings-page.php:322
+#: includes/admin/class-settings-page.php:299
 msgid "Enforce mode is on: unverified visitors are now asked to verify on protected forms and APIs. If you are ever locked out, define ZIPLOGGER_DISABLE_AGENT_PROTECTION in wp-config.php."
 msgstr "El modo Aplicar está activado: ahora se pide a los visitantes no verificados que se verifiquen en los formularios y las API protegidos. Si alguna vez te quedas sin acceso, define ZIPLOGGER_DISABLE_AGENT_PROTECTION en wp-config.php."
 
-#: includes/admin/class-settings-page.php:339
+#: includes/admin/class-settings-page.php:327
+msgid "The saved Bot Protection key was removed."
+msgstr "Se ha eliminado la clave de Bot Protection guardada."
+
+#: includes/admin/class-settings-page.php:338
+msgid "The Bot Protection key is set in wp-config.php or the environment, so the key you entered was not saved. Change it there."
+msgstr "La clave de Bot Protection está definida en wp-config.php o en el entorno, así que la clave que has introducido no se ha guardado. Cámbiala allí."
+
+#: includes/admin/class-settings-page.php:344
+msgid "ZipLogger refused that key, so it was not saved. Use a key created with \"Bot Protection middleware\" ticked (ZipLogger, Settings, API keys) that was not revoked. The server, browser and read keys do not work here. The saved key was not changed."
+msgstr "ZipLogger ha rechazado esa clave, así que no se ha guardado. Usa una clave no revocada creada con «Bot Protection middleware» marcado (ZipLogger, Settings, API keys). Las claves de servidor, de navegador y de lectura no funcionan aquí. La clave guardada no ha cambiado."
+
+#. translators: %s: what went wrong.
+#: includes/admin/class-settings-page.php:349
+#, php-format
+msgid "The new key could not be checked with ZipLogger (%s), so the saved key was kept. Try again in a few minutes."
+msgstr "No se ha podido comprobar la clave nueva con ZipLogger (%s), así que se ha conservado la clave guardada. Inténtalo de nuevo en unos minutos."
+
+#: includes/admin/class-settings-page.php:359
+msgid "The Bot Protection key was saved, and ZipLogger accepted it."
+msgstr "La clave de Bot Protection se ha guardado y ZipLogger la ha aceptado."
+
+#. translators: %s: what went wrong.
+#: includes/admin/class-settings-page.php:363
+#, php-format
+msgid "The Bot Protection key was saved, but ZipLogger could not confirm it yet (%s). Protection works once it does."
+msgstr "La clave de Bot Protection se ha guardado, pero ZipLogger aún no ha podido confirmarla (%s). La protección funcionará en cuanto lo haga."
+
+#: includes/admin/class-settings-page.php:378
 msgid "Add a Bot Protection key on the Agent Detection tab first."
 msgstr "Primero añade una clave de Bot Protection en la pestaña Detección de agentes."
 
 #. translators: %d: policy version.
-#: includes/admin/class-settings-page.php:349
+#: includes/admin/class-settings-page.php:388
 #, php-format
 msgid "Connected. The policy is unchanged (version %d)."
 msgstr "Conectado. La política no ha cambiado (versión %d)."
 
 #. translators: %d: policy version.
-#: includes/admin/class-settings-page.php:352
+#: includes/admin/class-settings-page.php:391
 #, php-format
 msgid "Connected. Policy version %d was fetched."
 msgstr "Conectado. Se ha obtenido la versión %d de la política."
 
-#: includes/admin/class-settings-page.php:356
+#: includes/admin/class-settings-page.php:395
 msgid "ZipLogger refused the Bot Protection key. Check that it is a key with the botprotect scope and that it was not revoked."
 msgstr "ZipLogger ha rechazado la clave de Bot Protection. Comprueba que sea una clave con el ámbito botprotect y que no se haya revocado."
 
 #. translators: %s: what went wrong.
-#: includes/admin/class-settings-page.php:359
+#: includes/admin/class-settings-page.php:398
 #, php-format
 msgid "The policy could not be fetched: %s"
 msgstr "No se ha podido obtener la política: %s"
 
-#: includes/admin/class-settings-page.php:377
+#: includes/admin/class-settings-page.php:416
 msgid "add a browser API key on the Connection tab first."
 msgstr "primero añade una clave de API de navegador en la pestaña Conexión."
 
-#: includes/admin/class-settings-page.php:380
-#: includes/admin/class-settings-page.php:390
+#: includes/admin/class-settings-page.php:419
+#: includes/admin/class-settings-page.php:429
 msgid "add a server API key on the Connection tab first."
 msgstr "primero añade una clave de API de servidor en la pestaña Conexión."
 
-#: includes/admin/class-settings-page.php:383
+#: includes/admin/class-settings-page.php:422
 msgid "browser-to-server tracing needs a browser API key."
 msgstr "el trazado del navegador al servidor necesita una clave de API de navegador."
 
-#: includes/admin/class-settings-page.php:387
+#: includes/admin/class-settings-page.php:426
 #: includes/class-modules.php:80
 msgid "WooCommerce is not active on this site."
 msgstr "WooCommerce no está activo en este sitio."
 
 #. translators: %s: server, browser or read.
-#: includes/admin/class-settings-page.php:421
+#: includes/admin/class-settings-page.php:463
 #, php-format
 msgid "The saved %s key was removed."
 msgstr "Se ha eliminado la clave de %s guardada."
 
 #. translators: %s: server, browser or read.
-#: includes/admin/class-settings-page.php:429
+#: includes/admin/class-settings-page.php:471
 #, php-format
 msgid "The %s key was saved."
 msgstr "Se ha guardado la clave de %s."
 
-#: includes/admin/class-settings-page.php:431
+#: includes/admin/class-settings-page.php:473
 msgid "ZipLogger keys normally start with \"zk_\". If sending fails, check that you copied the right key."
 msgstr "Las claves de ZipLogger normalmente empiezan por «zk_». Si el envío falla, comprueba que has copiado la clave correcta."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:453
+#: includes/admin/class-settings-page.php:502
 #, php-format
 msgid "%d queued item collected for the previous destination will now be sent to the new one, as you chose."
 msgid_plural "%d queued items collected for the previous destination will now be sent to the new one, as you chose."
@@ -835,7 +845,7 @@ msgstr[0] "%d elemento en cola recopilado para el destino anterior se enviará a
 msgstr[1] "%d elementos en cola recopilados para el destino anterior se enviarán ahora al nuevo, como has elegido."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:458
+#: includes/admin/class-settings-page.php:507
 #, php-format
 msgid "%d queued item collected for the previous destination was discarded, as you chose."
 msgid_plural "%d queued items collected for the previous destination were discarded, as you chose."
@@ -843,19 +853,19 @@ msgstr[0] "%d elemento en cola recopilado para el destino anterior se ha descart
 msgstr[1] "%d elementos en cola recopilados para el destino anterior se han descartado, como has elegido."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:461
+#: includes/admin/class-settings-page.php:510
 #, php-format
 msgid "%d queued item was collected for the previous key or endpoint. It is HELD, not sent, because the new key may belong to a different workspace. Choose what to do with it on the Connection tab."
 msgid_plural "%d queued items were collected for the previous key or endpoint. They are HELD, not sent, because the new key may belong to a different workspace. Choose what to do with them on the Connection tab."
 msgstr[0] "%d elemento en cola se recopiló para la clave o el endpoint anterior. Está RETENIDO, no enviado, porque la nueva clave puede pertenecer a otro espacio de trabajo. Elige qué hacer con él en la pestaña Conexión."
 msgstr[1] "%d elementos en cola se recopilaron para la clave o el endpoint anterior. Están RETENIDOS, no enviados, porque la nueva clave puede pertenecer a otro espacio de trabajo. Elige qué hacer con ellos en la pestaña Conexión."
 
-#: includes/admin/class-settings-page.php:489
+#: includes/admin/class-settings-page.php:538
 msgid "Add a server API key first."
 msgstr "Primero añade una clave de API de servidor."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:493
+#: includes/admin/class-settings-page.php:542
 #, php-format
 msgid "%d held item will now be sent to the current destination."
 msgid_plural "%d held items will now be sent to the current destination."
@@ -863,7 +873,7 @@ msgstr[0] "%d elemento retenido se enviará ahora al destino actual."
 msgstr[1] "%d elementos retenidos se enviarán ahora al destino actual."
 
 #. translators: %d: number of events.
-#: includes/admin/class-settings-page.php:499
+#: includes/admin/class-settings-page.php:548
 #, php-format
 msgid "%d held item was discarded."
 msgid_plural "%d held items were discarded."
@@ -871,460 +881,508 @@ msgstr[0] "%d elemento retenido se ha descartado."
 msgstr[1] "%d elementos retenidos se han descartado."
 
 #. translators: 1: HTTP status code, 2: number of events accepted.
-#: includes/admin/class-settings-page.php:522
+#: includes/admin/class-settings-page.php:571
 #, php-format
 msgid "ZipLogger accepted the test event (HTTP %1$d, %2$d event). \"Accepted\" means it was received and queued for indexing; it can take a short while to appear in Search."
 msgid_plural "ZipLogger accepted the test event (HTTP %1$d, %2$d events). \"Accepted\" means it was received and queued for indexing; it can take a short while to appear in Search."
 msgstr[0] "ZipLogger ha aceptado el evento de prueba (HTTP %1$d, %2$d evento). «Aceptado» significa que se ha recibido y se ha puesto en cola para su indexación; puede tardar un poco en aparecer en Search."
 msgstr[1] "ZipLogger ha aceptado el evento de prueba (HTTP %1$d, %2$d eventos). «Aceptado» significa que se ha recibido y se ha puesto en cola para su indexación; puede tardar un poco en aparecer en Search."
 
-#: includes/admin/class-settings-page.php:562
+#: includes/admin/class-settings-page.php:611
 #, php-format
 msgid "The read key works. It belongs to the workspace \"%s\"."
 msgstr "La clave de lectura funciona. Pertenece al espacio de trabajo «%s»."
 
-#: includes/admin/class-settings-page.php:563
+#: includes/admin/class-settings-page.php:612
 msgid "The read key works."
 msgstr "La clave de lectura funciona."
 
-#: includes/admin/class-settings-page.php:596
+#: includes/admin/class-settings-page.php:645
 msgid "Server collection is switched off, so queued items are not being delivered. Turn it on to send them."
 msgstr "La recopilación del servidor está desactivada, así que los elementos en cola no se están entregando. Actívala para enviarlos."
 
 #. translators: 1: items delivered, 2: items still waiting.
-#: includes/admin/class-settings-page.php:604
+#: includes/admin/class-settings-page.php:653
 #, php-format
 msgid "Delivered %1$d items. %2$d still waiting."
 msgstr "Se han entregado %1$d elementos. %2$d siguen esperando."
 
 #. translators: %s: error detail
-#: includes/admin/class-settings-page.php:607
+#: includes/admin/class-settings-page.php:656
 #, php-format
 msgid "Last error: %s"
 msgstr "Último error: %s"
 
 #. translators: %d: number of items.
-#: includes/admin/class-settings-page.php:630
+#: includes/admin/class-settings-page.php:679
 #, php-format
 msgid "Cleared %d queued item."
 msgid_plural "Cleared %d queued items."
 msgstr[0] "Se ha eliminado %d elemento de la cola."
 msgstr[1] "Se han eliminado %d elementos de la cola."
 
-#: includes/admin/class-settings-page.php:687
+#: includes/admin/class-settings-page.php:736
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Lo siento, no tienes permisos para acceder a esta página."
 
-#: includes/admin/class-settings-page.php:706
+#: includes/admin/class-settings-page.php:757
 msgid "ZipLogger sections"
 msgstr "Secciones de ZipLogger"
 
 #. translators: 1: date and time, 2: how long ago.
-#: includes/admin/class-settings-page.php:804
+#: includes/admin/class-settings-page.php:855
 #, php-format
 msgid "%1$s (%2$s ago)"
 msgstr "%1$s (hace %2$s)"
 
-#: includes/admin/tabs/class-agent-detection.php:35
+#: includes/admin/tabs/class-agent-detection.php:36
 msgid "Tells people apart from AI agents, headless browsers and scripts, and can keep automated traffic away from your login, comment, checkout and account forms and your APIs. ZipLogger classifies each visitor from how the pointer and keys are used; a visitor classified as a person gets a short-lived signed token that this site checks locally, without asking ZipLogger on every request."
 msgstr "Distingue a las personas de los agentes de IA, los navegadores headless y los scripts, y puede mantener el tráfico automatizado lejos de tus formularios de inicio de sesión, comentarios, finalización de compra y cuenta, y de tus API. ZipLogger clasifica a cada visitante según cómo usa el puntero y las teclas; un visitante clasificado como persona recibe un token firmado de corta duración que este sitio comprueba localmente, sin consultar a ZipLogger en cada petición."
 
-#: includes/admin/tabs/class-agent-detection.php:38
+#: includes/admin/tabs/class-agent-detection.php:39
 msgid "A browser API key, for detection (Connection tab)"
 msgstr "Una clave de API de navegador, para la detección (pestaña Conexión)"
 
-#: includes/admin/tabs/class-agent-detection.php:39
+#: includes/admin/tabs/class-agent-detection.php:40
 msgid "A Bot Protection key, for protection and the status below (this tab)"
 msgstr "Una clave de Bot Protection, para la protección y el estado de abajo (esta pestaña)"
 
-#: includes/admin/tabs/class-agent-detection.php:40
+#: includes/admin/tabs/class-agent-detection.php:41
 msgid "PHP's OpenSSL extension, to check verification tokens"
 msgstr "La extensión OpenSSL de PHP, para comprobar los tokens de verificación"
 
-#: includes/admin/tabs/class-agent-detection.php:42
+#: includes/admin/tabs/class-agent-detection.php:43
 #: includes/admin/tabs/class-module.php:183
 msgid "Requirements"
 msgstr "Requisitos"
 
-#: includes/admin/tabs/class-agent-detection.php:44
+#: includes/admin/tabs/class-agent-detection.php:45
 #: includes/admin/tabs/class-module.php:185
 msgid "(met)"
 msgstr "(cumplido)"
 
-#: includes/admin/tabs/class-agent-detection.php:44
+#: includes/admin/tabs/class-agent-detection.php:45
 #: includes/admin/tabs/class-module.php:185
 msgid "(missing)"
 msgstr "(falta)"
 
-#: includes/admin/tabs/class-agent-detection.php:49
+#: includes/admin/tabs/class-agent-detection.php:50
 msgid "Switched on, but not running:"
 msgstr "Activado, pero sin funcionar:"
 
-#: includes/admin/tabs/class-agent-detection.php:53
+#: includes/admin/tabs/class-agent-detection.php:54
 #: includes/admin/tabs/class-module.php:44
 msgid "Data collected"
 msgstr "Datos recopilados"
 
-#: includes/admin/tabs/class-agent-detection.php:53
+#: includes/admin/tabs/class-agent-detection.php:54
 msgid "Timing statistics of pointer movement, scrolling and key presses (intervals and their spread), plus the browser's user agent. Never pointer positions, typed text, passwords, payment details or form values. Password fields, payment areas and anything marked data-zl-no-track are ignored."
 msgstr "Estadísticas de tiempo del movimiento del puntero, el desplazamiento y las pulsaciones de teclas (intervalos y su dispersión), además del user agent del navegador. Nunca posiciones del puntero, texto escrito, contraseñas, datos de pago ni valores de formularios. Se ignoran los campos de contraseña, las zonas de pago y todo lo marcado con data-zl-no-track."
 
-#: includes/admin/tabs/class-agent-detection.php:54
+#: includes/admin/tabs/class-agent-detection.php:55
 #: includes/admin/tabs/class-module.php:45
 msgid "Effect on traffic"
 msgstr "Efecto en el tráfico"
 
-#: includes/admin/tabs/class-agent-detection.php:54
+#: includes/admin/tabs/class-agent-detection.php:55
 msgid "Detection: a few small reports per page view while the visitor is being observed. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
 msgstr "Detección: unos pocos informes pequeños por vista de página mientras se observa al visitante. Protección: una petición de política por minuto y un informe de decisiones por minuto desde este servidor, en segundo plano; nada en la ruta de la petición."
 
-#: includes/admin/tabs/class-agent-detection.php:55
+#: includes/admin/tabs/class-agent-detection.php:56
 msgid "Caching"
 msgstr "Caché"
 
-#: includes/admin/tabs/class-agent-detection.php:55
+#: includes/admin/tabs/class-agent-detection.php:56
 msgid "The local rule only covers form submissions, AJAX, add-to-cart and REST API writes, never plain page views, so cached pages are unaffected. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
 msgstr "La regla local solo cubre envíos de formularios, AJAX, añadir al carrito y escrituras de la REST API, nunca simples vistas de página, así que las páginas en caché no se ven afectadas. Las páginas servidas por una caché de páginas o una CDN no ejecutan PHP, así que tampoco se les pueden aplicar las reglas de ruta de ZipLogger. Todas las respuestas de verificación, bloqueo y error se marcan como no-store."
 
-#: includes/admin/tabs/class-agent-detection.php:62
+#: includes/admin/tabs/class-agent-detection.php:63
 msgid "Observation window"
 msgstr "Ventana de observación"
 
 #. translators: %d: seconds.
-#: includes/admin/tabs/class-agent-detection.php:66
-#: includes/admin/tabs/class-agent-detection.php:101
+#: includes/admin/tabs/class-agent-detection.php:67
+#: includes/admin/tabs/class-agent-detection.php:154
 #, php-format
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d segundo"
 msgstr[1] "%d segundos"
 
-#: includes/admin/tabs/class-agent-detection.php:68
+#: includes/admin/tabs/class-agent-detection.php:69
 msgid "Not known yet (it is read from ZipLogger once a Bot Protection key works)."
 msgstr "Aún no se conoce (se lee de ZipLogger en cuanto funcione una clave de Bot Protection)."
 
-#: includes/admin/tabs/class-agent-detection.php:70
+#: includes/admin/tabs/class-agent-detection.php:71
 msgid "How long a visitor is observed before being classified. Scoring happens in ZipLogger, so this is set there, under Bot Protection, Settings, and applies to every site of the workspace."
 msgstr "Cuánto tiempo se observa a un visitante antes de clasificarlo. La puntuación se calcula en ZipLogger, así que se configura allí, en Bot Protection, Settings, y se aplica a todos los sitios del espacio de trabajo."
 
-#: includes/admin/tabs/class-agent-detection.php:73
+#: includes/admin/tabs/class-agent-detection.php:74
 msgid "Save Agent Detection settings"
 msgstr "Guardar ajustes de detección de agentes"
 
-#: includes/admin/tabs/class-agent-detection.php:87
+#: includes/admin/tabs/class-agent-detection.php:98
+msgid "Bot Protection is working: unverified visitors are checked on forms and APIs."
+msgstr "Bot Protection funciona: se comprueba a los visitantes no verificados en los formularios y las API."
+
+#: includes/admin/tabs/class-agent-detection.php:100
+msgid "Bot Protection is working in Monitor mode: decisions are recorded and nothing is blocked."
+msgstr "Bot Protection funciona en modo Monitorizar: se registran las decisiones y no se bloquea nada."
+
+#: includes/admin/tabs/class-agent-detection.php:102
+msgid "Bot Protection is switched off in these settings: forms and APIs are not checked."
+msgstr "Bot Protection está desactivado en estos ajustes: no se comprueban los formularios ni las API."
+
+#: includes/admin/tabs/class-agent-detection.php:107
+msgid "Bot Protection is switched on but NOT working."
+msgstr "Bot Protection está activado, pero NO funciona."
+
+#: includes/admin/tabs/class-agent-detection.php:112
+msgid "Visitors who are not verified are refused on forms and APIs, because you chose to fail closed."
+msgstr "Se rechaza a los visitantes no verificados en los formularios y las API porque has elegido «fail closed»."
+
+#: includes/admin/tabs/class-agent-detection.php:113
+msgid "Bots can use your forms and APIs until this is fixed."
+msgstr "Los bots pueden usar tus formularios y API hasta que esto se solucione."
+
+#: includes/admin/tabs/class-agent-detection.php:115
+msgid "To fix it, correct ZIPLOGGER_BOTPROTECT_KEY in wp-config.php or the environment. It must be a ZipLogger API key created with \"Bot Protection middleware\" ticked; it starts with \"zk_\"."
+msgstr "Para solucionarlo, corrige ZIPLOGGER_BOTPROTECT_KEY en wp-config.php o en el entorno. Debe ser una clave de API de ZipLogger creada con «Bot Protection middleware» marcado; empieza por «zk_»."
+
+#: includes/admin/tabs/class-agent-detection.php:117
+msgid "To fix it, open Settings, API keys in ZipLogger, tick \"Bot Protection middleware\", create a key (it starts with \"zk_\"), then paste it into \"Bot Protection key\" on the Agent Detection tab and save."
+msgstr "Para solucionarlo, abre Settings, API keys en ZipLogger, marca «Bot Protection middleware» y crea una clave (empieza por «zk_»). Después, pégala en «Clave de Bot Protection» en la pestaña Detección de agentes y guarda."
+
+#: includes/admin/tabs/class-agent-detection.php:119
+msgid "Press \"Test connection\" on the Agent Detection tab to see the reason. Protection starts working again by itself when ZipLogger answers."
+msgstr "Pulsa «Probar conexión» en la pestaña Detección de agentes para ver el motivo. La protección volverá a funcionar por sí sola cuando ZipLogger responda."
+
+#: includes/admin/tabs/class-agent-detection.php:140
 #: includes/admin/tabs/class-diagnostics.php:45
 #: includes/admin/tabs/class-diagnostics.php:47
 #: includes/admin/tabs/class-diagnostics.php:67
 msgid "Yes"
 msgstr "Sí"
 
-#: includes/admin/tabs/class-agent-detection.php:88
+#: includes/admin/tabs/class-agent-detection.php:141
 #: includes/admin/tabs/class-diagnostics.php:47
 #: includes/admin/tabs/class-diagnostics.php:67
 msgid "No"
 msgstr "No"
 
-#: includes/admin/tabs/class-agent-detection.php:89
+#: includes/admin/tabs/class-agent-detection.php:142
 msgid "Agent Detection status"
 msgstr "Estado de la detección de agentes"
 
-#: includes/admin/tabs/class-agent-detection.php:91
+#: includes/admin/tabs/class-agent-detection.php:144
 msgid "OpenSSL available"
 msgstr "OpenSSL disponible"
 
-#: includes/admin/tabs/class-agent-detection.php:91
+#: includes/admin/tabs/class-agent-detection.php:144
 msgid "No - tokens cannot be checked, so verification counts as unavailable and the fail mode applies"
 msgstr "No - los tokens no se pueden comprobar, así que la verificación se considera no disponible y se aplica el comportamiento ante fallos"
 
-#: includes/admin/tabs/class-agent-detection.php:92
-#: includes/admin/tabs/class-agent-detection.php:136
+#: includes/admin/tabs/class-agent-detection.php:145
+#: includes/admin/tabs/class-agent-detection.php:190
 msgid "Bot Protection key"
 msgstr "Clave de Bot Protection"
 
-#: includes/admin/tabs/class-agent-detection.php:92
+#: includes/admin/tabs/class-agent-detection.php:145
 msgid "Not set"
 msgstr "Sin configurar"
 
-#: includes/admin/tabs/class-agent-detection.php:93
+#: includes/admin/tabs/class-agent-detection.php:146
 #: includes/admin/tabs/class-connection.php:90
 msgid "Endpoint"
 msgstr "Endpoint"
 
-#: includes/admin/tabs/class-agent-detection.php:94
+#: includes/admin/tabs/class-agent-detection.php:147
 msgid "Policy"
 msgstr "Política"
 
 #. translators: %d: policy version.
-#: includes/admin/tabs/class-agent-detection.php:94
+#: includes/admin/tabs/class-agent-detection.php:147
 #, php-format
 msgid "Version %d"
 msgstr "Versión %d"
 
 #. translators: %d: policy version.
-#: includes/admin/tabs/class-agent-detection.php:94
+#: includes/admin/tabs/class-agent-detection.php:147
 msgid "protection is switched off in ZipLogger, so nothing is checked"
 msgstr "la protección está desactivada en ZipLogger, así que no se comprueba nada"
 
-#: includes/admin/tabs/class-agent-detection.php:94
+#: includes/admin/tabs/class-agent-detection.php:147
 msgid "None fetched yet"
 msgstr "Aún no se ha obtenido ninguna"
 
-#: includes/admin/tabs/class-agent-detection.php:95
+#: includes/admin/tabs/class-agent-detection.php:148
 msgid "Last policy change fetched"
 msgstr "Último cambio de política obtenido"
 
-#: includes/admin/tabs/class-agent-detection.php:95
-#: includes/admin/tabs/class-agent-detection.php:96
-#: includes/admin/tabs/class-agent-detection.php:112
+#: includes/admin/tabs/class-agent-detection.php:148
+#: includes/admin/tabs/class-agent-detection.php:149
+#: includes/admin/tabs/class-agent-detection.php:165
 msgid "Never"
 msgstr "Nunca"
 
-#: includes/admin/tabs/class-agent-detection.php:96
+#: includes/admin/tabs/class-agent-detection.php:149
 msgid "Last confirmed by ZipLogger"
 msgstr "Última confirmación de ZipLogger"
 
-#: includes/admin/tabs/class-agent-detection.php:98
+#: includes/admin/tabs/class-agent-detection.php:151
 #: includes/admin/tabs/class-common.php:63
 msgid "Last error"
 msgstr "Último error"
 
-#: includes/admin/tabs/class-agent-detection.php:100
+#: includes/admin/tabs/class-agent-detection.php:153
 msgid "Verification available"
 msgstr "Verificación disponible"
 
-#: includes/admin/tabs/class-agent-detection.php:100
+#: includes/admin/tabs/class-agent-detection.php:153
 msgid "No - the fail mode of each rule applies"
 msgstr "No - se aplica el comportamiento ante fallos de cada regla"
 
-#: includes/admin/tabs/class-agent-detection.php:101
+#: includes/admin/tabs/class-agent-detection.php:154
 msgid "Observation window (from ZipLogger)"
 msgstr "Ventana de observación (de ZipLogger)"
 
 #. translators: %d: seconds.
-#: includes/admin/tabs/class-agent-detection.php:101
+#: includes/admin/tabs/class-agent-detection.php:154
 msgid "Not known yet"
 msgstr "Aún no se conoce"
 
-#: includes/admin/tabs/class-agent-detection.php:102
+#: includes/admin/tabs/class-agent-detection.php:155
 msgid "Rules in force"
 msgstr "Reglas en vigor"
 
 #. translators: 1: number of local rules, 2: number of rules from ZipLogger.
-#: includes/admin/tabs/class-agent-detection.php:102
+#: includes/admin/tabs/class-agent-detection.php:155
 #, php-format
 msgid "%1$d local, %2$d from ZipLogger"
 msgstr "%1$d locales, %2$d de ZipLogger"
 
 #. translators: 1: number of local rules, 2: number of rules from ZipLogger.
-#: includes/admin/tabs/class-agent-detection.php:103
-#: includes/admin/tabs/class-agent-detection.php:203
+#: includes/admin/tabs/class-agent-detection.php:156
+#: includes/admin/tabs/class-agent-detection.php:260
 msgid "Mode"
 msgstr "Modo"
 
-#: includes/admin/tabs/class-agent-detection.php:103
+#: includes/admin/tabs/class-agent-detection.php:156
 msgid "Enforce"
 msgstr "Aplicar"
 
-#: includes/admin/tabs/class-agent-detection.php:103
+#: includes/admin/tabs/class-agent-detection.php:156
 msgid "Monitor (nothing is blocked)"
 msgstr "Monitorizar (no se bloquea nada)"
 
-#: includes/admin/tabs/class-agent-detection.php:105
+#: includes/admin/tabs/class-agent-detection.php:156
+msgid "not in effect"
+msgstr "sin efecto"
+
+#: includes/admin/tabs/class-agent-detection.php:158
 msgid "Emergency switch"
 msgstr "Interruptor de emergencia"
 
-#: includes/admin/tabs/class-agent-detection.php:105
+#: includes/admin/tabs/class-agent-detection.php:158
+#: includes/agents/class-agents.php:155
 msgid "ZIPLOGGER_DISABLE_AGENT_PROTECTION is set in wp-config.php: no request is checked."
 msgstr "ZIPLOGGER_DISABLE_AGENT_PROTECTION está definida en wp-config.php: no se comprueba ninguna petición."
 
-#: includes/admin/tabs/class-agent-detection.php:111
+#: includes/admin/tabs/class-agent-detection.php:164
 msgid "Decisions, last 24 hours"
 msgstr "Decisiones, últimas 24 horas"
 
-#: includes/admin/tabs/class-agent-detection.php:111
+#: includes/admin/tabs/class-agent-detection.php:164
 #: includes/admin/tabs/class-common.php:88
 msgid "None"
 msgstr "Ninguno"
 
-#: includes/admin/tabs/class-agent-detection.php:112
+#: includes/admin/tabs/class-agent-detection.php:165
 msgid "Last report sent"
 msgstr "Último informe enviado"
 
-#: includes/admin/tabs/class-agent-detection.php:113
+#: includes/admin/tabs/class-agent-detection.php:166
 msgid "Background task (WP-Cron)"
 msgstr "Tarea en segundo plano (WP-Cron)"
 
 #. translators: %s: date and time.
-#: includes/admin/tabs/class-agent-detection.php:113
+#: includes/admin/tabs/class-agent-detection.php:166
 #, php-format
 msgid "Scheduled, next run %s"
 msgstr "Programada, próxima ejecución %s"
 
 #. translators: %s: date and time.
-#: includes/admin/tabs/class-agent-detection.php:113
+#: includes/admin/tabs/class-agent-detection.php:166
 msgid "Not scheduled"
 msgstr "Sin programar"
 
-#: includes/admin/tabs/class-agent-detection.php:116
+#: includes/admin/tabs/class-agent-detection.php:169
 msgid "Recent errors"
 msgstr "Errores recientes"
 
-#: includes/admin/tabs/class-agent-detection.php:123
+#: includes/admin/tabs/class-agent-detection.php:176
 msgid "Test connection"
 msgstr "Probar conexión"
 
-#: includes/admin/tabs/class-agent-detection.php:125
+#: includes/admin/tabs/class-agent-detection.php:178
 msgid "Fetches the protection policy from ZipLogger now with the Bot Protection key and shows the result."
 msgstr "Obtiene ahora la política de protección de ZipLogger con la clave de Bot Protection y muestra el resultado."
 
-#: includes/admin/tabs/class-agent-detection.php:140
+#: includes/admin/tabs/class-agent-detection.php:194
 msgid "Set by the ZIPLOGGER_BOTPROTECT_KEY constant:"
 msgstr "Establecida por la constante ZIPLOGGER_BOTPROTECT_KEY:"
 
-#: includes/admin/tabs/class-agent-detection.php:140
+#: includes/admin/tabs/class-agent-detection.php:194
 msgid "Set by the ZIPLOGGER_BOTPROTECT_KEY environment variable:"
 msgstr "Establecida por la variable de entorno ZIPLOGGER_BOTPROTECT_KEY:"
 
-#: includes/admin/tabs/class-agent-detection.php:145
+#: includes/admin/tabs/class-agent-detection.php:199
 #: includes/admin/tabs/class-connection.php:175
 msgid "A key is saved:"
 msgstr "Hay una clave guardada:"
 
-#: includes/admin/tabs/class-agent-detection.php:147
+#: includes/admin/tabs/class-agent-detection.php:201
 #: includes/admin/tabs/class-connection.php:177
 msgid "The stored key is not valid."
 msgstr "La clave almacenada no es válida."
 
-#: includes/admin/tabs/class-agent-detection.php:149
+#: includes/admin/tabs/class-agent-detection.php:203
 #: includes/admin/tabs/class-connection.php:179
 msgid "No key saved."
 msgstr "No hay ninguna clave guardada."
 
-#: includes/admin/tabs/class-agent-detection.php:153
+#: includes/admin/tabs/class-agent-detection.php:207
 #: includes/admin/tabs/class-connection.php:185
 msgid "Paste a new key to replace the saved one"
 msgstr "Pega una clave nueva para sustituir la guardada"
 
-#: includes/admin/tabs/class-agent-detection.php:153
+#: includes/admin/tabs/class-agent-detection.php:207
 #: includes/admin/tabs/class-connection.php:185
 msgid "Paste a key (zk_...)"
 msgstr "Pega una clave (zk_...)"
 
-#: includes/admin/tabs/class-agent-detection.php:158
+#: includes/admin/tabs/class-agent-detection.php:212
 #: includes/admin/tabs/class-connection.php:192
 msgid "Remove the saved key"
 msgstr "Quitar la clave guardada"
 
 #. translators: %s: constant name
-#: includes/admin/tabs/class-agent-detection.php:162
+#: includes/admin/tabs/class-agent-detection.php:216
 #: includes/admin/tabs/class-connection.php:196
 #, php-format
 msgid "Or define %s in wp-config.php."
 msgstr "O define %s en wp-config.php."
 
-#: includes/admin/tabs/class-agent-detection.php:164
+#: includes/admin/tabs/class-agent-detection.php:218
 msgid "A key with the botprotect scope (ZipLogger, Settings, API keys). It is a secret: this server uses it to fetch the protection policy and to report decisions, and it never appears in a page, a script or a log. Not the browser key."
 msgstr "Una clave con el ámbito botprotect (ZipLogger, Settings, API keys). Es secreta: este servidor la usa para obtener la política de protección y para informar de las decisiones, y nunca aparece en una página, un script ni un registro. No es la clave de navegador."
 
-#: includes/admin/tabs/class-agent-detection.php:180
-#: includes/admin/tabs/class-agent-detection.php:186
+#: includes/admin/tabs/class-agent-detection.php:235
+#: includes/admin/tabs/class-agent-detection.php:241
 msgid "Detection"
 msgstr "Detección"
 
-#: includes/admin/tabs/class-agent-detection.php:181
+#: includes/admin/tabs/class-agent-detection.php:236
 msgid "Runs in visitors' browsers with the browser key, under the \"browser\" consent category. On its own it only labels sessions, logs and replays as person, bot or unknown in ZipLogger; it never blocks anything."
 msgstr "Se ejecuta en los navegadores de los visitantes con la clave de navegador, dentro de la categoría de consentimiento «browser». Por sí sola, solo etiqueta las sesiones, los registros y las reproducciones como persona, bot o desconocido en ZipLogger; nunca bloquea nada."
 
-#: includes/admin/tabs/class-agent-detection.php:187
+#: includes/admin/tabs/class-agent-detection.php:242
 msgid "Detect people, AI agents and bots in the browser"
 msgstr "Detectar personas, agentes de IA y bots en el navegador"
 
-#: includes/admin/tabs/class-agent-detection.php:191
-#: includes/admin/tabs/class-agent-detection.php:197
+#: includes/admin/tabs/class-agent-detection.php:246
+#: includes/admin/tabs/class-agent-detection.php:252
 msgid "Protection"
 msgstr "Protección"
 
-#: includes/admin/tabs/class-agent-detection.php:192
+#: includes/admin/tabs/class-agent-detection.php:247
 msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule. Start in Monitor mode and watch the decisions before you enforce."
 msgstr "Comprueba el token de verificación en este servidor. Cubre el inicio de sesión, el registro y el restablecimiento de contraseña, los comentarios, la finalización de compra de WooCommerce (incluida la finalización de compra por bloques), los formularios de añadir al carrito y de cuenta, admin-ajax para los visitantes que no han iniciado sesión y las escrituras de la REST API, además de las reglas de ruta configuradas en ZipLogger. La regla local nunca cubre las simples vistas de página. Empieza en el modo Monitorizar y observa las decisiones antes de pasar al modo Aplicar."
 
-#: includes/admin/tabs/class-agent-detection.php:198
+#: includes/admin/tabs/class-agent-detection.php:253
 msgid "Check visitors on forms and APIs (needs the Bot Protection key)"
 msgstr "Comprobar a los visitantes en formularios y API (necesita la clave de Bot Protection)"
 
-#: includes/admin/tabs/class-agent-detection.php:205
+#. translators: %s: why protection is not working.
+#: includes/admin/tabs/class-agent-detection.php:255
+#: includes/class-modules.php:115
+#, php-format
+msgid "Protection is not working: %s"
+msgstr "La protección no funciona: %s"
+
+#: includes/admin/tabs/class-agent-detection.php:262
 msgid "Monitor: record what would happen, block nothing"
 msgstr "Monitorizar: registrar lo que ocurriría, sin bloquear nada"
 
-#: includes/admin/tabs/class-agent-detection.php:206
+#: includes/admin/tabs/class-agent-detection.php:263
 msgid "Enforce: challenge and block"
 msgstr "Aplicar: pedir verificación y bloquear"
 
-#: includes/admin/tabs/class-agent-detection.php:208
+#: includes/admin/tabs/class-agent-detection.php:265
 msgid "In Monitor mode rules from ZipLogger are monitored too, even ones set to enforce there."
 msgstr "En el modo Monitorizar, las reglas de ZipLogger también solo se monitorizan, incluso las que allí están configuradas en Aplicar."
 
-#: includes/admin/tabs/class-agent-detection.php:213
+#: includes/admin/tabs/class-agent-detection.php:270
 msgid "Human score needed"
 msgstr "Puntuación humana necesaria"
 
-#: includes/admin/tabs/class-agent-detection.php:217
+#: includes/admin/tabs/class-agent-detection.php:274
 msgid "A visitor whose verified human score is at least this passes the local rule; below it they are asked to verify."
 msgstr "Un visitante cuya puntuación humana verificada sea al menos este valor supera la regla local; por debajo, se le pide que se verifique."
 
-#: includes/admin/tabs/class-agent-detection.php:222
+#: includes/admin/tabs/class-agent-detection.php:279
 msgid "Block AI agents"
 msgstr "Bloquear agentes de IA"
 
-#: includes/admin/tabs/class-agent-detection.php:223
+#: includes/admin/tabs/class-agent-detection.php:280
 msgid "Block AI crawlers and agents, and automated browsers"
 msgstr "Bloquear rastreadores y agentes de IA, y navegadores automatizados"
 
-#: includes/admin/tabs/class-agent-detection.php:228
+#: includes/admin/tabs/class-agent-detection.php:285
 msgid "Block scripted automation"
 msgstr "Bloquear la automatización mediante scripts"
 
-#: includes/admin/tabs/class-agent-detection.php:229
+#: includes/admin/tabs/class-agent-detection.php:286
 msgid "Block scrapers and other unidentified automation"
 msgstr "Bloquear scrapers y otra automatización no identificada"
 
-#: includes/admin/tabs/class-agent-detection.php:230
+#: includes/admin/tabs/class-agent-detection.php:287
 msgid "Search engines, link previews and uptime monitors are never blocked by these two switches."
 msgstr "Estos dos interruptores nunca bloquean los motores de búsqueda, las vistas previas de enlaces ni los monitores de disponibilidad."
 
-#: includes/admin/tabs/class-agent-detection.php:235
+#: includes/admin/tabs/class-agent-detection.php:292
 msgid "Signed-in users"
 msgstr "Usuarios conectados"
 
-#: includes/admin/tabs/class-agent-detection.php:236
+#: includes/admin/tabs/class-agent-detection.php:293
 msgid "Never check signed-in users"
 msgstr "No comprobar nunca a los usuarios conectados"
 
-#: includes/admin/tabs/class-agent-detection.php:237
+#: includes/admin/tabs/class-agent-detection.php:294
 msgid "Administrators are never checked, whatever this says."
 msgstr "Los administradores nunca se comprueban, diga lo que diga esta opción."
 
-#: includes/admin/tabs/class-agent-detection.php:242
+#: includes/admin/tabs/class-agent-detection.php:299
 msgid "If ZipLogger cannot be reached"
 msgstr "Si no se puede contactar con ZipLogger"
 
-#: includes/admin/tabs/class-agent-detection.php:244
+#: includes/admin/tabs/class-agent-detection.php:301
 msgid "Let visitors through (fail open, recommended)"
 msgstr "Dejar pasar a los visitantes (fail open, recomendado)"
 
-#: includes/admin/tabs/class-agent-detection.php:245
+#: includes/admin/tabs/class-agent-detection.php:302
 msgid "Refuse unverified visitors (fail closed)"
 msgstr "Rechazar a los visitantes no verificados (fail closed)"
 
-#: includes/admin/tabs/class-agent-detection.php:247
+#: includes/admin/tabs/class-agent-detection.php:304
 msgid "Applies to the local rule. Rules from ZipLogger carry their own fail mode."
 msgstr "Se aplica a la regla local. Las reglas de ZipLogger tienen su propio comportamiento ante fallos."
 
-#: includes/admin/tabs/class-agent-detection.php:252
+#: includes/admin/tabs/class-agent-detection.php:309
 msgid "Never check these paths"
 msgstr "No comprobar nunca estas rutas"
 
-#: includes/admin/tabs/class-agent-detection.php:254
+#: includes/admin/tabs/class-agent-detection.php:311
 msgid "URL paths starting with \"/\" (one per line; * matches within one segment, ** matches anything). Also not observed by the browser detector."
 msgstr "Rutas de URL que empiecen por \"/\" (una por línea; * coincide dentro de un segmento, ** coincide con cualquier cosa). Tampoco las observa el detector del navegador."
 
@@ -2427,30 +2485,50 @@ msgstr "Desactivar el plugin siempre conserva tus ajustes y los eventos en cola.
 msgid "Save privacy settings"
 msgstr "Guardar ajustes de privacidad"
 
-#: includes/agents/class-guard.php:406
+#: includes/agents/class-agents.php:149
+msgid "No Bot Protection key is set."
+msgstr "No hay ninguna clave de Bot Protection definida."
+
+#: includes/agents/class-agents.php:153
+msgid "ZipLogger refuses the Bot Protection key: it was revoked, or it was created without the \"Bot Protection middleware\" permission."
+msgstr "ZipLogger rechaza la clave de Bot Protection: se ha revocado o se creó sin el permiso «Bot Protection middleware»."
+
+#: includes/agents/class-agents.php:157
+msgid "PHP's OpenSSL extension is missing, so verification tokens cannot be checked."
+msgstr "Falta la extensión OpenSSL de PHP, así que no se pueden comprobar los tokens de verificación."
+
+#: includes/agents/class-agents.php:159
+msgid "ZipLogger has not confirmed the key and the protection rules recently."
+msgstr "ZipLogger no ha confirmado recientemente la clave ni las reglas de protección."
+
+#: includes/agents/class-agents.php:161
+msgid "Bot Protection is switched off in ZipLogger, so nothing is checked."
+msgstr "Bot Protection está desactivado en ZipLogger, así que no se comprueba nada."
+
+#: includes/agents/class-guard.php:439
 msgid "Please confirm that you are a person, then place your order again."
 msgstr "Por favor, confirma que eres una persona y vuelve a realizar tu pedido."
 
 #. translators: %s: address of the verification page.
-#: includes/agents/class-guard.php:418
+#: includes/agents/class-guard.php:451
 #, php-format
 msgid "Please confirm that you are a person, then try again: %s"
 msgstr "Por favor, confirma que eres una persona y vuelve a intentarlo: %s"
 
-#: includes/agents/class-guard.php:426
-#: includes/agents/class-guard.php:437
+#: includes/agents/class-guard.php:459
+#: includes/agents/class-guard.php:470
 msgid "This request was blocked because it looks automated."
 msgstr "Esta petición se ha bloqueado porque parece automatizada."
 
-#: includes/agents/class-guard.php:443
+#: includes/agents/class-guard.php:476
 msgid "This page cannot check visitors right now. Please try again in a minute."
 msgstr "Esta página no puede comprobar a los visitantes en este momento. Vuelve a intentarlo dentro de un minuto."
 
-#: includes/agents/class-guard.php:448
+#: includes/agents/class-guard.php:481
 msgid "Please try again shortly"
 msgstr "Vuelve a intentarlo en breve"
 
-#: includes/agents/class-guard.php:475
+#: includes/agents/class-guard.php:508
 msgid "Verify now"
 msgstr "Verificar ahora"
 
@@ -2529,10 +2607,6 @@ msgstr "No hay ninguna clave de API de servidor configurada (los eventos de pedi
 msgid "Detection needs a browser API key (Connection tab)."
 msgstr "La detección necesita una clave de API de navegador (pestaña Conexión)."
 
-#: includes/class-modules.php:113
-msgid "Protection needs a Bot Protection key (this tab)."
-msgstr "La protección necesita una clave de Bot Protection (esta pestaña)."
-
 #: includes/class-privacy-policy.php:50
 msgid "Suggested text:"
 msgstr "Texto sugerido:"
@@ -2594,101 +2668,117 @@ msgid "How long ZipLogger keeps the information depends on the site's plan. ZipL
 msgstr "Cuánto tiempo guarda ZipLogger la información depende del plan del sitio. La política de privacidad de ZipLogger está en %s."
 
 #. translators: %s: setting name.
-#: includes/class-settings-schema.php:391
+#: includes/class-settings-schema.php:399
 #, php-format
 msgid "\"%s\" must be a whole number. The previous value was kept."
 msgstr "«%s» debe ser un número entero. Se ha mantenido el valor anterior."
 
 #. translators: 1: setting name, 2: value that was used instead.
-#: includes/class-settings-schema.php:397
+#: includes/class-settings-schema.php:405
 #, php-format
 msgid "\"%1$s\" was outside the allowed range and was set to %2$d."
 msgstr "«%1$s» estaba fuera del rango permitido y se ha establecido en %2$d."
 
 #. translators: %s: rejected values.
-#: includes/class-settings-schema.php:414
+#: includes/class-settings-schema.php:422
 #, php-format
 msgid "These selectors were not accepted and were dropped: %s"
 msgstr "Estos selectores no se han aceptado y se han descartado: %s"
 
 #. translators: %s: rejected values.
-#: includes/class-settings-schema.php:423
+#: includes/class-settings-schema.php:431
 #, php-format
 msgid "These paths were not accepted (they must start with \"/\") and were dropped: %s"
 msgstr "Estas rutas no se han aceptado (deben empezar por «/») y se han descartado: %s"
 
 #. translators: %s: rejected values.
-#: includes/class-settings-schema.php:432
+#: includes/class-settings-schema.php:440
 #, php-format
 msgid "These host names were not accepted and were dropped: %s"
 msgstr "Estos nombres de host no se han aceptado y se han descartado: %s"
 
-#: includes/class-settings-schema.php:439
+#: includes/class-settings-schema.php:447
 msgid "The service name may only contain letters, numbers, dots, dashes and underscores. The previous value was kept."
 msgstr "El nombre del servicio solo puede contener letras, números, puntos, guiones y guiones bajos. Se ha mantenido el valor anterior."
 
-#: includes/class-settings-schema.php:447
+#: includes/class-settings-schema.php:455
 msgid "The very slow query threshold cannot be lower than the slow query threshold; it was set to the same value."
 msgstr "El umbral de consulta muy lenta no puede ser inferior al umbral de consulta lenta; se ha establecido en el mismo valor."
 
-#: includes/class-settings.php:223
+#: includes/class-settings.php:229
 msgid "The site label may only contain letters, numbers, dots, dashes and underscores (up to 64 characters). The previous value was kept."
 msgstr "La etiqueta del sitio solo puede contener letras, números, puntos, guiones y guiones bajos (hasta 64 caracteres). Se ha mantenido el valor anterior."
 
-#: includes/class-settings.php:234
+#: includes/class-settings.php:240
 msgid "The environment name may only contain lowercase letters, numbers, dots, dashes and underscores. The previous value was kept."
 msgstr "El nombre del entorno solo puede contener letras minúsculas, números, puntos, guiones y guiones bajos. Se ha mantenido el valor anterior."
 
-#: includes/class-settings.php:244
+#: includes/class-settings.php:250
 msgid "Unknown minimum severity. The previous value was kept."
 msgstr "Gravedad mínima desconocida. Se ha mantenido el valor anterior."
 
-#: includes/class-settings.php:251
+#: includes/class-settings.php:257
 msgid "The slow-request threshold must be between 1 and 60 seconds. The previous value was kept."
 msgstr "El umbral de petición lenta debe estar entre 1 y 60 segundos. Se ha mantenido el valor anterior."
 
 #. translators: %s: reason the endpoint was rejected.
-#: includes/class-settings.php:279
+#: includes/class-settings.php:285
 #, php-format
 msgid "Endpoint not saved: %s The previous value was kept."
 msgstr "No se ha guardado el endpoint: %s Se ha mantenido el valor anterior."
 
-#: includes/class-settings.php:326
+#: includes/class-settings.php:332
 msgid "server"
 msgstr "servidor"
 
-#: includes/class-settings.php:328
+#: includes/class-settings.php:334
 msgid "browser"
 msgstr "navegador"
 
-#: includes/class-settings.php:330
+#: includes/class-settings.php:336
 msgid "read"
 msgstr "lectura"
 
-#: includes/class-settings.php:332
+#: includes/class-settings.php:338
 msgid "Bot Protection"
 msgstr "Bot Protection"
 
-#: includes/class-settings.php:348
+#: includes/class-settings.php:377
 msgid "Unknown credential type."
 msgstr "Tipo de credencial desconocido."
 
-#: includes/class-settings.php:352
+#: includes/class-settings.php:382
+msgid "That is the public site key (zbs_...). It only identifies your site and cannot be used for Bot Protection. You need a secret API key that starts with \"zk_\": in ZipLogger open Settings, API keys, tick \"Bot Protection middleware\" and create a key. The saved key was not changed."
+msgstr "Esa es la clave pública del sitio (zbs_...). Solo identifica tu sitio y no se puede usar para Bot Protection. Necesitas una clave de API secreta que empiece por «zk_»: en ZipLogger, abre Settings, API keys, marca «Bot Protection middleware» y crea una clave. La clave guardada no ha cambiado."
+
+#: includes/class-settings.php:383
+msgid "That is the public Bot Protection site key (zbs_...), not an API key. Create an API key in ZipLogger (Settings, API keys); it starts with \"zk_\". The saved key was not changed."
+msgstr "Esa es la clave pública del sitio de Bot Protection (zbs_...), no una clave de API. Crea una clave de API en ZipLogger (Settings, API keys); empieza por «zk_». La clave guardada no ha cambiado."
+
+#: includes/class-settings.php:386
+msgid "That is not a Bot Protection key. The key starts with \"zk_\" and is shown once when you create it: in ZipLogger open Settings, API keys, tick \"Bot Protection middleware\" and create a key. The saved key was not changed."
+msgstr "Eso no es una clave de Bot Protection. La clave empieza por «zk_» y se muestra una sola vez al crearla: en ZipLogger, abre Settings, API keys, marca «Bot Protection middleware» y crea una clave. La clave guardada no ha cambiado."
+
+#: includes/class-settings.php:389
 msgid "That does not look like a ZipLogger API key. Keys contain only letters, numbers and _ - . ~ + / = (8 to 256 characters). The saved key was not changed."
 msgstr "No parece una clave de API de ZipLogger. Las claves solo contienen letras, números y _ - . ~ + / = (de 8 a 256 caracteres). No se ha cambiado la clave guardada."
 
 #. translators: %s: the other credential's name (server, browser or read).
-#: includes/class-settings.php:357
+#: includes/class-settings.php:394
 #, php-format
 msgid "That key is already used as the %s key. Create a separate key in ZipLogger so each one can be revoked on its own. The saved key was not changed."
 msgstr "Esa clave ya se usa como clave de %s. Crea una clave aparte en ZipLogger para poder revocar cada una por separado. No se ha cambiado la clave guardada."
 
-#: includes/class-settings.php:467
+#: includes/class-settings.php:509
 msgid "The configured key is not valid."
 msgstr "La clave configurada no es válida."
 
+#: includes/class-settings.php:513
+msgid "The configured key is the public site key (zbs_...), which cannot be used for Bot Protection."
+msgstr "La clave configurada es la clave pública del sitio (zbs_...), que no se puede usar para Bot Protection."
+
 #. translators: %s: the other credential's name.
-#: includes/class-settings.php:472
+#: includes/class-settings.php:518
 #, php-format
 msgid "This key is identical to the %s key. Use a separate key for each purpose."
 msgstr "Esta clave es idéntica a la clave de %s. Usa una clave distinta para cada propósito."

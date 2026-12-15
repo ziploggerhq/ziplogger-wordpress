@@ -3,6 +3,19 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// run() blocks this process, so a kept-alive connection the server closed meanwhile is only noticed when the next
+// request is written to it ("read ECONNRESET"). That request was never handled: send it again.
+const rawFetch = globalThis.fetch;
+globalThis.fetch = async (...args) => {
+  for (let i = 0; i < 5; i++) {
+    try { return await rawFetch(...args); } catch (e) {
+      if (!['ECONNRESET', 'EPIPE', 'UND_ERR_SOCKET'].includes(e.cause?.code)) throw e;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  }
+  return rawFetch(...args);
+};
+
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const SITE = process.env.E2E_SITE || 'http://localhost:8088';
 export const MOCK = process.env.E2E_MOCK || 'http://localhost:5081';
@@ -101,24 +114,33 @@ export function seedLogs(n, prefix = 'event') {
 // ------------------------------------------------------------------------------------------------
 import fs from 'node:fs';
 
-/** A fresh install of dist/ziplogger.zip into the running WordPress (all plugin data removed first). */
-export function installZip() {
-  const zip = path.join(ROOT, 'dist', 'ziplogger.zip');
+/** A fresh install of dist/ziplogger.zip (or another build) into the running WordPress (all plugin data removed first). */
+export function installZip(zip = path.join(ROOT, 'dist', 'ziplogger.zip')) {
   if (!fs.existsSync(zip)) throw new Error('build the ZIP first: php bin/build-zip.php');
   // 'ziplogger' is the folder an earlier build installed into; two copies of the plugin would redeclare every class.
   for (const slug of ['ziplogger', 'ziplogger-error-monitoring-session-replay']) {
     wp(['plugin', 'deactivate', slug], { allowFail: true });
     wp(['plugin', 'delete', slug], { allowFail: true });
   }
-  for (const option of ['ziplogger_settings', 'ziplogger_api_key', 'ziplogger_browser_key', 'ziplogger_read_key', 'ziplogger_secret', 'ziplogger_db_version']) {
+  for (const option of ['ziplogger_settings', 'ziplogger_api_key', 'ziplogger_browser_key', 'ziplogger_read_key', 'ziplogger_botprotect_key', 'ziplogger_agents_policy', 'ziplogger_secret', 'ziplogger_db_version']) {
     wp(['option', 'delete', option], { allowFail: true });
   }
   // Every suite starts from a site that has never seen the plugin: no queue rows, no counters from an earlier suite.
   wp(['db', 'query', 'DROP TABLE IF EXISTS wp_ziplogger_queue, wp_ziplogger_meta'], { allowFail: true });
+  putZip(zip);
+  wp(['plugin', 'install', '/var/www/html/ziplogger.zip', '--activate']);
+}
+
+/** Replace the installed plugin with another build and keep its data: what "Replace current with uploaded" does. */
+export function upgradeZip(zip = path.join(ROOT, 'dist', 'ziplogger.zip')) {
+  putZip(zip);
+  wp(['plugin', 'install', '/var/www/html/ziplogger.zip', '--force']);
+}
+
+function putZip(zip) {
   const cp = dc('cp', zip, 'wordpress:/tmp/ziplogger.zip');
   if (cp.status !== 0) throw new Error(cp.stderr);
   dc('exec', '-T', '-u', '0', 'wordpress', 'sh', '-c', 'cp /tmp/ziplogger.zip /var/www/html/ziplogger.zip && chown www-data:www-data /var/www/html/ziplogger.zip');
-  wp(['plugin', 'install', '/var/www/html/ziplogger.zip', '--activate']);
 }
 
 /** Save the three credentials (pass null to remove one). */

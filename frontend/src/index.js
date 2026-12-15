@@ -20,7 +20,7 @@ import { createAgentDetection, wantsAgentDetection, loadDetector } from './agent
 import { attachRum } from '@ziplogger/browser/rum';
 import { safePath, safeUrl, randomHex, scrubText, scrubStack, cleanProperties, guard, truncate } from './util.js';
 
-export const VERSION = '1.3.1';
+export const VERSION = '1.3.2';
 const ENDPOINT_RE = /^https:\/\/[^\s/]+/i;
 
 export function readConfig(doc) {

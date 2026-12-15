@@ -65,6 +65,21 @@ When the verification page sends the visitor back with a token, the plugin check
 
 **Allowed origins:** ZipLogger's verification page only returns visitors to origins listed for the site in ZipLogger (Bot Protection, Sites, allowed origins). Add your WordPress address, for example `https://shop.example.com`, there, or verified visitors are not sent back.
 
+## Is it working?
+
+The top of the Agent Detection tab always shows what protection is doing now, not what was last saved:
+
+| Message | Meaning |
+| --- | --- |
+| Working | A usable key, rules that ZipLogger confirmed recently, Enforce mode. |
+| Working in Monitor mode | The same, but nothing is blocked. |
+| Switched off in these settings | You switched it off. |
+| Switched on but **not working** | The key is missing, is the wrong kind or is refused by ZipLogger; or ZipLogger has not confirmed the rules recently, Bot Protection is off in ZipLogger, OpenSSL is missing, or the emergency switch is set. The message gives the reason and the fix, appears on every ZipLogger tab, and goes away only when the cause does. |
+
+Removing the key, or saving without one, does not change the Protection switch. The site is shown as not protected until there is a working key, and then protection resumes with the same settings. If ZipLogger cannot be reached while you replace a working key, the working key is kept.
+
+Versions before 1.3.2 accepted the site key as the Bot Protection key. After the update such a site shows the message above; paste the right key and save. A site set to fail closed keeps refusing unverified visitors until then.
+
 ## If ZipLogger cannot be reached
 
 The plugin never asks ZipLogger anything while it serves a request. It keeps a copy of the protection policy, refreshed in the background (WP-Cron, once a minute, with an `If-None-Match` request so that an unchanged policy costs one empty response), and checks tokens locally against the signing keys in that policy.
@@ -109,7 +124,7 @@ The plugin adds a paragraph about Agent Detection to the suggested privacy-polic
 
 1. In ZipLogger, open **Bot Protection** and create a site for your WordPress address. Add the address to the site's **allowed origins**. Set the **observation window** (Bot Protection, Settings): how long a visitor is observed before being classified. The plugin shows it read-only.
 2. In ZipLogger, Settings, API keys, create a key with the **botprotect** scope. It is a secret: use it only on the server.
-3. In WordPress, Settings, ZipLogger, **Agent Detection**: paste the key into **Bot Protection key** (or define `ZIPLOGGER_BOTPROTECT_KEY` in `wp-config.php`), and save. The field is write-only: after saving it shows only a masked hint, and the key never appears in a page, a script, the Diagnostics report or a log. The plugin refuses the browser key or the server key in this slot.
+3. In WordPress, Settings, ZipLogger, **Agent Detection**: paste the key into **Bot Protection key** (or define `ZIPLOGGER_BOTPROTECT_KEY` in `wp-config.php`), and save. The field is write-only: after saving it shows only a masked hint, and the key never appears in a page, a script, the Diagnostics report or a log. The plugin checks the key with ZipLogger before saving it. It refuses the public **site key** (`zbs_...`, which only identifies your site), the browser, server and read keys, and any key without the **botprotect** scope. A refused key never replaces the one already saved.
 4. Press **Test connection**. It fetches the policy now and shows the policy version, or why it failed.
 5. Switch on **Detection** and **Protection** (Monitor mode), save, and follow "Monitor before you enforce" above.
 

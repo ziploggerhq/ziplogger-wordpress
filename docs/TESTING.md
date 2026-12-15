@@ -7,7 +7,7 @@ Four layers, each in containers, plus an optional live check. The four layers do
 | PHP unit/integration | The WordPress PHPUnit library against real WordPress + MariaDB; WooCommerce present in the WooCommerce cell | `tests/phpunit` | see below |
 | JavaScript | Node's test runner + jsdom, against the sources **and** the built bundles | `frontend/test` | `cd frontend && npm test` |
 | End-to-end, server | A real WordPress (Apache + PHP + MariaDB) with the built ZIP installed by WP-CLI, plus the local receiver | `tests/e2e/m1-logs`, `m4-tracing`, `m5-commerce` | `node --test tests/e2e/m4-tracing.test.mjs` |
-| End-to-end, browser | A real Chromium (Microsoft's Playwright image) driving that WordPress | `tests/e2e/m3-browser`, `m5-commerce`, `m6-dashboard` | `node --test tests/e2e/m3-browser.test.mjs` |
+| End-to-end, browser | A real Chromium (Microsoft's Playwright image) driving that WordPress | `tests/e2e/m3-browser`, `m5-commerce`, `m6-dashboard`, `m7-protection` | `node --test tests/e2e/m3-browser.test.mjs` |
 
 ## PHP
 
@@ -40,6 +40,7 @@ node --test tests/e2e/m3-browser.test.mjs             # browser monitoring, cons
 node --test tests/e2e/m4-tracing.test.mjs             # server tracing, browser -> server correlation, propagation
 node --test tests/e2e/m5-commerce.test.mjs            # WooCommerce: classic + block checkout, HPOS on/off, webhooks
 node --test tests/e2e/m6-dashboard.test.mjs           # the dashboard, credential boundaries
+node --test tests/e2e/m7-protection.test.mjs          # Bot Protection: the settings form, wrong keys, real requests (OLD_ZIP=<zip> adds the upgrade)
 docker compose -f docker-compose.e2e.yml down -v
 ```
 
