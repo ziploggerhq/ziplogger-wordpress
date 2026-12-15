@@ -94,49 +94,143 @@ final class Evaluator {
 		array( 'libwww-perl', 'libwww-perl', 'scraper', array() ),
 	);
 
+	/**
+	 * How much of a path is read (query string not counted). A longer one is not matched against patterns: it is never
+	 * excluded and every rule applies to it.
+	 */
+	const MAX_PATH_LENGTH = 2048;
+
+	/** One well-formed UTF-8 sequence of two to four bytes. */
+	const UTF8_SEQUENCE = '/\G(?:[\xC2-\xDF][\x80-\xBF]|\xE0[\xA0-\xBF][\x80-\xBF]|[\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}|\xED[\x80-\x9F][\x80-\xBF]|\xF0[\x90-\xBF][\x80-\xBF]{2}|[\xF1-\xF3][\x80-\xBF]{3}|\xF4[\x80-\x8F][\x80-\xBF]{2})/';
+
 	// ---------------------------------------------------------------------------------------------
 	// Paths and patterns.
 
 	/**
-	 * Normalises a request path: decodes percent-encoded unreserved characters, keeps every other escape (an
-	 * encoded slash is never a separator), lower-cases, turns "\" into "/", collapses repeated slashes,
-	 * resolves "." and "..", drops the query string and a trailing slash. Never empty.
+	 * The canonical reading of a path: what is recorded and reported. Never empty.
 	 *
 	 * @param mixed $path Raw path (may carry a query string).
 	 * @return string
 	 */
 	public static function normalize_path( $path ) {
-		$path = is_string( $path ) ? $path : '';
-		if ( '' === $path ) {
-			return '/';
-		}
-		$cut = strcspn( $path, '?#' );
-		if ( $cut < strlen( $path ) ) {
-			$path = substr( $path, 0, $cut );
-		}
-		$decoded = '';
-		$len     = strlen( $path );
-		for ( $i = 0; $i < $len; $i++ ) {
-			$c = $path[ $i ];
-			if ( '%' === $c && $i + 2 < $len && ctype_xdigit( $path[ $i + 1 ] ) && ctype_xdigit( $path[ $i + 2 ] ) ) {
-				$ch = chr( hexdec( $path[ $i + 1 ] . $path[ $i + 2 ] ) );
-				if ( 1 === preg_match( '/^[A-Za-z0-9\-._~]$/', $ch ) ) {
-					$decoded .= strtolower( $ch );
-				} else {
-					$decoded .= '%' . strtolower( $path[ $i + 1 ] ) . strtolower( $path[ $i + 2 ] );
+		return self::path_views( array( $path ) )['all'][0];
+	}
+
+	/**
+	 * Every distinct reading of a request's path, the canonical one first.
+	 *
+	 * The plugin cannot know how every layer of the site reads an unusual path: whether "%2F" separates segments,
+	 * whether ".." is resolved, whether ";x=1" is dropped, whether "\" is a slash, whether "#" ends the path. Each
+	 * choice is a reading. A rule applies when it matches any reading; an exclusion only when it covers every one,
+	 * so writing a path differently can only bring a request under more protection. An ordinary path has one reading.
+	 *
+	 * @param array $targets The raw request target, and the same path as other layers see it.
+	 * @return array{all:string[],truncated:bool} truncated: a path was longer than MAX_PATH_LENGTH.
+	 */
+	public static function path_views( array $targets ) {
+		$all       = array();
+		$truncated = false;
+		foreach ( $targets as $target ) {
+			if ( ! is_string( $target ) ) {
+				continue;
+			}
+			$path = self::path_of( $target );
+			if ( strlen( $path ) > self::MAX_PATH_LENGTH ) {
+				$truncated = true;
+				$path      = substr( $path, 0, self::MAX_PATH_LENGTH );
+			}
+			// A choice is only tried when the path has the character it is about: otherwise both give the same reading.
+			$choices = array( array() );
+			foreach ( array( '/#/', '/;|%3b/i', '/\\\\|%5c/i', '/\.|%2e/i', '/%(?:2f|5c|25)/i', '/[\x00-\x1F\x7F]|%(?:[01][0-9a-f]|7f)/i' ) as $about ) {
+				$next = array();
+				foreach ( $choices as $choice ) {
+					$next[] = array_merge( $choice, array( true ) );
+					if ( 1 === preg_match( $about, $path ) ) {
+						$next[] = array_merge( $choice, array( false ) );
+					}
 				}
-				$i += 2;
-				continue;
+				$choices = $next;
 			}
-			$decoded .= '\\' === $c ? '/' : $c;
+			foreach ( $choices as $choice ) {
+				$view = self::path_view( $path, $choice );
+				if ( ! in_array( $view, $all, true ) ) {
+					$all[] = $view;
+				}
+			}
 		}
-		$decoded  = self::lower( $decoded );
+		return array(
+			'all'       => $all ? $all : array( '/' ),
+			'truncated' => $truncated,
+		);
+	}
+
+	/**
+	 * The path of a request target, without scheme, host and query string. Starts with a slash or backslash.
+	 *
+	 * @param string $target Request target ("/path?query", or "http://host/path" as a proxy is sent it).
+	 * @return string
+	 */
+	private static function path_of( $target ) {
+		$path = (string) preg_replace( '~^[A-Za-z][A-Za-z0-9+.\-]*://[^/?#\\\\]*~', '', $target );
+		if ( '' === $path || ( '/' !== $path[0] && '\\' !== $path[0] ) ) {
+			$path = '/' . $path;
+		}
+		return substr( $path, 0, strcspn( $path, '?' ) );
+	}
+
+	/**
+	 * The path below an index.php named in the URL: WordPress answers "/index.php/checkout/" as "/checkout/". Null when
+	 * the URL does not name it.
+	 *
+	 * @param string $target      Request target.
+	 * @param mixed  $script_name SCRIPT_NAME.
+	 * @return string|null
+	 */
+	public static function below_index( $target, $script_name ) {
+		if ( ! is_string( $script_name ) || 1 !== preg_match( '~^/(?:.*/)?index\.php$~iD', $script_name ) ) {
+			return null;
+		}
+		$path = self::path_of( $target );
+		$n    = strlen( $path );
+		$at   = 0;
+		foreach ( str_split( $script_name ) as $c ) {
+			$escaped = $at + 2 < $n && '%' === $path[ $at ] && ctype_xdigit( substr( $path, $at + 1, 2 ) );
+			$got     = $escaped ? chr( (int) hexdec( substr( $path, $at + 1, 2 ) ) ) : (string) substr( $path, $at, 1 );
+			if ( 0 !== strcasecmp( $got, $c ) ) {
+				return null;
+			}
+			$at += $escaped ? 3 : 1;
+		}
+		$rest = (string) substr( $path, $at );
+		if ( '' !== $rest && '/' !== $rest[0] ) {
+			return null;
+		}
+		return substr( $script_name, 0, (int) strrpos( $script_name, '/' ) ) . ( '' === $rest ? '/' : $rest );
+	}
+
+	/**
+	 * One reading of a path.
+	 *
+	 * @param string $path   Path without its query string.
+	 * @param bool[] $choice Six choices: "#" ends the path, parameters are kept, "\" separates, dot segments are
+	 *                       resolved, encoded separators stay escapes, control characters stay escapes.
+	 * @return string
+	 */
+	private static function path_view( $path, array $choice ) {
+		list( $cut_fragment, $keep_parameters, $backslash_separates, $resolve_dots, $keep_separators, $keep_controls ) = $choice;
+		$text = self::decode_path( $cut_fragment ? substr( $path, 0, strcspn( $path, '#' ) ) : $path, $keep_separators, $keep_controls, false );
+		if ( $backslash_separates ) {
+			$text = str_replace( '\\', '/', $text );
+		}
 		$segments = array();
-		foreach ( explode( '/', $decoded ) as $seg ) {
-			if ( '' === $seg || '.' === $seg ) {
+		foreach ( explode( '/', $text ) as $seg ) {
+			if ( ! $keep_parameters ) {
+				$seg = (string) substr( $seg, 0, strcspn( $seg, ';' ) );
+			}
+			if ( '' === $seg || ( $resolve_dots && '.' === $seg ) ) {
 				continue;
 			}
-			if ( '..' === $seg ) {
+			if ( $resolve_dots && '..' === $seg ) {
 				array_pop( $segments );
 				continue;
 			}
@@ -146,29 +240,144 @@ final class Evaluator {
 	}
 
 	/**
-	 * Whether an already normalised path matches a rule pattern. "*" matches anything but "/", "**" matches
+	 * Percent-decodes and lower-cases ASCII letters. Stays an escape (lower-case hex): a byte sequence that is not
+	 * valid UTF-8, "%2F %5C %25" when $keep_separators, and "%2A" (a star is the wildcard only when written bare in a
+	 * pattern; in a path it is "%2a"). A control character becomes an escape, or is dropped.
+	 *
+	 * @param string $text            Text.
+	 * @param bool   $keep_separators Encoded separators stay escapes.
+	 * @param bool   $keep_controls   Control characters stay escapes.
+	 * @param bool   $is_pattern      The text is a rule pattern.
+	 * @return string
+	 */
+	private static function decode_path( $text, $keep_separators, $keep_controls, $is_pattern ) {
+		$out = preg_replace_callback(
+			'/(?:%[0-9A-Fa-f]{2})++|[\x00-\x1F\x7F]|\*/',
+			static function ( $m ) use ( $keep_separators, $keep_controls, $is_pattern ) {
+				if ( '*' === $m[0] ) {
+					return $is_pattern ? '*' : '%2a';
+				}
+				$bytes = '%' === $m[0][0] ? (string) hex2bin( str_replace( '%', '', $m[0] ) ) : $m[0];
+				$n     = strlen( $bytes );
+				$s     = '';
+				for ( $i = 0; $i < $n; $i++ ) {
+					$c = $bytes[ $i ];
+					$o = ord( $c );
+					if ( $o < 0x20 || 0x7F === $o ) {
+						$s .= $keep_controls ? '%' . bin2hex( $c ) : '';
+					} elseif ( $o < 0x80 ) {
+						$s .= '*' === $c || ( $keep_separators && ( '/' === $c || '\\' === $c || '%' === $c ) ) ? '%' . bin2hex( $c ) : $c;
+					} elseif ( 1 === preg_match( self::UTF8_SEQUENCE, $bytes, $u, 0, $i ) ) {
+						$s .= $u[0];
+						$i += strlen( $u[0] ) - 1;
+					} else {
+						$s .= '%' . bin2hex( $c );
+					}
+				}
+				return $s;
+			},
+			$text
+		);
+		return strtr( (string) $out, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz' );
+	}
+
+	/**
+	 * Whether a pattern names a file type ("/**.js", "/static/*.css"): its last segment is only wildcards and
+	 * extensions. As an exclusion it covers fetching such a file (GET, HEAD) and nothing else.
+	 *
+	 * @param mixed $pattern Pattern.
+	 * @return bool
+	 */
+	public static function is_file_type( $pattern ) {
+		$pattern = (string) $pattern;
+		$slash   = strrpos( $pattern, '/' );
+		return 1 === preg_match( '/\A\*+(?:\.[A-Za-z0-9]+)+\z/', false === $slash ? $pattern : (string) substr( $pattern, $slash + 1 ) );
+	}
+
+	/**
+	 * Whether one of the exclusions covers one reading.
+	 *
+	 * @param string[] $exclusions Patterns.
+	 * @param string[] $methods    Every method the request may be handled as.
+	 * @param string   $view       Reading.
+	 * @return bool
+	 */
+	public static function excluded( array $exclusions, array $methods, $view ) {
+		$reads = ! array_diff( $methods, array( 'GET', 'HEAD' ) );
+		foreach ( $exclusions as $x ) {
+			if ( ( $reads || ! self::is_file_type( $x ) ) && self::matches_pattern( $x, $view ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether the exclusions cover every reading of the path: only then is the request left alone.
+	 *
+	 * @param string[] $exclusions Patterns.
+	 * @param string[] $methods    Every method the request may be handled as.
+	 * @param array    $views      path_views().
+	 * @return bool
+	 */
+	public static function wholly_excluded( array $exclusions, array $methods, array $views ) {
+		if ( $views['truncated'] ) {
+			return false;
+		}
+		foreach ( $views['all'] as $view ) {
+			if ( ! self::excluded( $exclusions, $methods, $view ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Whether one reading of a path (path_views()) matches a rule pattern. "*" matches anything but "/", "**" matches
 	 * anything, and "/x/*" and "/x/**" cover "/x" itself too.
 	 *
 	 * @param mixed  $pattern         Pattern.
-	 * @param string $normalized_path Normalised path.
+	 * @param string $normalized_path Reading.
 	 * @return bool
 	 */
 	public static function matches_pattern( $pattern, $normalized_path ) {
-		$p = self::lower( is_scalar( $pattern ) ? (string) $pattern : '' );
+		// Compared the way a path is read: escapes decoded, ASCII letters lower-cased.
+		$p = self::decode_path( is_scalar( $pattern ) ? (string) $pattern : '', true, true, true );
 		if ( strlen( $p ) > 1 && '/' === substr( $p, -1 ) && '*/' !== substr( $p, -2 ) ) {
 			$p = rtrim( $p, '/' );
 		}
+		$n = strlen( $normalized_path );
 		if ( '/**' === substr( $p, -3 ) || '/*' === substr( $p, -2 ) ) {
-			$prefix = substr( $p, 0, (int) strrpos( $p, '/' ) );
+			$prefix = (string) substr( $p, 0, (int) strrpos( $p, '/' ) );
 			if ( '' === $prefix ) {
 				return true;
 			}
 			if ( false === strpos( $prefix, '*' ) ) {
 				return $normalized_path === $prefix || 0 === strpos( $normalized_path, $prefix . '/' );
 			}
-			return self::glob( $prefix, $normalized_path ) || self::glob_prefix( $prefix, $normalized_path );
+			// The prefix matches the path, or a leading run of its whole segments: one pass, read at each "/".
+			$row = self::glob_row( $prefix, $normalized_path );
+			$i   = strpos( $row, "\x01" );
+			while ( false !== $i ) {
+				if ( $i === $n || ( $i > 0 && '/' === $normalized_path[ $i ] ) ) {
+					return true;
+				}
+				$i = strpos( $row, "\x01", $i + 1 );
+			}
+			return false;
 		}
-		return self::glob( $p, $normalized_path );
+		// No wildcard: the pattern is the path. Otherwise the text before the first wildcard and after the last one must
+		// be there: most patterns are told apart here, without the full comparison.
+		$star = strpos( $p, '*' );
+		if ( false === $star ) {
+			return $p === $normalized_path;
+		}
+		$tail = (string) substr( $p, (int) strrpos( $p, '*' ) + 1 );
+		if ( $n < $star + strlen( $tail ) || 0 !== strncmp( $normalized_path, $p, $star )
+			|| ( '' !== $tail && substr( $normalized_path, -strlen( $tail ) ) !== $tail ) ) {
+			return false;
+		}
+		return "\x01" === self::glob_row( $p, $normalized_path )[ $n ];
 	}
 
 	/**
@@ -183,92 +392,70 @@ final class Evaluator {
 	}
 
 	/**
-	 * "*" matches anything but "/", "**" matches anything. Dynamic programming, no regex backtracking.
+	 * "*" matches anything but "/", "**" matches anything. No regex, so no backtracking.
+	 *
+	 * Byte j of the answer is "\x01" when the whole pattern matches the first j bytes. A row is one string, so a
+	 * character of the pattern costs one string operation instead of a loop over the path.
 	 *
 	 * @param string $pattern Pattern.
 	 * @param string $text    Text.
-	 * @return bool
-	 */
-	private static function glob( $pattern, $text ) {
-		$row = self::glob_row( $pattern, $text );
-		return $row[ strlen( $text ) ];
-	}
-
-	/**
-	 * The final row of the matcher: row[j] says whether the whole pattern matches the first j characters.
-	 *
-	 * @param string $pattern Pattern.
-	 * @param string $text    Text.
-	 * @return bool[]
-	 */
-	private static function glob_row( $pattern, $text ) {
-		$tokens = array();
-		$plen   = strlen( $pattern );
-		for ( $i = 0; $i < $plen; $i++ ) {
-			if ( '*' === $pattern[ $i ] ) {
-				if ( $i + 1 < $plen && '*' === $pattern[ $i + 1 ] ) {
-					$tokens[] = '**';
-					++$i;
-				} else {
-					$tokens[] = '*';
-				}
-			} else {
-				$tokens[] = $pattern[ $i ];
-			}
-		}
-		$n       = strlen( $text );
-		$prev    = array_fill( 0, $n + 1, false );
-		$prev[0] = true;
-		foreach ( $tokens as $t ) {
-			$cur = array_fill( 0, $n + 1, false );
-			if ( '**' === $t ) {
-				for ( $j = 0; $j <= $n; $j++ ) {
-					$cur[ $j ] = $prev[ $j ] || ( $j > 0 && $cur[ $j - 1 ] );
-				}
-			} elseif ( '*' === $t ) {
-				for ( $j = 0; $j <= $n; $j++ ) {
-					$cur[ $j ] = $prev[ $j ] || ( $j > 0 && '/' !== $text[ $j - 1 ] && $cur[ $j - 1 ] );
-				}
-			} else {
-				for ( $j = 1; $j <= $n; $j++ ) {
-					$cur[ $j ] = $prev[ $j - 1 ] && $text[ $j - 1 ] === $t;
-				}
-			}
-			$prev = $cur;
-		}
-		return $prev;
-	}
-
-	/**
-	 * Whether a prefix pattern matches the path up to one of its slashes (or the whole path).
-	 *
-	 * @param string $prefix Pattern prefix.
-	 * @param string $path   Normalised path.
-	 * @return bool
-	 */
-	private static function glob_prefix( $prefix, $path ) {
-		// One pass, read at every '/': linear in the path, never one matcher run per segment.
-		$row = self::glob_row( $prefix, $path );
-		$len = strlen( $path );
-		for ( $i = 1; $i < $len; $i++ ) {
-			if ( '/' === $path[ $i ] && $row[ $i ] ) {
-				return true;
-			}
-		}
-		return $row[ $len ];
-	}
-
-	/**
-	 * Lower-case like JavaScript's toLowerCase() for valid UTF-8; ASCII-only otherwise.
-	 *
-	 * @param string $s Text.
 	 * @return string
 	 */
-	private static function lower( $s ) {
-		if ( function_exists( 'mb_strtolower' ) && 1 === preg_match( '/[\x80-\xFF]/', $s ) && self::valid_utf8( $s ) ) {
-			return mb_strtolower( $s, 'UTF-8' );
+	private static function glob_row( $pattern, $text ) {
+		$n     = strlen( $text );
+		$none  = str_repeat( "\x00", $n + 1 );
+		$row   = "\x01" . substr( $none, 1 );
+		$masks = array();
+		$plen  = strlen( $pattern );
+		for ( $i = 0; $i < $plen; $i++ ) {
+			$c = $pattern[ $i ];
+			if ( '*' !== $c ) {
+				if ( ! isset( $masks[ $c ] ) ) {
+					$masks[ $c ] = self::mask( $c, $text );
+				}
+				$row = "\x00" . ( substr( $row, 0, $n ) & $masks[ $c ] );
+			} elseif ( $i + 1 < $plen && '*' === $pattern[ $i + 1 ] ) {
+				++$i;
+				$first = (int) strpos( $row, "\x01" );
+				$row   = substr( $none, 0, $first ) . str_repeat( "\x01", $n + 1 - $first );
+			} else {
+				// From each match up to the next slash.
+				$next = '';
+				$at   = 0;
+				while ( $at <= $n ) {
+					$from = strpos( $row, "\x01", $at );
+					if ( false === $from ) {
+						break;
+					}
+					$to    = strpos( $text, '/', $from );
+					$to    = false === $to ? $n : $to;
+					$next .= str_repeat( "\x00", $from - $at ) . str_repeat( "\x01", $to - $from + 1 );
+					$at    = $to + 1;
+				}
+				$row = $next . str_repeat( "\x00", $n + 1 - $at );
+			}
+			if ( false === strpos( $row, "\x01" ) ) {
+				return $none;
+			}
 		}
-		return strtolower( $s );
+		return $row;
+	}
+
+	/**
+	 * "\x01" where the text has the character, "\x00" elsewhere.
+	 *
+	 * @param string $c    One byte.
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private static function mask( $c, $text ) {
+		static $bytes = null;
+		if ( null === $bytes ) {
+			$bytes = implode( '', array_map( 'chr', range( 0, 255 ) ) );
+		}
+		$to              = str_repeat( "\x00", 256 );
+		$to[ ord( $c ) ] = "\x01";
+		return strtr( $text, $bytes, $to );
 	}
 
 	/**
@@ -414,36 +601,59 @@ final class Evaluator {
 	}
 
 	/**
-	 * The rule that covers a request, or null: lowest priority, then most specific pattern, then the older rule.
+	 * The request's methods, upper-case, the real one first.
+	 *
+	 * @param mixed $method HTTP method.
+	 * @param array $others Methods an override asks for.
+	 * @return string[]
+	 */
+	public static function methods( $method, array $others = array() ) {
+		$list = array( strtoupper( is_string( $method ) && '' !== $method ? $method : 'GET' ) );
+		foreach ( self::strings( $others ) as $o ) {
+			$o = strtoupper( $o );
+			if ( '' !== $o && ! in_array( $o, $list, true ) ) {
+				$list[] = $o;
+			}
+		}
+		return $list;
+	}
+
+	/**
+	 * Whether the rule's method list is empty or names one of the request's methods.
+	 *
+	 * @param array    $rule    Rule.
+	 * @param string[] $methods Methods.
+	 * @return bool
+	 */
+	private static function covers( array $rule, array $methods ) {
+		$listed = self::strings( isset( $rule['methods'] ) ? $rule['methods'] : array() );
+		foreach ( $listed as $x ) {
+			$x = strtoupper( $x );
+			// A rule for GET also covers HEAD (the same page without its body).
+			if ( in_array( $x, $methods, true ) || ( 'GET' === $x && in_array( 'HEAD', $methods, true ) ) ) {
+				return true;
+			}
+		}
+		return ! $listed;
+	}
+
+	/**
+	 * The rule that covers one reading of a path (path_views()), or null: lowest priority, then most specific pattern,
+	 * then the older rule.
 	 *
 	 * @param array  $policy          Policy.
-	 * @param mixed  $method          HTTP method.
-	 * @param string $normalized_path Normalised path.
+	 * @param mixed  $method          HTTP method, or the list of methods the request may be handled as (methods()).
+	 * @param string $normalized_path Reading.
 	 * @return array|null
 	 */
 	public static function select_rule( array $policy, $method, $normalized_path ) {
+		$methods   = is_array( $method ) ? $method : self::methods( $method );
 		$best      = null;
 		$best_spec = -1;
-		$m         = strtoupper( is_string( $method ) && '' !== $method ? $method : 'GET' );
 		$rules     = isset( $policy['rules'] ) && is_array( $policy['rules'] ) ? $policy['rules'] : array();
 		foreach ( $rules as $rule ) {
-			if ( ! is_array( $rule ) || ! self::is_active( $rule ) ) {
+			if ( ! is_array( $rule ) || ! self::is_active( $rule ) || ! self::covers( $rule, $methods ) ) {
 				continue;
-			}
-			$methods = self::strings( isset( $rule['methods'] ) ? $rule['methods'] : array() );
-			if ( $methods ) {
-				$hit = false;
-				foreach ( $methods as $x ) {
-					$x = strtoupper( $x );
-					// A rule for GET also covers HEAD (the same page without its body).
-					if ( $x === $m || ( 'HEAD' === $m && 'GET' === $x ) ) {
-						$hit = true;
-						break;
-					}
-				}
-				if ( ! $hit ) {
-					continue;
-				}
 			}
 			$patterns = self::strings( isset( $rule['patterns'] ) ? $rule['patterns'] : array() );
 			if ( isset( $rule['scope'] ) && 'website' === $rule['scope'] && ! $patterns ) {
@@ -458,10 +668,8 @@ final class Evaluator {
 			if ( $spec < 0 ) {
 				continue;
 			}
-			foreach ( self::strings( isset( $rule['exclusions'] ) ? $rule['exclusions'] : array() ) as $x ) {
-				if ( self::matches_pattern( $x, $normalized_path ) ) {
-					continue 2;
-				}
+			if ( self::excluded( self::strings( isset( $rule['exclusions'] ) ? $rule['exclusions'] : array() ), $methods, $normalized_path ) ) {
+				continue;
 			}
 			$priority      = (float) self::num( $rule, 'priority', 100 );
 			$best_priority = null === $best ? 0.0 : (float) self::num( $best, 'priority', 100 );
@@ -514,29 +722,114 @@ final class Evaluator {
 	}
 
 	/**
-	 * Decides one request.
+	 * What each reading of the path comes under, in order: a rule (each rule once), or null with the reason. A path too
+	 * long to read comes under every rule that covers its methods.
+	 *
+	 * @param array    $policy  Policy.
+	 * @param string[] $methods Methods.
+	 * @param array    $views   path_views().
+	 * @return array[] Pairs of rule (or null) and reason.
+	 */
+	private static function readings( array $policy, array $methods, array $views ) {
+		$out = array();
+		if ( $views['truncated'] ) {
+			foreach ( isset( $policy['rules'] ) && is_array( $policy['rules'] ) ? $policy['rules'] : array() as $rule ) {
+				if ( is_array( $rule ) && self::is_active( $rule ) && self::covers( $rule, $methods ) ) {
+					$out[] = array( $rule, '' );
+				}
+			}
+			return $out ? $out : array( array( null, 'no_rule' ) );
+		}
+		$exclusions = self::strings( isset( $policy['exclusions'] ) ? $policy['exclusions'] : array() );
+		foreach ( $views['all'] as $view ) {
+			$rule = null;
+			if ( self::excluded( $exclusions, $methods, $view ) ) {
+				$reason = 'excluded';
+			} else {
+				$rule   = self::select_rule( $policy, $methods, $view );
+				$reason = null === $rule ? 'no_rule' : '';
+			}
+			if ( ! in_array( array( $rule, $reason ), $out, true ) ) {
+				$out[] = array( $rule, $reason );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The rules evaluate() would judge the request by (none while protection is off).
+	 *
+	 * @param array    $policy  Policy.
+	 * @param string[] $methods Methods.
+	 * @param array    $views   path_views().
+	 * @return array[]
+	 */
+	public static function applicable_rules( array $policy, array $methods, array $views ) {
+		return empty( $policy['enabled'] ) ? array() : array_values( array_filter( array_column( self::readings( $policy, $methods, $views ), 0 ) ) );
+	}
+
+	/**
+	 * How strict a verdict is: the higher one wins between two readings of the same path.
+	 *
+	 * @param array $d Decision.
+	 * @return int
+	 */
+	private static function severity( array $d ) {
+		if ( 'allow' !== $d['action'] ) {
+			return 'challenge' === $d['action'] ? 4 : 5;
+		}
+		if ( 'would_block' === $d['outcome'] ) {
+			return 3;
+		}
+		if ( 'would_challenge' === $d['outcome'] ) {
+			return 2;
+		}
+		return null !== $d['rule'] ? 1 : 0;
+	}
+
+	/**
+	 * Decides one request. Every reading of the path (path_views()) is judged on its own and the strictest verdict is
+	 * the answer.
 	 *
 	 * @param array       $policy                    Policy.
-	 * @param array       $request                   method, path, userAgent, clientIp, token, sessionId, automationSecret.
+	 * @param array       $request                   method, path, userAgent, clientIp, token, sessionId, automationSecret, otherPaths, otherMethods.
 	 * @param int         $now                       Unix time (seconds).
 	 * @param bool        $verification_available    Whether ZipLogger was reached recently.
 	 * @param string|null $verified_crawler_category Category of a crawler verified by DNS, or null.
 	 * @return array Decision.
 	 */
 	public static function evaluate( array $policy, array $request, $now, $verification_available = true, $verified_crawler_category = null ) {
-		$path = self::normalize_path( isset( $request['path'] ) ? $request['path'] : '/' );
+		$views = self::path_views( array_merge( array( isset( $request['path'] ) ? $request['path'] : '/' ), self::strings( isset( $request['otherPaths'] ) ? $request['otherPaths'] : array() ) ) );
+		$path  = $views['all'][0];
 		if ( empty( $policy['enabled'] ) ) {
 			return self::allow( $path, null, 'protection_off' );
 		}
-		foreach ( self::strings( isset( $policy['exclusions'] ) ? $policy['exclusions'] : array() ) as $x ) {
-			if ( self::matches_pattern( $x, $path ) ) {
-				return self::allow( $path, null, 'excluded' );
+		$methods   = self::methods( isset( $request['method'] ) ? $request['method'] : 'GET', isset( $request['otherMethods'] ) && is_array( $request['otherMethods'] ) ? $request['otherMethods'] : array() );
+		$strictest = null;
+		foreach ( self::readings( $policy, $methods, $views ) as $reading ) {
+			$d = null === $reading[0]
+				? self::allow( $path, null, $reading[1] )
+				: self::judge( $policy, $request, $reading[0], $path, $now, $verification_available, $verified_crawler_category );
+			if ( null === $strictest || self::severity( $d ) > self::severity( $strictest ) ) {
+				$strictest = $d;
 			}
 		}
-		$rule = self::select_rule( $policy, isset( $request['method'] ) ? $request['method'] : 'GET', $path );
-		if ( null === $rule ) {
-			return self::allow( $path, null, 'no_rule' );
-		}
+		return $strictest;
+	}
+
+	/**
+	 * The verdict of one rule on the request.
+	 *
+	 * @param array       $policy                    Policy.
+	 * @param array       $request                   Request.
+	 * @param array       $rule                      Rule.
+	 * @param string      $path                      Canonical reading of the path.
+	 * @param int         $now                       Unix time (seconds).
+	 * @param bool        $verification_available    Whether ZipLogger was reached recently.
+	 * @param string|null $verified_crawler_category Category of a crawler verified by DNS, or null.
+	 * @return array Decision.
+	 */
+	private static function judge( array $policy, array $request, array $rule, $path, $now, $verification_available, $verified_crawler_category ) {
 		if ( self::is_trusted_automation( $policy, $request ) ) {
 			return self::allow( $path, $rule, 'trusted_automation' );
 		}

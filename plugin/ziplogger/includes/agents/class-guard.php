@@ -60,6 +60,7 @@ final class Guard {
 	public static function register() {
 		add_action( 'init', array( __CLASS__, 'on_init' ), 2 );
 		add_filter( 'rest_pre_dispatch', array( __CLASS__, 'on_rest' ), 5, 3 );
+		add_action( 'parse_request', array( __CLASS__, 'on_parse_request' ), 9 );
 		add_action( 'admin_init', array( __CLASS__, 'on_admin_init' ) );
 	}
 
@@ -109,11 +110,14 @@ final class Guard {
 			if ( null === $ctx ) {
 				return;
 			}
+			if ( $ctx['rest'] && '' !== self::surface( array_merge( $ctx, array( 'rest' => false ) ) ) ) {
+				// A REST address that also carries a form ("/wp-json?add-to-cart=1"): the form is handled on its own.
+				$ctx['rest'] = false;
+				$ctx['kind'] = self::kind( $ctx );
+			}
 			if ( $ctx['rest'] ) {
 				// Decided in rest_pre_dispatch, after REST authentication (application passwords, nonces).
-				if ( self::token_return( $ctx ) ) {
-					return;
-				}
+				self::token_return( $ctx );
 				return;
 			}
 			$response = self::handle( $ctx );
@@ -122,6 +126,20 @@ final class Guard {
 			}
 		} catch ( \Throwable $e ) {
 			self::failed( $e );
+		}
+	}
+
+	/**
+	 * WordPress is about to answer with the REST API (its own handler runs at priority 10). Such a request is always
+	 * decided as a REST request, also when its address did not look like one at init (rest_route in a POST body, an
+	 * unusual spelling of /wp-json/).
+	 *
+	 * @param \WP $wp WordPress environment.
+	 * @return void
+	 */
+	public static function on_parse_request( $wp ) {
+		if ( is_object( $wp ) && ! empty( $wp->query_vars['rest_route'] ) ) {
+			self::$done = false;
 		}
 	}
 
@@ -142,10 +160,12 @@ final class Guard {
 			if ( null === $ctx ) {
 				return $result;
 			}
-			$ctx['rest']   = true;
-			$ctx['method'] = is_object( $request ) && method_exists( $request, 'get_method' ) ? strtoupper( (string) $request->get_method() ) : $ctx['method'];
-			$ctx['kind']   = 'api';
-			$response      = self::handle( $ctx );
+			$ctx['rest'] = true;
+			// WordPress lets _method and X-HTTP-Method-Override change the method: rules for either one apply.
+			$ctx['otherMethods'][] = $ctx['method'];
+			$ctx['method']         = is_object( $request ) && method_exists( $request, 'get_method' ) ? strtoupper( (string) $request->get_method() ) : $ctx['method'];
+			$ctx['kind']           = 'api';
+			$response              = self::handle( $ctx );
 			if ( null === $response ) {
 				return $result;
 			}
@@ -185,11 +205,11 @@ final class Guard {
 			}
 		}
 
-		$path = Evaluator::normalize_path( $ctx['path'] );
-		foreach ( array_merge( self::ALWAYS_ALLOW, Agents::exclusions( $settings ) ) as $pattern ) {
-			if ( Evaluator::matches_pattern( $pattern, $path ) ) {
-				return null;
-			}
+		$others  = isset( $ctx['otherPaths'] ) ? $ctx['otherPaths'] : array();
+		$views   = Evaluator::path_views( array_merge( array( $ctx['path'] ), $others ) );
+		$methods = Evaluator::methods( $ctx['method'], isset( $ctx['otherMethods'] ) ? $ctx['otherMethods'] : array() );
+		if ( Evaluator::wholly_excluded( array_merge( self::ALWAYS_ALLOW, Agents::exclusions( $settings ) ), $methods, $views ) ) {
+			return null;
 		}
 		// Administrators are never challenged (no lock-out), and signed-in users are exempt unless the setting says otherwise.
 		if ( $ctx['user'] && ( $ctx['admin'] || ! empty( $settings['exempt_signed_in'] ) ) ) {
@@ -216,14 +236,9 @@ final class Guard {
 		if ( empty( $effective['enabled'] ) ) {
 			return null;
 		}
-		// The policy's own exclusions: decided here too, so an excluded path never causes a DNS lookup.
-		foreach ( Evaluator::strings( isset( $effective['exclusions'] ) ? $effective['exclusions'] : array() ) as $pattern ) {
-			if ( Evaluator::matches_pattern( $pattern, $path ) ) {
-				return null;
-			}
-		}
-		$rule = Evaluator::select_rule( $effective, $ctx['method'], $path );
-		if ( null === $rule ) {
+		// No rule (or an excluded path) ends here, so it never causes a DNS lookup.
+		$rules = Evaluator::applicable_rules( $effective, $methods, $views );
+		if ( ! $rules ) {
 			return null;
 		}
 
@@ -250,13 +265,20 @@ final class Guard {
 			'token'            => '' !== $token ? $token : null,
 			'sessionId'        => $session_id,
 			'automationSecret' => self::header( 'X-ZipLogger-Automation' ),
+			'otherPaths'       => $others,
+			'otherMethods'     => $methods,
 		);
 
 		$crawler = null;
 		$claimed = Evaluator::identify_bot( $ctx['userAgent'] );
-		// Reverse and forward DNS only for a crawler claim the selected (active) rule would let through.
-		if ( null !== $claimed && $claimed['verifyDomains'] && Evaluator::is_active( $rule ) && in_array( $claimed['category'], Evaluator::strings( isset( $rule['allowCategories'] ) ? $rule['allowCategories'] : array() ), true ) ) {
-			$crawler = Crawler_Verifier::verify( $ctx['userAgent'], $ctx['clientIp'] );
+		// Reverse and forward DNS only for a crawler claim a rule in force would let through.
+		if ( null !== $claimed && $claimed['verifyDomains'] ) {
+			foreach ( $rules as $rule ) {
+				if ( in_array( $claimed['category'], Evaluator::strings( isset( $rule['allowCategories'] ) ? $rule['allowCategories'] : array() ), true ) ) {
+					$crawler = Crawler_Verifier::verify( $ctx['userAgent'], $ctx['clientIp'] );
+					break;
+				}
+			}
 		}
 
 		$now        = Clock::time();
@@ -346,6 +368,25 @@ final class Guard {
 	 * @return bool
 	 */
 	public static function is_surface( array $ctx ) {
+		$surface = self::surface( $ctx );
+		/**
+		 * Whether the local Agent Detection rule covers this request. Return true to protect a custom login or
+		 * form endpoint, false to leave one alone.
+		 *
+		 * @param bool   $protected Whether it is protected.
+		 * @param string $surface   rest, ajax, wc_ajax, login, comment, add_to_cart, woocommerce_form or ''.
+		 * @param array  $ctx       method, path, script, ajax, rest, wcAjax.
+		 */
+		return (bool) apply_filters( 'ziplogger_agents_protect_request', '' !== $surface, $surface, $ctx );
+	}
+
+	/**
+	 * Which protected WordPress surface the request is on.
+	 *
+	 * @param array $ctx Context.
+	 * @return string rest, ajax, wc_ajax, login, comment, add_to_cart, woocommerce_form or ''.
+	 */
+	private static function surface( array $ctx ) {
 		$method  = $ctx['method'];
 		$surface = '';
 		// phpcs:disable WordPress.Security.NonceVerification -- only the presence of a field is read, to recognise the form; nothing is processed.
@@ -377,15 +418,7 @@ final class Guard {
 			}
 		}
 		// phpcs:enable WordPress.Security.NonceVerification
-		/**
-		 * Whether the local Agent Detection rule covers this request. Return true to protect a custom login or
-		 * form endpoint, false to leave one alone.
-		 *
-		 * @param bool   $protected Whether it is protected.
-		 * @param string $surface   rest, ajax, wc_ajax, login, comment, add_to_cart, woocommerce_form or ''.
-		 * @param array  $ctx       method, path, script, ajax, rest, wcAjax.
-		 */
-		return (bool) apply_filters( 'ziplogger_agents_protect_request', '' !== $surface, $surface, $ctx );
+		return $surface;
 	}
 
 	/**
@@ -625,45 +658,91 @@ final class Guard {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- recognising WooCommerce's AJAX endpoint; nothing is processed.
 		$wc_ajax = isset( $_GET['wc-ajax'] ) && is_string( $_GET['wc-ajax'] ) ? sanitize_key( wp_unslash( $_GET['wc-ajax'] ) ) : '';
 		$method  = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
-		$rest    = self::is_rest_path( $path );
+		$rest    = self::is_rest_path( $path, $script );
 		$user    = is_user_logged_in();
 
-		if ( $rest ) {
-			$kind = 'api';
-		} elseif ( $ajax ) {
-			$kind = 'api';
-		} elseif ( '' !== $wc_ajax ) {
-			$kind = 'checkout' === $wc_ajax ? 'wc_ajax' : 'api';
-		} else {
-			$kind = 'page';
-		}
 		$accept = strtolower( self::header( 'Accept' ) );
-		return array(
-			'method'    => '' !== $method ? $method : 'GET',
-			'uri'       => $uri,
-			'path'      => $path,
-			'script'    => $script,
-			'ajax'      => $ajax,
-			'rest'      => $rest,
-			'wcAjax'    => $wc_ajax,
-			'kind'      => $kind,
-			'wantsHtml' => false !== strpos( $accept, 'text/html' ) || 'navigate' === strtolower( self::header( 'Sec-Fetch-Mode' ) ),
-			'userAgent' => self::header( 'User-Agent' ),
-			'clientIp'  => self::client_ip(),
-			'user'      => $user,
-			'admin'     => $user && current_user_can( 'manage_options' ),
+		$method = '' !== $method ? $method : 'GET';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared, never printed.
+		$below       = Evaluator::below_index( $uri, isset( $_SERVER['SCRIPT_NAME'] ) ? wp_unslash( $_SERVER['SCRIPT_NAME'] ) : null );
+		$ctx         = array(
+			'method'       => $method,
+			'otherMethods' => self::overridden_methods( $method ),
+			'uri'          => $uri,
+			'path'         => $path,
+			'otherPaths'   => null === $below ? array() : array( $below ),
+			'script'       => $script,
+			'ajax'         => $ajax,
+			'rest'         => $rest,
+			'wcAjax'       => $wc_ajax,
+			'wantsHtml'    => false !== strpos( $accept, 'text/html' ) || 'navigate' === strtolower( self::header( 'Sec-Fetch-Mode' ) ),
+			'userAgent'    => self::header( 'User-Agent' ),
+			'clientIp'     => self::client_ip(),
+			'user'         => $user,
+			'admin'        => $user && current_user_can( 'manage_options' ),
 		);
+		$ctx['kind'] = self::kind( $ctx );
+		return $ctx;
 	}
 
 	/**
-	 * Whether a path is under the REST API prefix (or uses ?rest_route=).
+	 * How a refusal has to be answered: 'api' (JSON), 'wc_ajax' (WooCommerce checkout) or 'page'.
 	 *
-	 * @param string $path Request path.
+	 * @param array $ctx Context.
+	 * @return string
+	 */
+	private static function kind( array $ctx ) {
+		if ( $ctx['rest'] || $ctx['ajax'] ) {
+			return 'api';
+		}
+		if ( '' !== $ctx['wcAjax'] ) {
+			return 'checkout' === $ctx['wcAjax'] ? 'wc_ajax' : 'api';
+		}
+		return 'page';
+	}
+
+	/**
+	 * The methods a POST asks to be handled as (the X-HTTP-Method-Override header, a _method field), so a rule for PUT
+	 * or DELETE covers it as well.
+	 *
+	 * @param string $method The request's own method.
+	 * @return string[]
+	 */
+	private static function overridden_methods( $method ) {
+		if ( 'POST' !== $method ) {
+			return array();
+		}
+		$values = array();
+		foreach ( array( 'X-HTTP-Method-Override', 'X-HTTP-Method', 'X-Method-Override' ) as $name ) {
+			$values = array_merge( $values, explode( ',', self::header( $name ) ) );
+		}
+		// phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared with method names, never printed or stored.
+		foreach ( array( $_GET, $_POST ) as $fields ) {
+			if ( isset( $fields['_method'] ) && is_string( $fields['_method'] ) ) {
+				$values[] = wp_unslash( $fields['_method'] );
+			}
+		}
+		// phpcs:enable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$out = array();
+		foreach ( $values as $value ) {
+			if ( 1 === preg_match( '/\A[A-Za-z]{1,16}\z/', trim( $value ) ) ) {
+				$out[] = strtoupper( trim( $value ) );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether a path is under the REST API prefix (or uses ?rest_route=, which only the front page script answers:
+	 * "/wp-login.php?rest_route=/" is still a sign-in).
+	 *
+	 * @param string $path   Request path.
+	 * @param string $script WordPress script ($pagenow).
 	 * @return bool
 	 */
-	private static function is_rest_path( $path ) {
+	private static function is_rest_path( $path, $script ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- recognising a REST request; nothing is processed.
-		if ( isset( $_GET['rest_route'] ) ) {
+		if ( 'index.php' === $script && ! empty( $_GET['rest_route'] ) ) {
 			return true;
 		}
 		if ( ! function_exists( 'rest_get_url_prefix' ) ) {

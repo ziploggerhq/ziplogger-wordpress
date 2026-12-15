@@ -241,7 +241,7 @@ final class Policy_Client {
 		}
 		$status = (int) wp_remote_retrieve_response_code( $response );
 		if ( 304 === $status && null !== $current ) {
-			$this->success( false );
+			$this->success( false, $now );
 			return self::result( true, 304, false, 'unchanged' );
 		}
 		if ( $status < 200 || $status >= 300 ) {
@@ -257,7 +257,7 @@ final class Policy_Client {
 			update_option( Agents::OPTION_POLICY, $policy, false );
 		}
 		self::$policy = $policy;
-		$this->success( true );
+		$this->success( true, $now );
 		$this->refresh_observation( $policy, max( 1, (int) $timeout ) );
 		return self::result( true, $status, true, 'updated' );
 	}
@@ -351,10 +351,10 @@ final class Policy_Client {
 	 * Record a successful contact.
 	 *
 	 * @param bool $fetched A new policy was stored.
+	 * @param int  $now     When the policy was asked for: freshness counts from the question, not from the answer.
 	 * @return void
 	 */
-	private function success( $fetched ) {
-		$now    = Clock::time();
+	private function success( $fetched, $now ) {
 		$values = array(
 			'lastSuccess' => $now,
 			'lastError'   => '',

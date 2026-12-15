@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A user agent is a label anyone can type. "Googlebot" is believed only when the address resolves to a host
  * under Google's published domains and that host resolves back to the same address. The answer is cached
- * (12 hours when verified, 30 minutes when not), and the lookup runs only when the rule in force would let
+ * (12 hours when verified, 30 minutes when not, 1 minute when DNS gave no answer), and the lookup runs only when the rule in force would let
  * that crawler's category through, so ordinary visitors never cause a DNS query.
  */
 final class Crawler_Verifier {
@@ -55,14 +55,18 @@ final class Crawler_Verifier {
 			return is_string( $hit['c'] ) ? $hit['c'] : null;
 		}
 		$category = null;
+		$answered = false;
 		try {
 			$plain = inet_ntop( $addr );
 			$host  = self::reverse( (string) $plain );
 			$host  = is_string( $host ) ? strtolower( rtrim( $host, '.' ) ) : '';
 			if ( '' !== $host && $host !== $plain ) {
+				$answered = true;
 				foreach ( $bot['verifyDomains'] as $domain ) {
 					if ( $host === $domain || substr( $host, -strlen( '.' . $domain ) ) === '.' . $domain ) {
-						foreach ( self::forward( $host ) as $a ) {
+						$addresses = self::forward( $host );
+						$answered  = (bool) $addresses;
+						foreach ( $addresses as $a ) {
 							$back = Evaluator::to_v4_if_mapped( Evaluator::parse_ip( $a ) );
 							if ( null !== $back && $back === $addr ) {
 								$category = $bot['category'];
@@ -75,8 +79,10 @@ final class Crawler_Verifier {
 			}
 		} catch ( \Throwable $e ) {
 			$category = null;
+			$answered = false;
 		}
-		set_transient( $cache_key, array( 'c' => $category ), null !== $category ? 12 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS );
+		$unverified = $answered ? 30 * MINUTE_IN_SECONDS : MINUTE_IN_SECONDS;
+		set_transient( $cache_key, array( 'c' => $category ), null !== $category ? 12 * HOUR_IN_SECONDS : $unverified );
 		return $category;
 	}
 

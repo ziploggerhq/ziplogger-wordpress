@@ -21,14 +21,14 @@ The plugin adds one local rule, **WordPress forms and APIs**, for these requests
 * `admin-ajax.php` for visitors who are not signed in (except the plugin's own `ziplogger_context` request);
 * REST API writes (`POST`, `PUT`, `PATCH`, `DELETE`).
 
-Plain page views (`GET` and `HEAD` of a page) are **never** covered by the local rule. Rules you create in ZipLogger (Bot Protection, Rules) are applied as well, by path, and can cover pages too. When both apply, the local rule wins, because it is the most specific statement about this site.
+Plain page views (`GET` and `HEAD` of a page) are **never** covered by the local rule. Rules you create in ZipLogger (Bot Protection, Rules) are applied as well, by path, and can cover pages too. When both apply, the rule from ZipLogger wins.
 
 Not covered: WP-CLI, WP-Cron, XML-RPC, the WordPress admin (except AJAX), `favicon.ico` and `robots.txt`.
 
 ## Who is never checked
 
 * **Signed-in users**, by default ("Never check signed-in users"). **Administrators are never checked**, whatever that switch says, so you cannot lock yourself out.
-* **Paths you exclude** ("Never check these paths", one per line, `*` matches within one path segment and `**` anything, for example `/webhooks/**`). Excluded paths are also never observed by the browser detector. Exclusions set in ZipLogger apply too. An excluded path is never checked, and no DNS lookup is made for it.
+* **Paths you exclude** ("Never check these paths", one per line, `*` matches within one path segment and `**` anything, for example `/webhooks/**`). Excluded paths are also never observed by the browser detector. Exclusions set in ZipLogger apply too. An excluded path is never checked, and no DNS lookup is made for it. An address that can be read in more than one way (`/webhooks/..%2Fcheckout`) is excluded only when every reading is. An exclusion for a file type (`/**.js`) covers `GET` and `HEAD` only.
 * **Search engines, link previews and uptime monitors.** Neither category switch ever blocks them. Their identity is confirmed by reverse and forward DNS (Googlebot must resolve to `googlebot.com` or `google.com`, for example) before they are let through. The lookup is cached for 12 hours. Turn it off with `add_filter( 'ziplogger_agents_verify_crawlers', '__return_false' );`, and a claimed crawler is then treated like any other client.
 * **Trusted automation** declared in ZipLogger (an allowlisted user agent from an allowlisted network), exactly as the ZipLogger middlewares for Node.js and .NET do it.
 

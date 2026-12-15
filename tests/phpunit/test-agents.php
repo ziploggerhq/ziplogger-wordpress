@@ -449,6 +449,94 @@ class Test_Agents extends ZL_TestCase {
 		$this->assertNull( Guard::on_rest( null, rest_get_server(), new WP_REST_Request( 'GET', '/wp/v2/posts' ) ) );
 	}
 
+	public function test_a_rest_route_parameter_does_not_hide_a_form() {
+		$this->protect();
+		$this->install_policy();
+		$this->post_to( 'wp-login.php', '/wp-login.php?rest_route=/', array( 'log' => 'u' ) );
+		$_GET = array( 'rest_route' => '/' );
+		Guard::on_init();
+		$this->assertSame( 303, $this->sent[0]['status'], 'sign-in' );
+
+		$this->sent = array();
+		Guard::reset();
+		$GLOBALS['pagenow']        = 'index.php';
+		$_SERVER['REQUEST_METHOD'] = 'GET';
+		$_SERVER['REQUEST_URI']    = '/wp-json?add-to-cart=12';
+		$_GET                      = array( 'add-to-cart' => '12' );
+		$_POST                     = array();
+		$_REQUEST                  = $_GET;
+		Guard::on_init();
+		$this->assertSame( 302, $this->sent[0]['status'], 'add to cart' );
+	}
+
+	public function test_a_rest_request_that_did_not_look_like_one_at_init_is_decided_as_rest() {
+		$this->protect();
+		$this->install_policy();
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$_SERVER['REQUEST_URI']    = '/%77p-json/wp/v2/comments';
+		Guard::on_init();
+		$this->assertSame( array(), $this->sent, 'nothing to protect on the page itself' );
+		$wp             = new WP();
+		$wp->query_vars = array( 'rest_route' => '/wp/v2/comments' );
+		Guard::on_parse_request( $wp );
+		$result = Guard::on_rest( null, rest_get_server(), new WP_REST_Request( 'POST', '/wp/v2/comments' ) );
+		$this->assertInstanceOf( WP_REST_Response::class, $result );
+		$this->assertSame( 401, $result->get_status() );
+		$this->assertNull( Guard::on_rest( null, rest_get_server(), new WP_REST_Request( 'POST', '/wp/v2/comments' ) ), 'a nested dispatch is not decided again' );
+	}
+
+	public function test_another_spelling_of_a_path_does_not_get_around_a_rule() {
+		$this->protect( array( 'exclude_paths' => "/hooks/**\n/**.js" ) );
+		$this->install_policy( array( 'rules' => array( $this->path_rule( '/checkout/**' ) ) ) );
+		$_SERVER['HTTP_ACCEPT'] = 'application/json';
+		$_SERVER['SCRIPT_NAME'] = '/index.php';
+		foreach ( array( '/checkout/pay', '/checkout%2Fpay', '/hooks/..%2Fcheckout/pay', '/hooks/../checkout/pay', '/checkout;x=1/pay', '/index.php/checkout/pay', 'http://example.org/checkout/pay', '/hooks/' . str_repeat( 'a', 2100 ) ) as $uri ) {
+			$_SERVER['REQUEST_URI'] = $uri;
+			$r                      = $this->decide();
+			$this->assertNotNull( $r, $uri );
+			$this->assertSame( 401, $r['status'], $uri );
+		}
+		$_SERVER['REQUEST_URI'] = '/hooks/stripe';
+		$this->assertNull( $this->decide(), 'an excluded path stays excluded' );
+		$_SERVER['REQUEST_URI'] = '/checkout/app.js';
+		$this->assertNull( $this->decide(), 'a script file is excluded' );
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$this->assertSame( 401, $this->decide()['status'], 'a POST is not a file download' );
+	}
+
+	public function test_a_method_override_is_judged_as_the_method_it_asks_for() {
+		$this->protect();
+		$this->install_policy( array( 'rules' => array( $this->path_rule( '/orders/**', array( 'DELETE' ) ) ) ) );
+		$_SERVER['HTTP_ACCEPT']    = 'application/json';
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$_SERVER['REQUEST_URI']    = '/orders/1';
+		$this->assertNull( $this->decide() );
+		$_POST = array( '_method' => 'delete' );
+		$this->assertSame( 401, $this->decide()['status'] );
+		$_POST                                     = array();
+		$_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] = 'DELETE';
+		$this->assertSame( 401, $this->decide()['status'] );
+		unset( $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] );
+	}
+
+	private function path_rule( $pattern, array $methods = array() ) {
+		return array(
+			'id'              => 'zbr_path',
+			'scope'           => 'page',
+			'patterns'        => array( $pattern ),
+			'exclusions'      => array(),
+			'methods'         => $methods,
+			'mode'            => 'enforce',
+			'humanThreshold'  => 0.85,
+			'botThreshold'    => 0.85,
+			'unknownPolicy'   => 'challenge',
+			'failMode'        => 'open',
+			'allowCategories' => array(),
+			'priority'        => 1,
+			'order'           => 0,
+		);
+	}
+
 	public function test_rest_requests_are_left_to_rest_pre_dispatch_at_init() {
 		$this->protect();
 		$this->install_policy();
@@ -592,6 +680,41 @@ class Test_Agents extends ZL_TestCase {
 			},
 		);
 		$this->assertSame( 303, $this->decide()['status'], 'A cloud VM calling itself Googlebot is not Googlebot.' );
+	}
+
+	public function test_a_sampled_path_never_ends_inside_a_character() {
+		$this->protect();
+		$this->install_policy( array( 'rules' => array( $this->path_rule( '/**' ) ) ) );
+		foreach ( array( 0, 1, 2 ) as $pad ) {
+			$_SERVER['REQUEST_URI'] = '/' . str_repeat( 'a', $pad ) . str_repeat( '%E2%82%AC', 120 );
+			$this->decide();
+		}
+		$samples = get_option( Agents::OPTION_SAMPLES, array() );
+		$this->assertCount( 3, $samples );
+		foreach ( $samples as $s ) {
+			$this->assertLessThanOrEqual( 256, strlen( $s['path'] ) );
+			$this->assertSame( "\xE2\x82\xAC", substr( $s['path'], -3 ) );
+		}
+	}
+
+	public function test_a_dns_failure_is_remembered_for_a_minute_only() {
+		$host                       = '66.249.66.1'; // gethostbyaddr() answers the address itself on failure.
+		Crawler_Verifier::$resolver = array(
+			'reverse' => function () use ( &$host ) {
+				return $host;
+			},
+			'forward' => function () {
+				return array( '9.9.9.9' );
+			},
+		);
+		$this->assertNull( Crawler_Verifier::verify( 'Googlebot/2.1', '66.249.66.1' ) );
+		$host = 'vm-1.example.com';
+		$this->assertNull( Crawler_Verifier::verify( 'Googlebot/2.1', '66.249.66.2' ) );
+		$ttl = function ( $ip ) {
+			return (int) get_option( '_transient_timeout_ziplogger_bpc_' . md5( 'Googlebot|' . bin2hex( inet_pton( $ip ) ) ) ) - time();
+		};
+		$this->assertEqualsWithDelta( MINUTE_IN_SECONDS, $ttl( '66.249.66.1' ), 5 );
+		$this->assertEqualsWithDelta( 30 * MINUTE_IN_SECONDS, $ttl( '66.249.66.2' ), 5 );
 	}
 
 	// ---------------------------------------------------------------------------------------------

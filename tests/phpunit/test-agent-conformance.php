@@ -34,7 +34,7 @@ class Test_Agent_Conformance extends WP_UnitTestCase {
 	public function test_the_fixture_is_present_and_complete() {
 		$v = self::vectors();
 		$this->assertIsArray( $v );
-		foreach ( array( 'normalize', 'matches', 'identify', 'tokenStatus', 'decisions' ) as $section ) {
+		foreach ( array( 'normalize', 'matches', 'views', 'fileTypes', 'identify', 'tokenStatus', 'decisions' ) as $section ) {
 			$this->assertNotEmpty( $v[ $section ], $section );
 		}
 		$this->assertSame( 1797336000, self::now(), 'fractional seconds are accepted' );
@@ -50,6 +50,29 @@ class Test_Agent_Conformance extends WP_UnitTestCase {
 		foreach ( self::vectors()['matches'] as $c ) {
 			$this->assertSame( $c['matches'], Evaluator::matches_pattern( $c['pattern'], $c['path'] ), $c['pattern'] . ' ~ ' . $c['path'] );
 		}
+	}
+
+	public function test_readings_of_a_path() {
+		foreach ( self::vectors()['views'] as $c ) {
+			$views = Evaluator::path_views( $c['targets'] );
+			$this->assertSame( $c['views'], $views['all'], 'views ' . wp_json_encode( $c['targets'] ) );
+			$this->assertSame( $c['truncated'], $views['truncated'], 'truncated ' . wp_json_encode( $c['targets'] ) );
+		}
+	}
+
+	public function test_file_type_patterns() {
+		foreach ( self::vectors()['fileTypes'] as $c ) {
+			$this->assertSame( $c['fileType'], Evaluator::is_file_type( $c['pattern'] ), $c['pattern'] );
+		}
+	}
+
+	public function test_the_path_below_index_php() {
+		$this->assertSame( '/checkout/pay', Evaluator::below_index( '/index.php/checkout/pay?x=1', '/index.php' ) );
+		$this->assertSame( '/checkout%2Fpay', Evaluator::below_index( '/%69ndex.php/checkout%2Fpay', '/index.php' ) );
+		$this->assertSame( '/blog/checkout', Evaluator::below_index( '/blog/index.php/checkout', '/blog/index.php' ) );
+		$this->assertSame( '/', Evaluator::below_index( '/index.php', '/index.php' ) );
+		$this->assertNull( Evaluator::below_index( '/checkout', '/index.php' ) );
+		$this->assertNull( Evaluator::below_index( '/wp-login.php/x', '/wp-login.php' ) );
 	}
 
 	public function test_declared_bot_identification() {
@@ -85,6 +108,8 @@ class Test_Agent_Conformance extends WP_UnitTestCase {
 				'token'            => self::tok( $r['token'] ),
 				'sessionId'        => $r['sessionId'],
 				'automationSecret' => $r['automationSecret'],
+				'otherPaths'       => isset( $r['otherPaths'] ) ? $r['otherPaths'] : array(),
+				'otherMethods'     => isset( $r['otherMethods'] ) ? $r['otherMethods'] : array(),
 			);
 			$d       = Evaluator::evaluate(
 				$policy,

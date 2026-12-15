@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,13 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 == Changelog ==
 
+= 1.3.1 =
+* Security (Agent Detection): writing a protected address differently (an encoded slash, "..", ";x=1", "/index.php/" in front, a very long path) no longer gets around a path rule set in ZipLogger. Every way the site could read the address is checked and the strictest answer applies; an excluded path is left alone only when every reading of it is excluded.
+* Security (Agent Detection): adding "rest_route" to a sign-in, comment or cart address no longer skips the check, and a REST API write is checked however its address is written.
+* A POST that asks to be handled as PUT, PATCH or DELETE (the X-HTTP-Method-Override header or a _method field) also comes under the rules for that method.
+* An exclusion for a file type, such as "/**.js", now covers viewing such files only, not form submissions.
+* When DNS gives no answer while a search engine is being confirmed, it is asked again after a minute instead of 30 minutes.
+
 = 1.3.0 =
 * New: Agent Detection (Settings, ZipLogger, Agent Detection), off by default. Detection runs in the visitor's browser and tells people apart from AI agents, headless browsers and scripts, from timing statistics of pointer and key use only (never positions, typed text, passwords, payment details or form values). It follows the "browser" consent category, and the detector is a separate script loaded only where detection runs.
 * New: optional protection with a Bot Protection key. The server checks ZipLogger's signed verification token locally (no request to ZipLogger on the visitor's request path) on sign-in, registration and password reset, comments, WooCommerce checkout (classic and block), add-to-cart and account forms, AJAX for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule.
@@ -189,6 +196,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Security fix for Agent Detection in Enforce mode: specially written addresses could get around protection. Update if you use it.
 
 = 1.3.0 =
 Adds Agent Detection: tell people apart from AI agents and bots, and optionally protect forms and APIs. Off by default; no existing setting changes.

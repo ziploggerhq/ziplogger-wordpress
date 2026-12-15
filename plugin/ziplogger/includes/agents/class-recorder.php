@@ -78,7 +78,7 @@ final class Recorder {
 					'ruleId'         => $rule_id,
 					'at'             => self::iso( $now ),
 					'method'         => substr( strtoupper( (string) $method ), 0, 8 ),
-					'path'           => substr( (string) $d['normalizedPath'], 0, 256 ),
+					'path'           => self::sample_path( (string) $d['normalizedPath'] ),
 					'outcome'        => (string) $d['outcome'],
 					'reason'         => (string) $d['reason'],
 					'sessionId'      => null !== $claims && '' !== $claims['session'] ? $claims['session'] : null,
@@ -88,6 +88,19 @@ final class Recorder {
 				self::save_samples( $samples );
 			}
 		}
+	}
+
+	/**
+	 * At most 256 bytes, never ending inside a UTF-8 character.
+	 *
+	 * @param string $path Path.
+	 * @return string
+	 */
+	private static function sample_path( $path ) {
+		if ( strlen( $path ) <= 256 ) {
+			return $path;
+		}
+		return (string) preg_replace( '/(?:[\xC2-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF4][\x80-\xBF]{0,2})\z/', '', substr( $path, 0, 256 ) );
 	}
 
 	/**
