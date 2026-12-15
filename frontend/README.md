@@ -10,17 +10,9 @@ The plugin ships three minified scripts, built from the readable sources in this
 
 Everything that decides what the scripts do is in `src/`. The bundler is esbuild 0.28.2. Dependency versions are pinned exactly in `package.json` and locked, with integrity hashes, in `package-lock.json`.
 
-## Release prerequisite: `@ziplogger/browser` 0.10.0 must be on npm
+## `@ziplogger/browser` 0.10.0
 
-Plugin 1.3.0 is built against `@ziplogger/browser` **0.10.0** (it adds the actor detector used by Agent Detection). When 1.3.0 was prepared, 0.10.0 was **not yet published** to the npm registry (the latest there was 0.9.1). The bundles were built from a local `npm pack` of the SDK source, and `package-lock.json` records the registry address that 0.10.0 will have, with the integrity hash of that local tarball.
-
-Before the plugin is released:
-
-1. Publish `@ziplogger/browser` 0.10.0 to npm from the same source.
-2. In `frontend/`, re-lock from the registry: `rm -rf node_modules && npm install @ziplogger/browser@0.10.0 --save-exact && npm ci`. If the registry's integrity hash differs from the one in `package-lock.json`, npm refuses to install: accept the registry's lock entry only after checking that the published package is the reviewed one.
-3. `npm run build && npm test`, and check that `git status` shows no change under `plugin/ziplogger/assets/js/` (the published package must build to the same bytes).
-
-Until then, `npm ci` from a clean checkout fails, because the registry has no 0.10.0.
+Plugin 1.3.0 is built against `@ziplogger/browser` **0.10.0** (it adds the actor detector used by Agent Detection). The bundles were first built from a local `npm pack` of the SDK source, before 0.10.0 was on npm. After it was published (2026-12-15, with provenance), `package-lock.json` was re-locked to the registry's integrity hash; the published files match the SDK commit apart from line endings, and a clean `npm ci && npm run build` gives byte-identical bundles.
 
 ## Rebuild
 
