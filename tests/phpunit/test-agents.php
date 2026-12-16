@@ -348,6 +348,42 @@ class Test_Agents extends ZL_TestCase {
 		$this->assertSame( 'verified_human', $this->last()['reason'] );
 	}
 
+	public function test_a_signed_bot_overrides_a_human_cookie_and_header_on_pages_and_checkout() {
+		$this->protect();
+		$this->install_policy();
+		$_COOKIE['__zl_bv']                      = self::mint();
+		$_SERVER['HTTP_X_ZIPLOGGER_VERIFICATION'] = 'Bearer ' . self::mint();
+		$_SERVER['HTTP_X_ZIPLOGGER_SESSION']      = 'sess_1';
+		$bot = self::mint( array( 'cls' => 'bot', 'cat' => 'automated_browser', 'hs' => 0.05, 'sid' => 'sess_2' ) );
+		$_COOKIE['__zl_bv_bot'] = $bot;
+		$this->post_to( 'index.php', '/wp-json/wc/store/v1/checkout' );
+		$this->assertSame( 403, $this->decide()['status'] );
+		foreach ( array( 'HEAD', 'GET' ) as $method ) {
+			$_SERVER['REQUEST_URI']    = '/shop/';
+			$_SERVER['REQUEST_METHOD'] = $method;
+			$response = $this->decide();
+			$this->assertSame( 403, $response['status'] );
+			$this->assertSame( 'bot', $response['headers']['X-ZipLogger-Blocked'] );
+			$this->assertStringContainsString( '__zl_bv=' . $bot . '; Path=/; Max-Age=600; HttpOnly', $response['headers']['Set-Cookie'] );
+		}
+		$this->protect( array( 'mode' => 'monitor' ) );
+		$this->assertNull( $this->decide() );
+		$this->assertSame( 'would_block', $this->last()['outcome'] );
+	}
+
+	public function test_only_valid_browser_bound_bot_evidence_can_displace_a_person() {
+		$this->protect();
+		$this->install_policy();
+		$this->post_to( 'wp-login.php', '/wp-login.php' );
+		$_COOKIE['__zl_bv'] = self::mint();
+		$bot = array( 'cls' => 'bot', 'cat' => 'automated_browser', 'hs' => 0.05 );
+		foreach ( array( 'invalid', self::mint(), self::mint( $bot, 'other' ), self::mint( $bot + array( 'exp' => Clock::time() - 90 ) ) ) as $candidate ) {
+			$_COOKIE['__zl_bv_bot'] = $candidate;
+			$this->assertNull( $this->decide() );
+			$this->assertSame( 'verified_human', $this->last()['reason'] );
+		}
+	}
+
 	public function test_a_person_below_the_threshold_is_challenged() {
 		$this->protect( array( 'human_threshold' => 99 ) );
 		$this->install_policy();

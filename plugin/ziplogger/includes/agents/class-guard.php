@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  *  - one local rule built from this plugin's settings, which is context-based rather than path-based: it
  *    covers the WordPress surfaces automated agents abuse (logins, registrations, password resets, comments,
  *    WooCommerce checkout, add-to-cart and account forms, admin-ajax for visitors who are not signed in, and
- *    REST API writes). It never applies to a plain page view, so cached pages are never affected by it.
+ *    REST API writes). On ordinary pages it also covers an already verified bot.
  *
  * The local rule is appended with priority 10000, so a ZipLogger rule that covers the same request wins.
  * Anything unexpected lets the request through and records an error: this class must never take a site down.
@@ -232,6 +232,23 @@ final class Guard {
 				'rules'   => array(),
 			);
 		}
+		// The verification callback can leave a human HttpOnly cookie which the detector
+		// cannot overwrite. Only a separately signed, browser-bound bot may supersede it.
+		$now        = Clock::time();
+		$bot_cookie = Agents::cookie_name( $policy ) . '_bot';
+		$bot_token  = '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- signed JWS, validated below.
+		if ( isset( $_COOKIE[ $bot_cookie ] ) && is_string( $_COOKIE[ $bot_cookie ] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- signed JWS.
+			$candidate = wp_unslash( $_COOKIE[ $bot_cookie ] );
+			$checked   = Token::validate( $candidate, $policy, $ctx['userAgent'], null, $now );
+			if ( 'valid' === $checked['status'] && 'bot' === $checked['claims']['classification'] ) {
+				$bot_token = $candidate;
+				if ( ! $ctx['rest'] && in_array( $ctx['method'], array( 'GET', 'HEAD' ), true ) && Agents::protection_active() ) {
+					$surface = true;
+				}
+			}
+		}
 		$effective = self::effective_policy( $policy, $settings, $surface );
 		if ( empty( $effective['enabled'] ) ) {
 			return null;
@@ -244,10 +261,10 @@ final class Guard {
 
 		$client = new Policy_Client();
 		$client->maybe_lazy_refresh();
-		$token      = '';
+		$token      = $bot_token;
 		$session_id = null;
 		$header     = isset( $policy['headerName'] ) && is_string( $policy['headerName'] ) ? self::header( $policy['headerName'] ) : '';
-		if ( '' !== $header ) {
+		if ( '' === $token && '' !== $header ) {
 			$token = 0 === stripos( $header, 'bearer ' ) ? trim( substr( $header, 7 ) ) : $header;
 			// A header token is bound to the session the SDK names; none named gives '' (which never matches).
 			$session_id = '' !== $token ? (string) self::session_from_headers() : null;
@@ -281,7 +298,6 @@ final class Guard {
 			}
 		}
 
-		$now        = Clock::time();
 		$available  = null !== Policy_Client::policy() && $client->verification_available();
 		$decision   = Evaluator::evaluate( $effective, $request, $now, $available, $crawler );
 		$decision   = self::apply_categories( $decision, $settings );
@@ -305,7 +321,14 @@ final class Guard {
 		if ( 'allow' === $decision['action'] ) {
 			return null;
 		}
-		return self::respond( $decision, $ctx, $policy );
+		$response = self::respond( $decision, $ctx, $policy );
+		if ( '' !== $bot_token && 'block' === $decision['action'] && 'bot' === $decision['reason'] ) {
+			$response['headers']['X-ZipLogger-Blocked'] = 'bot';
+			// Replace the former human cookie at the origin, even if it was HttpOnly.
+			$ttl = max( 1, $checked['claims']['expiresAt'] - $now );
+			$response['headers']['Set-Cookie'] = Agents::cookie_name( $policy ) . '=' . $bot_token . '; Path=/; Max-Age=' . $ttl . '; HttpOnly; SameSite=Lax' . ( is_ssl() ? '; Secure' : '' );
+		}
+		return $response;
 	}
 
 	/**

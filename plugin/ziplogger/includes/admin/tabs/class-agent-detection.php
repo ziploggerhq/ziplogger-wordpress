@@ -52,8 +52,8 @@ final class Agent_Detection {
 
 		echo '<dl class="ziplogger-effects">';
 		echo '<dt>' . esc_html__( 'Data collected', 'ziplogger-error-monitoring-session-replay' ) . '</dt><dd>' . esc_html__( 'Timing statistics of pointer movement, scrolling and key presses (intervals and their spread), plus the browser\'s user agent. Never pointer positions, typed text, passwords, payment details or form values. Password fields, payment areas and anything marked data-zl-no-track are ignored.', 'ziplogger-error-monitoring-session-replay' ) . '</dd>';
-		echo '<dt>' . esc_html__( 'Effect on traffic', 'ziplogger-error-monitoring-session-replay' ) . '</dt><dd>' . esc_html__( 'Detection: a few small reports per page view while the visitor is being observed. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path.', 'ziplogger-error-monitoring-session-replay' ) . '</dd>';
-		echo '<dt>' . esc_html__( 'Caching', 'ziplogger-error-monitoring-session-replay' ) . '</dt><dd>' . esc_html__( 'The local rule only covers form submissions, AJAX, add-to-cart and REST API writes, never plain page views, so cached pages are unaffected. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store.', 'ziplogger-error-monitoring-session-replay' ) . '</dd>';
+		echo '<dt>' . esc_html__( 'Effect on traffic', 'ziplogger-error-monitoring-session-replay' ) . '</dt><dd>' . esc_html__( 'Detection uses a tab-scoped security ID and reports activity even after human verification. A bot verdict triggers a page check with this site. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path.', 'ziplogger-error-monitoring-session-replay' ) . '</dd>';
+		echo '<dt>' . esc_html__( 'Caching', 'ziplogger-error-monitoring-session-replay' ) . '</dt><dd>' . esc_html__( 'The local rule also checks ordinary pages for a signed bot verdict. Bypass page caching for requests with the bot cookie. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store.', 'ziplogger-error-monitoring-session-replay' ) . '</dd>';
 		echo '</dl>';
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ziplogger-form" autocomplete="off">';
@@ -244,7 +244,7 @@ final class Agent_Detection {
 			array(
 				'type'  => 'section',
 				'label' => __( 'Protection', 'ziplogger-error-monitoring-session-replay' ),
-				'help'  => __( 'Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule. Start in Monitor mode and watch the decisions before you enforce.', 'ziplogger-error-monitoring-session-replay' ),
+				'help'  => __( 'Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. A signed bot verdict also applies to page views and takes priority over earlier human verification. Start in Monitor mode and watch the decisions before you enforce.', 'ziplogger-error-monitoring-session-replay' ),
 			),
 			array(
 				'key'            => 'protect',

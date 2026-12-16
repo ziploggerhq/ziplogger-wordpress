@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 
 == Changelog ==
 
+= 1.3.3 =
+* Agent Detection now keeps a tab-scoped security session when analytics and replay are off. A signed bot verdict takes precedence over an earlier human verification. In Enforce mode, the detector checks the open page with WordPress and displays a block when the server denies access.
+
 = 1.3.2 =
 * Fixed (Agent Detection): the public site key (zbs_...) was accepted as the Bot Protection key, and the site then stayed unprotected without saying so. It is now refused, with an explanation of which key to use. The same goes for anything that does not look like a ZipLogger API key.
 * A new Bot Protection key is checked with ZipLogger before it is saved. A key that ZipLogger refuses, or that cannot be checked right now, never replaces a key that works.
@@ -206,6 +209,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 * First release: server logs, browser monitoring, analytics, session replay, tracing, WooCommerce events and a dashboard, all opt-in.
 
 == Upgrade Notice ==
+
+= 1.3.3 =
+Update if you use Agent Detection. Purge cached HTML and scripts after updating so visitors receive the new detector integration.
 
 = 1.3.2 =
 If you use Bot Protection, update and open Settings, ZipLogger: the plugin now tells you when a wrong or missing key leaves your site unprotected. Settings are kept.

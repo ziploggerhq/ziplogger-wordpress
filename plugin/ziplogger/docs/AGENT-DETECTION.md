@@ -21,7 +21,7 @@ The plugin adds one local rule, **WordPress forms and APIs**, for these requests
 * `admin-ajax.php` for visitors who are not signed in (except the plugin's own `ziplogger_context` request);
 * REST API writes (`POST`, `PUT`, `PATCH`, `DELETE`).
 
-Plain page views (`GET` and `HEAD` of a page) are **never** covered by the local rule. Rules you create in ZipLogger (Bot Protection, Rules) are applied as well, by path, and can cover pages too. When both apply, the rule from ZipLogger wins.
+The local rule also covers page views (`GET` and `HEAD`) when WordPress verifies a signed bot token in the separate bot cookie. Rules you create in ZipLogger (Bot Protection, Rules) are applied as well, by path, and can cover pages too. When both apply, the rule from ZipLogger wins.
 
 Not covered: WP-CLI, WP-Cron, XML-RPC, the WordPress admin (except AJAX), `favicon.ico` and `robots.txt`.
 
@@ -100,7 +100,7 @@ If the plugin itself fails while deciding (a bug, a broken policy), the request 
 Detection sends, from the visitor's browser to ZipLogger, with your browser key:
 
 * **timing statistics** of pointer movement, scrolling, clicks and key presses: intervals, speeds and their spread, counted and summarized in the browser;
-* the browser's user agent, the page path (without the query string), and the plugin's random session id.
+* the browser's user agent, the page path (without the query string), and a random session ID. With analytics and replay off, the detector uses its own tab-scoped `zl_agent_session` under browser consent.
 
 It **never** sends pointer positions, what was typed, which keys were pressed, passwords, payment details or form values. It ignores password fields, the WooCommerce payment areas (classic checkout and block checkout) and any element you mark with `data-zl-no-track`.
 
@@ -116,7 +116,7 @@ The plugin adds a paragraph about Agent Detection to the suggested privacy-polic
 
 * The browser configuration is the same for every visitor, contains no key that is secret and no per-visitor value, and is safe to cache.
 * The detector itself (`assets/js/ziplogger-agents.min.js`) is loaded only on pages where detection runs, after the main script.
-* The local rule never applies to a plain page view, so cached pages are unaffected.
+* Bypass caching for requests carrying the bot cookie (default `__zl_bv_bot`) and for checkout. Forward HEAD requests and the X-ZipLogger-Blocked response header.
 * A page served from a page cache or CDN never reaches PHP, so **path rules from ZipLogger cannot apply to cached pages**. Exclude the pages you want ZipLogger rules to protect from the cache, or protect them at the CDN.
 * Every challenge, block and error response is `no-store`.
 

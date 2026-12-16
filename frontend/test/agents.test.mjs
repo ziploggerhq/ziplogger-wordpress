@@ -124,7 +124,7 @@ test('boot attaches the detector only when the site switched detection on', asyn
   await on.env.settle();
   assert.equal(api.status().agentDetection, 'on');
   assert.equal(seen.length, 1);
-  assert.equal(seen[0].client, api._internal.client, 'the plugin\'s own client, with the plugin\'s session id');
+  assert.equal(seen[0].client._apiKey, api._internal.client._apiKey);
   assert.equal(seen[0].options.platform, 'wordpress');
   assert.equal(seen[0].options.sdk, 'wordpress/1.3.0');
   assert.equal(seen[0].options.ignoreSelector, IGNORE_SELECTOR);
@@ -147,6 +147,7 @@ test('boot keeps the detector off until browser consent is given, and stops it o
   assert.equal(api.status().agentDetection, 'off');
   assert.equal(seen.stopped, 1);
   assert.equal(p.env.win.sessionStorage.getItem('zl_bv'), null, 'the kept token is removed with the consent');
+  assert.equal(p.env.win.sessionStorage.getItem('zl_agent_session'), null);
   assert.ok(!/__zl_bv=/.test(p.env.doc.cookie), 'and so is the cookie');
 });
 
@@ -161,6 +162,77 @@ test('without the bundle already on the page, boot fetches it once from the conf
   scripts[0].dispatchEvent(new p.env.win.Event('error'));
   await p.env.settle();
   assert.equal(p.env.win.ZipLoggerWP.status().agentDetection, 'error', 'a blocked bundle is reported, never thrown');
+});
+
+test('browser-only detection spans page loads without persisting analytics identity', () => {
+  const { win, doc } = page().env;
+  const sessions = [];
+  const consent = { allows: k => k === 'browser' };
+  for (const sessionId of ['page1', 'page2']) {
+    const client = { identity: { sessionId, anonymousId: null } };
+    const a = createAgentDetection({ win, doc, client, consent, cfg: { agentDetection: DETECTION },
+      attach(c) { sessions.push(c.identity.sessionId); return { stop() {} }; } });
+    a.sync();
+    assert.equal(client.identity.sessionId, sessionId);
+  }
+  assert.match(sessions[0], /^sess_[0-9a-f]{20}$/);
+  assert.equal(sessions[0], sessions[1]);
+  assert.equal(win.sessionStorage.getItem('zl_sess'), null);
+});
+
+test('a bot has its own cookie and only a confirmed block replaces the page', async () => {
+  const p = page({}, 'https://shop.example.test/shop/?add-to-cart=10');
+  const { win, doc } = p.env;
+  doc.cookie = '__zl_bv=human; Path=/';
+  const token = 'header.' + Buffer.from(JSON.stringify({ cls: 'bot', exp: Date.now() / 1000 + 900 })).toString('base64url') + '.sig';
+  let callback, enforce = false;
+  const checks = [];
+  win.fetch = async (url, init) => {
+    checks.push([url, init.method]);
+    return new Response(null, { status: 403, headers: enforce ? { 'X-ZipLogger-Blocked': 'bot' } : {} });
+  };
+  const a = createAgentDetection({ win, doc, cfg: { agentDetection: DETECTION }, consent: { allows: () => true },
+    client: { identity: { sessionId: 's' } },
+    attach(c, options) { callback = options.onVerdict; return { token: () => token, stop() {} }; } });
+  a.sync();
+  callback({ classification: 'bot' });
+  await p.env.settle();
+  assert.match(doc.cookie, /__zl_bv_bot=header/);
+  assert.match(doc.cookie, /__zl_bv=human/);
+  assert.deepEqual(checks[0], ['https://shop.example.test/shop/', 'HEAD']);
+  assert.equal(a.state(), 'on');
+  enforce = true;
+  win.dispatchEvent(new win.Event('focus'));
+  await p.env.settle();
+  assert.equal(a.state(), 'off');
+  assert.match(doc.body.textContent, /blocked/);
+});
+
+test('real detector signals WordPress even when the original human cookie is HttpOnly', async () => {
+  const { attachActorDetector } = await import('@ziplogger/browser/actor');
+  const p = page({ agentDetection: DETECTION });
+  const { win, dom, doc } = p.env;
+  dom.cookieJar.setCookieSync('__zl_bv=human; Path=/; HttpOnly', win.location.href);
+  const token = 'header.' + Buffer.from(JSON.stringify({ cls: 'bot', exp: Math.floor(Date.now() / 1000) + 900 })).toString('base64url') + '.sig';
+  win.__ziploggerActor = attachActorDetector;
+  p.env.respond(req => {
+    if (req.url.endsWith('/ingest/v1/actor')) {
+      return Response.json({ classification: 'bot', status: 'verified', token, tokenExpiresAt: Math.floor(Date.now() / 1000) + 900 });
+    }
+    if (req.method === 'HEAD') return new Response(null, { status: 403, headers: { 'X-ZipLogger-Blocked': 'bot' } });
+    return Response.json({});
+  });
+  const api = boot(win, doc);
+  try {
+    await p.env.settle();
+    doc.dispatchEvent(new win.Event('visibilitychange'));
+    win.dispatchEvent(new win.Event('pagehide'));
+    await p.env.settle();
+    const cookies = dom.cookieJar.getCookieStringSync(win.location.href);
+    assert.match(cookies, /__zl_bv=human/);
+    assert.match(cookies, /__zl_bv_bot=header/);
+    assert.match(doc.body.textContent, /blocked/);
+  } finally { api._internal.agents.detector()?.stop(); }
 });
 
 test('the loader refuses an address that is not http(s)', async () => {
