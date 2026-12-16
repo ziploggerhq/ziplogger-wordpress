@@ -59,6 +59,8 @@ A visitor who holds a valid token whose category you did not select is let throu
 | AJAX or REST | `401` JSON `{"error":"bot_verification_required","verifyUrl":"..."}` with a `WWW-Authenticate` header | `403` JSON |
 | WooCommerce checkout (`wc-ajax=checkout`) | WooCommerce's own failure response, with a link to verify, so the checkout shows the message in place | the same |
 
+An AJAX or REST refusal also opens ZipLogger's popup, with a button to verify and come back to the same page. Set its texts, colours and logo in ZipLogger: Bots, Protection, Block page & popup. The same screen switches it off.
+
 Every challenge, block and `503` response is sent with `Cache-Control: no-store`, so a page cache or CDN never stores it. The block page also carries `X-Content-Type-Options: nosniff` and a strict Content-Security-Policy.
 
 When the verification page sends the visitor back with a token, the plugin checks the token, stores it in a first-party cookie (`HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS), and redirects to the same address without the token. Only a valid token for a person is stored. The redirect always stays on your own site.
@@ -116,7 +118,7 @@ The plugin adds a paragraph about Agent Detection to the suggested privacy-polic
 
 * The browser configuration is the same for every visitor, contains no key that is secret and no per-visitor value, and is safe to cache.
 * The detector itself (`assets/js/ziplogger-agents.min.js`) is loaded only on pages where detection runs, after the main script.
-* Bypass caching for requests carrying the bot cookie (default `__zl_bv_bot`) and for checkout. Forward HEAD requests and the X-ZipLogger-Blocked response header. When an open page is blocked, the browser reloads it once with a unique `zl_blocked` parameter to get the block page; if a cache still answers with the normal page, a short message is shown instead.
+* Bypass caching for requests carrying the bot cookie (default `__zl_bv_bot`) and for checkout. Forward HEAD requests and the X-ZipLogger-Blocked response header. When an open page is blocked, the browser reloads it once with a unique `zl_blocked` parameter to get the block page; if a cache still answers with the normal page, ZipLogger's popup opens on the page instead.
 * A page served from a page cache or CDN never reaches PHP, so **path rules from ZipLogger cannot apply to cached pages**. Exclude the pages you want ZipLogger rules to protect from the cache, or protect them at the CDN.
 * Every challenge, block and error response is `no-store`.
 

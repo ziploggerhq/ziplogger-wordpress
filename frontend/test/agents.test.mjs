@@ -248,18 +248,19 @@ for (const [name, storage, search] of [
   ['the parameter is kept', false, true],
   ['a redirect removed the parameter', true, false],
 ]) {
-  test('a cached page after the block reload shows the message instead of reloading again: ' + name, async () => {
+  test('a cached page after the block reload opens the ZipLogger popup instead of reloading again: ' + name, async () => {
     const p = page({}, 'https://shop.example.test/shop/');
     const { win, doc } = p.env;
     doc.cookie = '__zl_bv_bot=token; Path=/';
     const navigations = [];
+    let popups = 0, options, focus;
     const visit = href => {
       const a = createAgentDetection({ doc, cfg: { agentDetection: DETECTION }, consent: { allows: () => true },
-        client: { identity: { sessionId: 's' } }, attach: () => ({ token: () => 'token', stop() {} }),
+        client: { identity: { sessionId: 's' } }, attach: (c, o) => { options = o; return { token: () => 'token', showBlocked() { popups++; }, stop() {} }; },
         win: {
           location: { href, pathname: '/shop/', protocol: 'https:', replace: url => navigations.push(url) },
           get sessionStorage() { if (!storage) throw new Error('off'); return win.sessionStorage; },
-          addEventListener() {}, removeEventListener() {},
+          addEventListener(type, fn) { if (type === 'focus') focus = fn; }, removeEventListener() {},
           fetch: async () => new Response(null, { status: 403, headers: { 'X-ZipLogger-Blocked': 'bot' } }),
         } });
       a.sync();
@@ -268,12 +269,19 @@ for (const [name, storage, search] of [
     visit('https://shop.example.test/shop/');
     await p.env.settle();
     assert.equal(navigations.length, 1);
-    assert.doesNotMatch(doc.body.textContent, /blocked/);
+    assert.equal(popups, 0);
+    doc.body.innerHTML = '<p>The shop</p>';
     const a = visit(search ? navigations[0] : 'https://shop.example.test/shop/');
     await p.env.settle();
     assert.equal(navigations.length, 1, 'no second reload');
-    assert.match(doc.body.textContent, /blocked/);
-    assert.equal(a.state(), 'off');
+    assert.equal(popups, 1);
+    assert.equal(doc.body.textContent, 'The shop', 'the page itself stays');
+    assert.equal(a.state(), 'on', 'the popup needs the detector: it knows the site and leaves for the verification page');
+    await focus();
+    assert.equal(popups, 1, 'closed once, it does not come back on every focus');
+    options.onVerify();
+    assert.doesNotMatch(doc.cookie, /_bot=/);
+    if (storage) assert.equal(win.sessionStorage.getItem('zl_agent_session'), null);
   });
 }
 

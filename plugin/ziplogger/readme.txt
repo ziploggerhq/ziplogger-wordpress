@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,11 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.3.6 =
+* When a request from inside a page is blocked (AJAX, REST, the block checkout), the visitor sees ZipLogger's popup with a button to verify and come back to the same page. Its texts, colours and logo are set in ZipLogger, next to the block page.
+* The plugin's own short block message is gone: the same popup opens when a page cache answers instead of the block page.
+* WooCommerce classic checkout: the notice for a blocked order now has the "Verify now" link too.
 
 = 1.3.5 =
 * Translations: the Agent Detection help texts changed in 1.3.3 are now translated in all 12 bundled languages.

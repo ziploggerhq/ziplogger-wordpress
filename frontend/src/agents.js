@@ -68,6 +68,7 @@ export function createAgentDetection(opts) {
   let loading = false;
   let checking = false;
   let activeRecovery = '';
+  let popupShown = false;
   const win = opts.win;
   const doc = opts.doc;
 
@@ -118,7 +119,7 @@ export function createAgentDetection(opts) {
   // Ask the origin to apply its actual rules, including Monitor, exemptions and category
   // switches. Never replay a POST, a checkout query string or a verification return URL.
   async function checkPage() {
-    if (checking || !detector || !win || !doc || !consent.allows('browser')) return;
+    if (checking || popupShown || !detector || !win || !doc || !consent.allows('browser')) return;
     if (restartAfterRecovery()) return;
     checking = true;
     try {
@@ -132,7 +133,6 @@ export function createAgentDetection(opts) {
           response.headers.get('X-ZipLogger-Blocked') !== 'bot') return;
       if (restartAfterRecovery()) return;
       showBlock(url);
-      stop();
     } catch (e) { /* The origin still checks protected requests. */ }
     finally { checking = false; }
   }
@@ -140,7 +140,7 @@ export function createAgentDetection(opts) {
   // A top-level GET lets WordPress serve the configured HTML with its own CSP. It uses the checked URL, so it
   // cannot resubmit a form or replay a query action, plus a unique parameter, so a page cache that ignores the
   // bot cookie does not answer it. If the normal page comes back all the same, reloading again would never end:
-  // the message is shown in place instead.
+  // ZipLogger's own popup opens on the page instead (its look and texts come from Bot Protection).
   function showBlock(url) {
     const page = url.href;
     let tried = new URL(win.location.href).searchParams.has(BLOCK_PARAM);
@@ -151,13 +151,19 @@ export function createAgentDetection(opts) {
     } catch (e) { /* the parameter alone ends the loop */ }
     if (!tried) {
       url.searchParams.set(BLOCK_PARAM, Date.now().toString(36));
+      stop();
       win.location.replace(url.href);
       return;
     }
-    const message = doc.createElement('h1');
-    message.textContent = 'This request was blocked because it looks automated.';
-    message.setAttribute('role', 'alert');
-    doc.body.replaceChildren(message);
+    popupShown = true;
+    detector.showBlocked();
+  }
+
+  // Leaving for the verification page: the plugin's own traces of the blocked session go too. WordPress clears them
+  // on the way back as well, but a page cache can answer that request first.
+  function onVerify() {
+    try { win.sessionStorage.removeItem(SECURITY_SESSION); win.sessionStorage.removeItem(BLOCK_TRIED); } catch (e) { /* storage off */ }
+    try { doc.cookie = cookieName() + '_bot=; Path=/; Max-Age=0; SameSite=Lax'; } catch (e) { /* ignore */ }
   }
 
   function onVerdict(verdict) {
@@ -201,6 +207,7 @@ export function createAgentDetection(opts) {
         sdk: typeof cfg.sdk === 'string' && cfg.sdk ? cfg.sdk : 'wordpress',
         excludePaths,
         onVerdict,
+        onVerify,
         maxReportMs: 8000,
         ignoreSelector: IGNORE_SELECTOR,
         cookie: true,
@@ -225,6 +232,7 @@ export function createAgentDetection(opts) {
     }
     if (detector) { try { detector.stop(); } catch (e) { /* ignore */ } }
     detector = null;
+    popupShown = false;
     if (!loading) state = 'off';
   }
 

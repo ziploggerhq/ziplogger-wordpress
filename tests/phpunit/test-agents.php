@@ -453,6 +453,17 @@ class Test_Agents extends ZL_TestCase {
 		$this->assertSame( 'no-store', $r['headers']['Cache-Control'] );
 	}
 
+	public function test_a_blocked_woocommerce_checkout_offers_the_verification_link() {
+		$r = Guard::respond(
+			array( 'action' => 'block', 'reason' => 'bot', 'rule' => null ),
+			array( 'kind' => 'wc_ajax', 'wantsHtml' => false, 'method' => 'POST', 'uri' => '/?wc-ajax=checkout' ),
+			array( 'verifyUrl' => 'https://app.ziplogger.ai/verify?site=zbs_0123456789abcdef01234567' )
+		);
+		$this->assertSame( 'failure', $r['json']['result'] );
+		$this->assertStringContainsString( 'looks automated', $r['json']['messages'] );
+		$this->assertStringContainsString( 'https://app.ziplogger.ai/verify', $r['json']['messages'] );
+	}
+
 	public function test_add_to_cart_links_are_protected_and_return_to_the_same_url() {
 		$this->protect();
 		$this->install_policy();

@@ -479,7 +479,7 @@ final class Guard {
 		}
 		if ( 'block' === $d['action'] || 'challenge' === $d['action'] ) {
 			if ( 'wc_ajax' === $ctx['kind'] ) {
-				return self::wc_failure( __( 'This request was blocked because it looks automated.', 'ziplogger-error-monitoring-session-replay' ), '' );
+				return self::wc_failure( __( 'This request was blocked because it looks automated.', 'ziplogger-error-monitoring-session-replay' ), $verify );
 			}
 			$page = isset( $policy['blockPageHtml'] ) && is_string( $policy['blockPageHtml'] ) ? $policy['blockPageHtml'] : '';
 			if ( $html && '' !== $page ) {

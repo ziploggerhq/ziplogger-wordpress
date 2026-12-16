@@ -30,7 +30,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-@ziplogger/browser 0.10.2 (MIT)  [ziplogger-agents.min.js, ziplogger.min.js]
+@ziplogger/browser 0.11.0 (MIT)  [ziplogger-agents.min.js, ziplogger.min.js]
 ------------------------------------------------------------------------------
 MIT License
 
