@@ -180,18 +180,51 @@ test('browser-only detection spans page loads without persisting analytics ident
   assert.equal(win.sessionStorage.getItem('zl_sess'), null);
 });
 
-test('a bot has its own cookie and only a confirmed block replaces the page', async () => {
+test('successful verification starts a new detector session even with analytics enabled', () => {
+  const { win, doc } = page().env;
+  win.sessionStorage.setItem('zl_agent_session', 'sess_00000000000000000000');
+  win.sessionStorage.setItem('zl_bv', 'old');
+  win.sessionStorage.setItem('zl_agent_block', 'old');
+  const sessions = [];
+  const consent = { allows: () => true };
+  const client = { identity: { sessionId: 'old-analytics-session', anonymousId: 'visitor' } };
+  const attach = (c) => { sessions.push(c.identity); return { stop() {} }; };
+  const first = createAgentDetection({ win, doc, client, consent, cfg: { agentDetection: DETECTION }, attach });
+  first.sync();
+  assert.equal(sessions[0].sessionId, 'old-analytics-session');
+  doc.cookie = '__zl_bv_recovery=ABCDEFGHIJKLMNOPQRSTUVWX; Path=/';
+  win.dispatchEvent(new win.Event('focus'));
+  assert.match(sessions[1].sessionId, /^sess_[0-9a-f]{20}$/);
+  assert.notEqual(sessions[1].sessionId, 'sess_00000000000000000000');
+  assert.equal(sessions[1].anonymousId, null);
+  assert.equal(win.sessionStorage.getItem('zl_bv'), null);
+  assert.equal(win.sessionStorage.getItem('zl_agent_block'), null);
+  createAgentDetection({ win, doc, client, consent, cfg: { agentDetection: DETECTION }, attach }).sync();
+  assert.equal(sessions[2].sessionId, sessions[1].sessionId);
+});
+
+test('a confirmed bot block navigates to the clean URL for the configured page', async () => {
   const p = page({}, 'https://shop.example.test/shop/?add-to-cart=10');
   const { win, doc } = p.env;
   doc.cookie = '__zl_bv=human; Path=/';
   const token = 'header.' + Buffer.from(JSON.stringify({ cls: 'bot', exp: Date.now() / 1000 + 900 })).toString('base64url') + '.sig';
   let callback, enforce = false;
   const checks = [];
+  const navigations = [];
   win.fetch = async (url, init) => {
     checks.push([url, init.method]);
     return new Response(null, { status: 403, headers: enforce ? { 'X-ZipLogger-Blocked': 'bot' } : {} });
   };
-  const a = createAgentDetection({ win, doc, cfg: { agentDetection: DETECTION }, consent: { allows: () => true },
+  const detectorWindow = {
+    location: { href: win.location.href, pathname: win.location.pathname, protocol: win.location.protocol,
+      replace: url => navigations.push(url) },
+    sessionStorage: win.sessionStorage,
+    atob: win.atob.bind(win),
+    addEventListener: win.addEventListener.bind(win),
+    removeEventListener: win.removeEventListener.bind(win),
+    fetch: win.fetch,
+  };
+  const a = createAgentDetection({ win: detectorWindow, doc, cfg: { agentDetection: DETECTION }, consent: { allows: () => true },
     client: { identity: { sessionId: 's' } },
     attach(c, options) { callback = options.onVerdict; return { token: () => token, stop() {} }; } });
   a.sync();
@@ -200,13 +233,49 @@ test('a bot has its own cookie and only a confirmed block replaces the page', as
   assert.match(doc.cookie, /__zl_bv_bot=header/);
   assert.match(doc.cookie, /__zl_bv=human/);
   assert.deepEqual(checks[0], ['https://shop.example.test/shop/', 'HEAD']);
+  assert.deepEqual(navigations, []);
   assert.equal(a.state(), 'on');
   enforce = true;
   win.dispatchEvent(new win.Event('focus'));
   await p.env.settle();
   assert.equal(a.state(), 'off');
-  assert.match(doc.body.textContent, /blocked/);
+  assert.equal(navigations.length, 1);
+  assert.match(navigations[0], /^https:\/\/shop\.example\.test\/shop\/\?zl_blocked=[0-9a-z]+$/, 'no query action, and a URL no page cache holds');
 });
+
+// A page cache that ignores the bot cookie answers the reload with the normal page: it must not reload for ever.
+for (const [name, storage, search] of [
+  ['the parameter is kept', false, true],
+  ['a redirect removed the parameter', true, false],
+]) {
+  test('a cached page after the block reload shows the message instead of reloading again: ' + name, async () => {
+    const p = page({}, 'https://shop.example.test/shop/');
+    const { win, doc } = p.env;
+    doc.cookie = '__zl_bv_bot=token; Path=/';
+    const navigations = [];
+    const visit = href => {
+      const a = createAgentDetection({ doc, cfg: { agentDetection: DETECTION }, consent: { allows: () => true },
+        client: { identity: { sessionId: 's' } }, attach: () => ({ token: () => 'token', stop() {} }),
+        win: {
+          location: { href, pathname: '/shop/', protocol: 'https:', replace: url => navigations.push(url) },
+          get sessionStorage() { if (!storage) throw new Error('off'); return win.sessionStorage; },
+          addEventListener() {}, removeEventListener() {},
+          fetch: async () => new Response(null, { status: 403, headers: { 'X-ZipLogger-Blocked': 'bot' } }),
+        } });
+      a.sync();
+      return a;
+    };
+    visit('https://shop.example.test/shop/');
+    await p.env.settle();
+    assert.equal(navigations.length, 1);
+    assert.doesNotMatch(doc.body.textContent, /blocked/);
+    const a = visit(search ? navigations[0] : 'https://shop.example.test/shop/');
+    await p.env.settle();
+    assert.equal(navigations.length, 1, 'no second reload');
+    assert.match(doc.body.textContent, /blocked/);
+    assert.equal(a.state(), 'off');
+  });
+}
 
 test('real detector signals WordPress even when the original human cookie is HttpOnly', async () => {
   const { attachActorDetector } = await import('@ziplogger/browser/actor');
@@ -219,7 +288,7 @@ test('real detector signals WordPress even when the original human cookie is Htt
     if (req.url.endsWith('/ingest/v1/actor')) {
       return Response.json({ classification: 'bot', status: 'verified', token, tokenExpiresAt: Math.floor(Date.now() / 1000) + 900 });
     }
-    if (req.method === 'HEAD') return new Response(null, { status: 403, headers: { 'X-ZipLogger-Blocked': 'bot' } });
+    if (req.method === 'HEAD') return new Response(null, { status: 200 });
     return Response.json({});
   });
   const api = boot(win, doc);
@@ -231,7 +300,7 @@ test('real detector signals WordPress even when the original human cookie is Htt
     const cookies = dom.cookieJar.getCookieStringSync(win.location.href);
     assert.match(cookies, /__zl_bv=human/);
     assert.match(cookies, /__zl_bv_bot=header/);
-    assert.match(doc.body.textContent, /blocked/);
+    assert.ok(p.env.calls.some(req => req.method === 'HEAD'));
   } finally { api._internal.agents.detector()?.stop(); }
 });
 

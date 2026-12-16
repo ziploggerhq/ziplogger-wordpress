@@ -100,7 +100,7 @@ If the plugin itself fails while deciding (a bug, a broken policy), the request 
 Detection sends, from the visitor's browser to ZipLogger, with your browser key:
 
 * **timing statistics** of pointer movement, scrolling, clicks and key presses: intervals, speeds and their spread, counted and summarized in the browser;
-* the browser's user agent, the page path (without the query string), and a random session ID. With analytics and replay off, the detector uses its own tab-scoped `zl_agent_session` under browser consent.
+* the browser's user agent, the page path (without the query string), and a random session ID. With analytics and replay off, or after a visitor passes human verification, the detector uses its own tab-scoped `zl_agent_session` under browser consent.
 
 It **never** sends pointer positions, what was typed, which keys were pressed, passwords, payment details or form values. It ignores password fields, the WooCommerce payment areas (classic checkout and block checkout) and any element you mark with `data-zl-no-track`.
 
@@ -116,7 +116,7 @@ The plugin adds a paragraph about Agent Detection to the suggested privacy-polic
 
 * The browser configuration is the same for every visitor, contains no key that is secret and no per-visitor value, and is safe to cache.
 * The detector itself (`assets/js/ziplogger-agents.min.js`) is loaded only on pages where detection runs, after the main script.
-* Bypass caching for requests carrying the bot cookie (default `__zl_bv_bot`) and for checkout. Forward HEAD requests and the X-ZipLogger-Blocked response header.
+* Bypass caching for requests carrying the bot cookie (default `__zl_bv_bot`) and for checkout. Forward HEAD requests and the X-ZipLogger-Blocked response header. When an open page is blocked, the browser reloads it once with a unique `zl_blocked` parameter to get the block page; if a cache still answers with the normal page, a short message is shown instead.
 * A page served from a page cache or CDN never reaches PHP, so **path rules from ZipLogger cannot apply to cached pages**. Exclude the pages you want ZipLogger rules to protect from the cache, or protect them at the CDN.
 * Every challenge, block and error response is `no-store`.
 

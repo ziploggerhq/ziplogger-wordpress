@@ -364,6 +364,11 @@ class Test_Agents extends ZL_TestCase {
 			$response = $this->decide();
 			$this->assertSame( 403, $response['status'] );
 			$this->assertSame( 'bot', $response['headers']['X-ZipLogger-Blocked'] );
+			if ( 'GET' === $method ) {
+				$this->assertStringContainsString( '<p>Blocked. <a href="https://app.ziplogger.ai/verify?', $response['body'] );
+				$this->assertStringNotContainsString( '{{verifyUrl}}', $response['body'] );
+				$this->assertSame( 'no-store', $response['headers']['Cache-Control'] );
+			}
 			$this->assertStringContainsString( '__zl_bv=' . $bot . '; Path=/; Max-Age=600; HttpOnly', $response['headers']['Set-Cookie'] );
 		}
 		$this->protect( array( 'mode' => 'monitor' ) );
@@ -864,12 +869,22 @@ class Test_Agents extends ZL_TestCase {
 		$this->protect();
 		$this->install_policy();
 		$token                  = self::mint();
-		$_SERVER['REQUEST_URI'] = '/checkout/?a=1&__ZLBV=' . rawurlencode( $token ) . '&b=2';
+		$_SERVER['REQUEST_URI'] = '/checkout/?a=1&__ZLBV=' . rawurlencode( $token ) . '&zl_blocked=previous&b=2';
 		$r                      = $this->decide();
 		$this->assertSame( 302, $r['status'] );
 		$this->assertSame( 'http://example.org/checkout/?a=1&b=2', $r['headers']['Location'] );
 		$this->assertSame( 'no-store', $r['headers']['Cache-Control'] );
-		$this->assertSame( '__zl_bv=' . $token . '; Path=/; Max-Age=600; HttpOnly; SameSite=Lax', $r['headers']['Set-Cookie'] );
+		$cookies = $r['headers']['Set-Cookie'];
+		$this->assertSame( '__zl_bv=' . $token . '; Path=/; Max-Age=600; HttpOnly; SameSite=Lax', $cookies[0] );
+		$this->assertSame( '__zl_bv_bot=; Path=/; Max-Age=0; SameSite=Lax', $cookies[1] );
+		$this->assertMatchesRegularExpression( '/^__zl_bv_recovery=[A-Za-z0-9]{24}; Path=\//', $cookies[2] );
+
+		$this->post_to( 'index.php', '/wp-json/wc/store/v1/checkout' );
+		$_COOKIE['__zl_bv'] = $token;
+		$this->assertNull( $this->decide() );
+		$this->assertSame( 'verified_human', $this->last()['reason'] );
+		$_COOKIE['__zl_bv_bot'] = self::mint( array( 'cls' => 'bot', 'cat' => 'automated_browser', 'hs' => 0.05, 'sid' => 'fresh' ) );
+		$this->assertSame( 403, $this->decide()['status'] );
 	}
 
 	public function test_a_returned_bot_or_invalid_token_sets_no_cookie() {

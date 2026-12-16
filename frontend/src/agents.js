@@ -9,6 +9,11 @@
 import { randomId } from './util.js';
 
 const SECURITY_SESSION = 'zl_agent_session';
+const RECOVERY_SEEN = 'zl_agent_recovery';
+// One reload per page for the block page: a page cache can answer it with the normal page again.
+const BLOCK_PARAM = 'zl_blocked';
+const BLOCK_TRIED = 'zl_agent_block';
+const BLOCK_RETRY_MS = 60000;
 
 // Nothing inside these is measured at all: password fields, WooCommerce payment areas (classic checkout and
 // the block checkout) and anything the site marks with data-zl-no-track.
@@ -62,6 +67,7 @@ export function createAgentDetection(opts) {
   let attach = opts.attach || null;
   let loading = false;
   let checking = false;
+  let activeRecovery = '';
   const win = opts.win;
   const doc = opts.doc;
 
@@ -70,23 +76,50 @@ export function createAgentDetection(opts) {
   function actorClient() {
     if (!win || !opts.client.identity) return opts.client;
     let sessionId = randomId('sess');
+    let recovered = !!activeRecovery;
     try {
+      const seen = win.sessionStorage.getItem(RECOVERY_SEEN);
+      recovered = recovered || !!seen;
+      if (activeRecovery && activeRecovery !== seen) {
+        win.sessionStorage.removeItem(SECURITY_SESSION);
+        win.sessionStorage.removeItem(BLOCK_TRIED);
+        win.sessionStorage.removeItem('zl_bv');
+        win.sessionStorage.setItem(RECOVERY_SEEN, activeRecovery);
+      }
       const previous = win.sessionStorage.getItem(SECURITY_SESSION);
       if (/^sess_[0-9a-f]{20}$/.test(previous)) sessionId = previous;
       else win.sessionStorage.setItem(SECURITY_SESSION, sessionId);
     } catch (e) { /* page-local if storage is unavailable */ }
     return Object.create(opts.client, {
       identity: { get() {
-        if (consent.allows('analytics') || consent.allows('replay')) return opts.client.identity;
+        if (!recovered && (consent.allows('analytics') || consent.allows('replay'))) return opts.client.identity;
         return { sessionId, anonymousId: null };
       } },
     });
+  }
+
+  function recoveryMarker() {
+    try {
+      const prefix = cookieName() + '_recovery=';
+      const cookie = doc.cookie.split(/;\s*/).find(c => c.startsWith(prefix));
+      const value = cookie ? cookie.slice(prefix.length) : '';
+      return /^[A-Za-z0-9]{24}$/.test(value) ? value : '';
+    } catch (e) { return ''; }
+  }
+
+  function restartAfterRecovery() {
+    const marker = recoveryMarker();
+    if (!marker || marker === activeRecovery) return false;
+    stop();
+    start();
+    return true;
   }
 
   // Ask the origin to apply its actual rules, including Monitor, exemptions and category
   // switches. Never replay a POST, a checkout query string or a verification return URL.
   async function checkPage() {
     if (checking || !detector || !win || !doc || !consent.allows('browser')) return;
+    if (restartAfterRecovery()) return;
     checking = true;
     try {
       if (!doc.cookie.split(/;\s*/).some(c => c.startsWith(cookieName() + '_bot='))) return;
@@ -97,17 +130,39 @@ export function createAgentDetection(opts) {
       });
       if (!detector || !consent.allows('browser') || response.status !== 403 ||
           response.headers.get('X-ZipLogger-Blocked') !== 'bot') return;
-      const message = doc.createElement('h1');
-      message.textContent = 'This request was blocked because it looks automated.';
-      message.setAttribute('role', 'alert');
-      doc.body.replaceChildren(message);
+      if (restartAfterRecovery()) return;
+      showBlock(url);
       stop();
     } catch (e) { /* The origin still checks protected requests. */ }
     finally { checking = false; }
   }
 
+  // A top-level GET lets WordPress serve the configured HTML with its own CSP. It uses the checked URL, so it
+  // cannot resubmit a form or replay a query action, plus a unique parameter, so a page cache that ignores the
+  // bot cookie does not answer it. If the normal page comes back all the same, reloading again would never end:
+  // the message is shown in place instead.
+  function showBlock(url) {
+    const page = url.href;
+    let tried = new URL(win.location.href).searchParams.has(BLOCK_PARAM);
+    try {
+      const last = JSON.parse(win.sessionStorage.getItem(BLOCK_TRIED) || 'null');
+      if (last && last.page === page && Date.now() - last.at < BLOCK_RETRY_MS) tried = true;
+      win.sessionStorage.setItem(BLOCK_TRIED, JSON.stringify({ page, at: Date.now() }));
+    } catch (e) { /* the parameter alone ends the loop */ }
+    if (!tried) {
+      url.searchParams.set(BLOCK_PARAM, Date.now().toString(36));
+      win.location.replace(url.href);
+      return;
+    }
+    const message = doc.createElement('h1');
+    message.textContent = 'This request was blocked because it looks automated.';
+    message.setAttribute('role', 'alert');
+    doc.body.replaceChildren(message);
+  }
+
   function onVerdict(verdict) {
     if (!detector || verdict.classification !== 'bot' || !consent.allows('browser')) return;
+    if (restartAfterRecovery()) return;
     const token = detector.token();
     if (!token) return;
     // This is only for cookie lifetime. PHP verifies signature, site, expiry and browser.
@@ -139,6 +194,7 @@ export function createAgentDetection(opts) {
     try {
       const excludePaths = (Array.isArray(cfg.excludePaths) ? cfg.excludePaths : []).map(patternToRegExp).filter(Boolean);
       if (win && excludePaths.some(re => re.test(win.location.pathname))) { state = 'off'; return; }
+      activeRecovery = recoveryMarker();
       detector = attach(actorClient(), {
         enabled: true,
         platform: 'wordpress',
@@ -174,7 +230,7 @@ export function createAgentDetection(opts) {
 
   // Withdrawn consent: the token the detector kept (session storage and the script-set cookie) goes too.
   function forget() {
-    try { win.sessionStorage.removeItem(SECURITY_SESSION); } catch (e) { /* storage off */ }
+    try { win.sessionStorage.removeItem(SECURITY_SESSION); win.sessionStorage.removeItem(BLOCK_TRIED); win.sessionStorage.removeItem(RECOVERY_SEEN); } catch (e) { /* storage off */ }
     try { if (win && win.sessionStorage) win.sessionStorage.removeItem('zl_bv'); } catch (e) { /* storage off */ }
     try {
       doc.cookie = cookieName() + '_bot=; Path=/; Max-Age=0; SameSite=Lax';

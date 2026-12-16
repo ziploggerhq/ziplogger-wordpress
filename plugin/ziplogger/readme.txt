@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,10 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.3.4 =
+* Successful human verification clears the prior bot block and starts a fresh detection session. A new bot verdict can block the visit again.
+* After WordPress confirms a bot block on an open page, the browser opens the configured block page. If a page cache answers with the normal page instead, a short block message is shown.
 
 = 1.3.3 =
 * Agent Detection now keeps a tab-scoped security session when analytics and replay are off. A signed bot verdict takes precedence over an earlier human verification. In Enforce mode, the detector checks the open page with WordPress and displays a block when the server denies access.

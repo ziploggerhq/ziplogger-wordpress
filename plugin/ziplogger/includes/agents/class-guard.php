@@ -627,8 +627,18 @@ final class Guard {
 		$checked = Token::validate( $values[0], $policy, $ctx['userAgent'], null, Clock::time() );
 		// Only a token for a verified person becomes a cookie.
 		if ( 'valid' === $checked['status'] && is_array( $checked['claims'] ) && 'human' === $checked['claims']['classification'] ) {
-			$max_age               = max( 1, $checked['claims']['expiresAt'] - Clock::time() );
-			$headers['Set-Cookie'] = Agents::cookie_name( $policy ) . '=' . $values[0] . '; Path=/; Max-Age=' . $max_age . '; HttpOnly; SameSite=Lax' . ( is_ssl() ? '; Secure' : '' );
+			$max_age = max( 1, $checked['claims']['expiresAt'] - Clock::time() );
+			$cookie  = Agents::cookie_name( $policy );
+			$secure  = is_ssl() ? '; Secure' : '';
+			// The recovery marker lets the detector discard the previous session without exposing the human token.
+			$headers['Set-Cookie'] = array(
+				$cookie . '=' . $values[0] . '; Path=/; Max-Age=' . $max_age . '; HttpOnly; SameSite=Lax' . $secure,
+				$cookie . '_bot=; Path=/; Max-Age=0; SameSite=Lax' . $secure,
+				$cookie . '_recovery=' . wp_generate_password( 24, false ) . '; Path=/; Max-Age=' . $max_age . '; SameSite=Lax' . $secure,
+			);
+			$rest = array_filter( $rest, static function ( $part ) {
+				return 'zl_blocked' !== strtolower( urldecode( explode( '=', $part, 2 )[0] ) );
+			} );
 		}
 		// The site's own origin plus a path that cannot become "//other.example": no open redirect.
 		$clean        = '/' . ltrim( (string) preg_replace( '#[\x00-\x20]#', '', substr( $ctx['uri'], 0, $q ) ), '/\\' );
@@ -924,8 +934,10 @@ final class Guard {
 			status_header( $response['status'] );
 			nocache_headers();
 			foreach ( $response['headers'] as $name => $value ) {
-				$value = str_replace( array( "\r", "\n" ), '', (string) $value );
-				header( $name . ': ' . $value, 'Set-Cookie' !== $name );
+				foreach ( (array) $value as $line ) {
+					$line = str_replace( array( "\r", "\n" ), '', (string) $line );
+					header( $name . ': ' . $line, 'Set-Cookie' !== $name );
+				}
 			}
 		}
 		echo $response['body']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON, the policy's block page with its one placeholder escaped, or HTML built from escaped parts.
