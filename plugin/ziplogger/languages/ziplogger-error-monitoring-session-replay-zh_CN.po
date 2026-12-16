@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Chinese (China)\n"
 "Last-Translator: ZipLogger\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-15T18:13:45+00:00\n"
+"PO-Revision-Date: 2026-12-16T12:12:07+00:00\n"
 "POT-Creation-Date: 2026-12-15T00:20:37+00:00\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.2.0\n"
@@ -978,16 +978,16 @@ msgid "Effect on traffic"
 msgstr "对流量的影响"
 
 #: includes/admin/tabs/class-agent-detection.php:55
-msgid "Detection: a few small reports per page view while the visitor is being observed. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
-msgstr "检测：在观察访客期间，每次页面浏览发送几份小型报告。防护：此服务器在后台每分钟发送一次策略请求和一次决策报告；请求路径上不执行任何操作。"
+msgid "Detection uses a tab-scoped security ID and reports activity even after human verification. A bot verdict triggers a page check with this site. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
+msgstr "检测使用仅限当前标签页的安全 ID，并且在通过真人验证后仍会报告活动。机器人判定会触发向本站点检查该页面。防护：此服务器在后台每分钟发送一次策略请求和一次决策报告；请求路径上不执行任何操作。"
 
 #: includes/admin/tabs/class-agent-detection.php:56
 msgid "Caching"
 msgstr "缓存"
 
 #: includes/admin/tabs/class-agent-detection.php:56
-msgid "The local rule only covers form submissions, AJAX, add-to-cart and REST API writes, never plain page views, so cached pages are unaffected. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
-msgstr "本地规则仅涵盖表单提交、AJAX、加入购物车和 REST API 写入，绝不涵盖普通页面浏览，因此已缓存的页面不受影响。由页面缓存或 CDN 提供的页面不会运行 PHP，因此来自 ZipLogger 的路径规则也无法应用于这些页面。所有质询、拦截和错误响应都会被标记为 no-store。"
+msgid "The local rule also checks ordinary pages for a signed bot verdict. Bypass page caching for requests with the bot cookie. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
+msgstr "本地规则还会检查普通页面是否存在已签名的机器人判定。对于带有机器人 Cookie 的请求，请绕过页面缓存。由页面缓存或 CDN 提供的页面不会运行 PHP，因此来自 ZipLogger 的路径规则也无法应用于这些页面。所有质询、拦截和错误响应都会被标记为 no-store。"
 
 #: includes/admin/tabs/class-agent-detection.php:63
 msgid "Observation window"
@@ -1288,8 +1288,8 @@ msgid "Protection"
 msgstr "防护"
 
 #: includes/admin/tabs/class-agent-detection.php:247
-msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule. Start in Monitor mode and watch the decisions before you enforce."
-msgstr "在此服务器上检查验证令牌。涵盖登录、注册和密码重置、评论、WooCommerce 结账（包括区块结账）、加入购物车和账户表单、未登录访客的 admin-ajax、REST API 写入，以及在 ZipLogger 中设置的任何路径规则。本地规则绝不涵盖普通页面浏览。请先以监控模式开始，观察决策后再启用强制执行。"
+msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. A signed bot verdict also applies to page views and takes priority over earlier human verification. Start in Monitor mode and watch the decisions before you enforce."
+msgstr "在此服务器上检查验证令牌。涵盖登录、注册和密码重置、评论、WooCommerce 结账（包括区块结账）、加入购物车和账户表单、未登录访客的 admin-ajax、REST API 写入，以及在 ZipLogger 中设置的任何路径规则。已签名的机器人判定也适用于页面浏览，并且优先于先前的真人验证。请先以监控模式开始，观察决策后再启用强制执行。"
 
 #: includes/admin/tabs/class-agent-detection.php:253
 msgid "Check visitors on forms and APIs (needs the Bot Protection key)"
@@ -2496,30 +2496,30 @@ msgstr "ZipLogger 最近未确认密钥和防护规则。"
 msgid "Bot Protection is switched off in ZipLogger, so nothing is checked."
 msgstr "ZipLogger 中的机器人防护已关闭，因此不会检查任何内容。"
 
-#: includes/agents/class-guard.php:439
+#: includes/agents/class-guard.php:462
 msgid "Please confirm that you are a person, then place your order again."
 msgstr "请确认您是真人，然后重新下单。"
 
 #. translators: %s: address of the verification page.
-#: includes/agents/class-guard.php:451
+#: includes/agents/class-guard.php:474
 #, php-format
 msgid "Please confirm that you are a person, then try again: %s"
 msgstr "请确认您是真人，然后重试：%s"
 
-#: includes/agents/class-guard.php:459
-#: includes/agents/class-guard.php:470
+#: includes/agents/class-guard.php:482
+#: includes/agents/class-guard.php:493
 msgid "This request was blocked because it looks automated."
 msgstr "此请求看起来是自动化请求，已被拦截。"
 
-#: includes/agents/class-guard.php:476
+#: includes/agents/class-guard.php:499
 msgid "This page cannot check visitors right now. Please try again in a minute."
 msgstr "此页面目前无法检查访客。请一分钟后重试。"
 
-#: includes/agents/class-guard.php:481
+#: includes/agents/class-guard.php:504
 msgid "Please try again shortly"
 msgstr "请稍后重试"
 
-#: includes/agents/class-guard.php:508
+#: includes/agents/class-guard.php:531
 msgid "Verify now"
 msgstr "立即验证"
 

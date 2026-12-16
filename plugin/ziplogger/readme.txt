@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.4
+Stable tag: 1.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,10 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.3.5 =
+* Translations: the Agent Detection help texts changed in 1.3.3 are now translated in all 12 bundled languages.
+* No setting, collected data or behaviour changes.
 
 = 1.3.4 =
 * Successful human verification clears the prior bot block and starts a fresh detection session. A new bot verdict can block the visit again.

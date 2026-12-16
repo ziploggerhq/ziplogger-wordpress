@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T18:13:41+00:00\n"
-"Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.3.2\n"
+"POT-Creation-Date: 2026-12-16T12:12:05+00:00\n"
+"Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.3.5\n"
 "Report-Msgid-Bugs-To: https://ziplogger.ai/\n"
 "X-Domain: ziplogger-error-monitoring-session-replay\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -986,7 +986,7 @@ msgid "Effect on traffic"
 msgstr ""
 
 #: includes/admin/tabs/class-agent-detection.php:55
-msgid "Detection: a few small reports per page view while the visitor is being observed. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
+msgid "Detection uses a tab-scoped security ID and reports activity even after human verification. A bot verdict triggers a page check with this site. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
 msgstr ""
 
 #: includes/admin/tabs/class-agent-detection.php:56
@@ -994,7 +994,7 @@ msgid "Caching"
 msgstr ""
 
 #: includes/admin/tabs/class-agent-detection.php:56
-msgid "The local rule only covers form submissions, AJAX, add-to-cart and REST API writes, never plain page views, so cached pages are unaffected. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
+msgid "The local rule also checks ordinary pages for a signed bot verdict. Bypass page caching for requests with the bot cookie. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
 msgstr ""
 
 #: includes/admin/tabs/class-agent-detection.php:63
@@ -1297,7 +1297,7 @@ msgid "Protection"
 msgstr ""
 
 #: includes/admin/tabs/class-agent-detection.php:247
-msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule. Start in Monitor mode and watch the decisions before you enforce."
+msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. A signed bot verdict also applies to page views and takes priority over earlier human verification. Start in Monitor mode and watch the decisions before you enforce."
 msgstr ""
 
 #: includes/admin/tabs/class-agent-detection.php:253
@@ -2506,30 +2506,30 @@ msgstr ""
 msgid "Bot Protection is switched off in ZipLogger, so nothing is checked."
 msgstr ""
 
-#: includes/agents/class-guard.php:439
+#: includes/agents/class-guard.php:462
 msgid "Please confirm that you are a person, then place your order again."
 msgstr ""
 
 #. translators: %s: address of the verification page.
-#: includes/agents/class-guard.php:451
+#: includes/agents/class-guard.php:474
 #, php-format
 msgid "Please confirm that you are a person, then try again: %s"
 msgstr ""
 
-#: includes/agents/class-guard.php:459
-#: includes/agents/class-guard.php:470
+#: includes/agents/class-guard.php:482
+#: includes/agents/class-guard.php:493
 msgid "This request was blocked because it looks automated."
 msgstr ""
 
-#: includes/agents/class-guard.php:476
+#: includes/agents/class-guard.php:499
 msgid "This page cannot check visitors right now. Please try again in a minute."
 msgstr ""
 
-#: includes/agents/class-guard.php:481
+#: includes/agents/class-guard.php:504
 msgid "Please try again shortly"
 msgstr ""
 
-#: includes/agents/class-guard.php:508
+#: includes/agents/class-guard.php:531
 msgid "Verify now"
 msgstr ""
 

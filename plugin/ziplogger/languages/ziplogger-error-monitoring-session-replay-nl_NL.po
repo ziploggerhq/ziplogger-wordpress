@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Dutch\n"
 "Last-Translator: ZipLogger\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-15T18:13:45+00:00\n"
+"PO-Revision-Date: 2026-12-16T12:12:07+00:00\n"
 "POT-Creation-Date: 2026-12-15T00:20:37+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.2.0\n"
@@ -985,16 +985,16 @@ msgid "Effect on traffic"
 msgstr "Effect op verkeer"
 
 #: includes/admin/tabs/class-agent-detection.php:55
-msgid "Detection: a few small reports per page view while the visitor is being observed. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
-msgstr "Detectie: een paar kleine meldingen per paginaweergave terwijl de bezoeker wordt geobserveerd. Bescherming: één beleidsverzoek per minuut en één beslissingsrapport per minuut vanaf deze server, op de achtergrond; niets in het pad van het verzoek."
+msgid "Detection uses a tab-scoped security ID and reports activity even after human verification. A bot verdict triggers a page check with this site. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
+msgstr "De detectie gebruikt een beveiligings-ID dat tot het tabblad beperkt is en meldt activiteit ook na menselijke verificatie. Een botoordeel leidt tot een controle van de pagina bij deze site. Bescherming: één beleidsverzoek per minuut en één beslissingsrapport per minuut vanaf deze server, op de achtergrond; niets in het pad van het verzoek."
 
 #: includes/admin/tabs/class-agent-detection.php:56
 msgid "Caching"
 msgstr "Caching"
 
 #: includes/admin/tabs/class-agent-detection.php:56
-msgid "The local rule only covers form submissions, AJAX, add-to-cart and REST API writes, never plain page views, so cached pages are unaffected. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
-msgstr "De lokale regel dekt alleen formulierverzendingen, AJAX, toevoegen aan winkelwagen en schrijfacties via de REST API, nooit gewone paginaweergaven, dus pagina's in de cache worden niet beïnvloed. Pagina's die door een paginacache of CDN worden geleverd, draaien geen PHP, dus padregels van ZipLogger kunnen er ook niet op worden toegepast. Elke verificatie-, blokkeer- en foutrespons wordt als no-store gemarkeerd."
+msgid "The local rule also checks ordinary pages for a signed bot verdict. Bypass page caching for requests with the bot cookie. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
+msgstr "De lokale regel controleert ook gewone pagina's op een ondertekend botoordeel. Omzeil de paginacache voor verzoeken met de botcookie. Pagina's die door een paginacache of CDN worden geleverd, draaien geen PHP, dus padregels van ZipLogger kunnen er ook niet op worden toegepast. Elke verificatie-, blokkeer- en foutrespons wordt als no-store gemarkeerd."
 
 #: includes/admin/tabs/class-agent-detection.php:63
 msgid "Observation window"
@@ -1296,8 +1296,8 @@ msgid "Protection"
 msgstr "Bescherming"
 
 #: includes/admin/tabs/class-agent-detection.php:247
-msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule. Start in Monitor mode and watch the decisions before you enforce."
-msgstr "Controleert het verificatietoken op deze server. Dekt inloggen, registratie en wachtwoordherstel, reacties, het afrekenen van WooCommerce (inclusief de blok-checkout), toevoegen aan winkelwagen en accountformulieren, admin-ajax voor bezoekers die niet zijn ingelogd, en schrijfacties via de REST API, plus alle padregels die in ZipLogger zijn ingesteld. Gewone paginaweergaven vallen nooit onder de lokale regel. Begin in de modus Monitoren en bekijk de beslissingen voordat je overschakelt naar Afdwingen."
+msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. A signed bot verdict also applies to page views and takes priority over earlier human verification. Start in Monitor mode and watch the decisions before you enforce."
+msgstr "Controleert het verificatietoken op deze server. Dekt inloggen, registratie en wachtwoordherstel, reacties, het afrekenen van WooCommerce (inclusief de blok-checkout), toevoegen aan winkelwagen en accountformulieren, admin-ajax voor bezoekers die niet zijn ingelogd, en schrijfacties via de REST API, plus alle padregels die in ZipLogger zijn ingesteld. Een ondertekend botoordeel geldt ook voor paginaweergaven en heeft voorrang op een eerdere menselijke verificatie. Begin in de modus Monitoren en bekijk de beslissingen voordat je overschakelt naar Afdwingen."
 
 #: includes/admin/tabs/class-agent-detection.php:253
 msgid "Check visitors on forms and APIs (needs the Bot Protection key)"
@@ -2505,30 +2505,30 @@ msgstr "ZipLogger heeft de sleutel en de beschermingsregels de laatste tijd niet
 msgid "Bot Protection is switched off in ZipLogger, so nothing is checked."
 msgstr "Bot Protection is uitgeschakeld in ZipLogger, dus er wordt niets gecontroleerd."
 
-#: includes/agents/class-guard.php:439
+#: includes/agents/class-guard.php:462
 msgid "Please confirm that you are a person, then place your order again."
 msgstr "Bevestig dat je een mens bent en plaats je bestelling daarna opnieuw."
 
 #. translators: %s: address of the verification page.
-#: includes/agents/class-guard.php:451
+#: includes/agents/class-guard.php:474
 #, php-format
 msgid "Please confirm that you are a person, then try again: %s"
 msgstr "Bevestig dat je een mens bent en probeer het daarna opnieuw: %s"
 
-#: includes/agents/class-guard.php:459
-#: includes/agents/class-guard.php:470
+#: includes/agents/class-guard.php:482
+#: includes/agents/class-guard.php:493
 msgid "This request was blocked because it looks automated."
 msgstr "Dit verzoek is geblokkeerd omdat het geautomatiseerd lijkt."
 
-#: includes/agents/class-guard.php:476
+#: includes/agents/class-guard.php:499
 msgid "This page cannot check visitors right now. Please try again in a minute."
 msgstr "Deze pagina kan bezoekers op dit moment niet controleren. Probeer het over een minuut opnieuw."
 
-#: includes/agents/class-guard.php:481
+#: includes/agents/class-guard.php:504
 msgid "Please try again shortly"
 msgstr "Probeer het zo meteen opnieuw"
 
-#: includes/agents/class-guard.php:508
+#: includes/agents/class-guard.php:531
 msgid "Verify now"
 msgstr "Nu verifiëren"
 

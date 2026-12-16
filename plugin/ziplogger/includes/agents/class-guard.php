@@ -325,7 +325,7 @@ final class Guard {
 		if ( '' !== $bot_token && 'block' === $decision['action'] && 'bot' === $decision['reason'] ) {
 			$response['headers']['X-ZipLogger-Blocked'] = 'bot';
 			// Replace the former human cookie at the origin, even if it was HttpOnly.
-			$ttl = max( 1, $checked['claims']['expiresAt'] - $now );
+			$ttl                               = max( 1, $checked['claims']['expiresAt'] - $now );
 			$response['headers']['Set-Cookie'] = Agents::cookie_name( $policy ) . '=' . $bot_token . '; Path=/; Max-Age=' . $ttl . '; HttpOnly; SameSite=Lax' . ( is_ssl() ? '; Secure' : '' );
 		}
 		return $response;
@@ -636,9 +636,12 @@ final class Guard {
 				$cookie . '_bot=; Path=/; Max-Age=0; SameSite=Lax' . $secure,
 				$cookie . '_recovery=' . wp_generate_password( 24, false ) . '; Path=/; Max-Age=' . $max_age . '; SameSite=Lax' . $secure,
 			);
-			$rest = array_filter( $rest, static function ( $part ) {
-				return 'zl_blocked' !== strtolower( urldecode( explode( '=', $part, 2 )[0] ) );
-			} );
+			$rest                  = array_filter(
+				$rest,
+				static function ( $part ) {
+					return 'zl_blocked' !== strtolower( urldecode( explode( '=', $part, 2 )[0] ) );
+				}
+			);
 		}
 		// The site's own origin plus a path that cannot become "//other.example": no open redirect.
 		$clean        = '/' . ltrim( (string) preg_replace( '#[\x00-\x20]#', '', substr( $ctx['uri'], 0, $q ) ), '/\\' );

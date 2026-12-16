@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Turkish\n"
 "Last-Translator: ZipLogger\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-15T18:13:45+00:00\n"
+"PO-Revision-Date: 2026-12-16T12:12:07+00:00\n"
 "POT-Creation-Date: 2026-12-15T00:20:37+00:00\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "Project-Id-Version: ZipLogger: Monitoring & Session Replay 1.2.0\n"
@@ -985,16 +985,16 @@ msgid "Effect on traffic"
 msgstr "Trafiğe etkisi"
 
 #: includes/admin/tabs/class-agent-detection.php:55
-msgid "Detection: a few small reports per page view while the visitor is being observed. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
-msgstr "Algılama: ziyaretçi gözlemlenirken sayfa görüntüleme başına birkaç küçük rapor. Koruma: bu sunucudan arka planda dakikada bir politika isteği ve dakikada bir karar raporu; istek yolunda hiçbir şey yapılmaz."
+msgid "Detection uses a tab-scoped security ID and reports activity even after human verification. A bot verdict triggers a page check with this site. Protection: one policy request a minute and one decision report a minute from this server, in the background; nothing on the request path."
+msgstr "Algılama, sekmeyle sınırlı bir güvenlik kimliği kullanır ve insan doğrulamasından sonra bile etkinliği bildirir. Bot kararı, sayfanın bu siteyle kontrol edilmesini tetikler. Koruma: bu sunucudan arka planda dakikada bir politika isteği ve dakikada bir karar raporu; istek yolunda hiçbir şey yapılmaz."
 
 #: includes/admin/tabs/class-agent-detection.php:56
 msgid "Caching"
 msgstr "Önbelleğe alma"
 
 #: includes/admin/tabs/class-agent-detection.php:56
-msgid "The local rule only covers form submissions, AJAX, add-to-cart and REST API writes, never plain page views, so cached pages are unaffected. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
-msgstr "Yerel kural yalnızca form gönderimlerini, AJAX'ı, sepete eklemeyi ve REST API yazma işlemlerini kapsar, düz sayfa görüntülemelerini asla kapsamaz; bu nedenle önbelleğe alınmış sayfalar etkilenmez. Sayfa önbelleği veya CDN tarafından sunulan sayfalar PHP çalıştırmaz, bu yüzden ZipLogger'dan gelen yol kuralları da bunlara uygulanamaz. Her doğrulama isteği (challenge), engelleme ve hata yanıtı no-store olarak işaretlenir."
+msgid "The local rule also checks ordinary pages for a signed bot verdict. Bypass page caching for requests with the bot cookie. Pages served by a page cache or CDN do not run PHP, so path rules from ZipLogger cannot apply to them either. Every challenge, block and error response is marked no-store."
+msgstr "Yerel kural, sıradan sayfalarda da imzalı bir bot kararı olup olmadığını kontrol eder. Bot çerezini içeren istekler için sayfa önbelleğini atlayın. Sayfa önbelleği veya CDN tarafından sunulan sayfalar PHP çalıştırmaz, bu yüzden ZipLogger'dan gelen yol kuralları da bunlara uygulanamaz. Her doğrulama isteği (challenge), engelleme ve hata yanıtı no-store olarak işaretlenir."
 
 #: includes/admin/tabs/class-agent-detection.php:63
 msgid "Observation window"
@@ -1296,8 +1296,8 @@ msgid "Protection"
 msgstr "Koruma"
 
 #: includes/admin/tabs/class-agent-detection.php:247
-msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. Plain page views are never covered by the local rule. Start in Monitor mode and watch the decisions before you enforce."
-msgstr "Doğrulama token'ını bu sunucuda kontrol eder. Giriş, kayıt ve parola sıfırlama, yorumlar, WooCommerce ödeme sayfası (blok ödeme sayfası dahil), sepete ekleme ve hesap formları, oturum açmamış ziyaretçiler için admin-ajax ve REST API yazma işlemlerinin yanı sıra ZipLogger'da ayarlanan tüm yol kurallarını kapsar. Düz sayfa görüntülemeleri hiçbir zaman yerel kuralın kapsamında değildir. İzleme modunda başlayın ve yaptırıma geçmeden önce kararları izleyin."
+msgid "Checks the verification token on this server. Covers login, registration and password reset, comments, WooCommerce checkout (including the block checkout), add-to-cart and account forms, admin-ajax for visitors who are not signed in, and REST API writes, plus any path rules set in ZipLogger. A signed bot verdict also applies to page views and takes priority over earlier human verification. Start in Monitor mode and watch the decisions before you enforce."
+msgstr "Doğrulama token'ını bu sunucuda kontrol eder. Giriş, kayıt ve parola sıfırlama, yorumlar, WooCommerce ödeme sayfası (blok ödeme sayfası dahil), sepete ekleme ve hesap formları, oturum açmamış ziyaretçiler için admin-ajax ve REST API yazma işlemlerinin yanı sıra ZipLogger'da ayarlanan tüm yol kurallarını kapsar. İmzalı bir bot kararı sayfa görüntülemeleri için de geçerlidir ve daha önceki insan doğrulamasından önceliklidir. İzleme modunda başlayın ve yaptırıma geçmeden önce kararları izleyin."
 
 #: includes/admin/tabs/class-agent-detection.php:253
 msgid "Check visitors on forms and APIs (needs the Bot Protection key)"
@@ -2505,30 +2505,30 @@ msgstr "ZipLogger yakın zamanda anahtarı ve koruma kurallarını onaylamadı."
 msgid "Bot Protection is switched off in ZipLogger, so nothing is checked."
 msgstr "Bot Koruması ZipLogger'da kapalı, bu nedenle hiçbir şey kontrol edilmiyor."
 
-#: includes/agents/class-guard.php:439
+#: includes/agents/class-guard.php:462
 msgid "Please confirm that you are a person, then place your order again."
 msgstr "Lütfen insan olduğunuzu doğrulayın, ardından siparişinizi yeniden verin."
 
 #. translators: %s: address of the verification page.
-#: includes/agents/class-guard.php:451
+#: includes/agents/class-guard.php:474
 #, php-format
 msgid "Please confirm that you are a person, then try again: %s"
 msgstr "Lütfen insan olduğunuzu doğrulayın, ardından tekrar deneyin: %s"
 
-#: includes/agents/class-guard.php:459
-#: includes/agents/class-guard.php:470
+#: includes/agents/class-guard.php:482
+#: includes/agents/class-guard.php:493
 msgid "This request was blocked because it looks automated."
 msgstr "Bu istek otomatik göründüğü için engellendi."
 
-#: includes/agents/class-guard.php:476
+#: includes/agents/class-guard.php:499
 msgid "This page cannot check visitors right now. Please try again in a minute."
 msgstr "Bu sayfa şu anda ziyaretçileri kontrol edemiyor. Lütfen bir dakika sonra tekrar deneyin."
 
-#: includes/agents/class-guard.php:481
+#: includes/agents/class-guard.php:504
 msgid "Please try again shortly"
 msgstr "Lütfen kısa bir süre sonra tekrar deneyin"
 
-#: includes/agents/class-guard.php:508
+#: includes/agents/class-guard.php:531
 msgid "Verify now"
 msgstr "Şimdi doğrula"
 
