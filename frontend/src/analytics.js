@@ -1,7 +1,8 @@
 // Product analytics: page views, client-side navigation, allowlisted interactions, custom events.
 //
 // Nothing is collected that the administrator or the site's own code did not name:
-//   - page views carry the path (no query string), the page type WordPress reports, and the referrer HOST;
+//   - page views carry the path (no query string), the page type WordPress reports, the referrer HOST, and
+//     on the landing page the five utm_* campaign tags (nothing else from the query string);
 //   - interactions are recorded only for elements matching an allowlisted selector, or carrying an
 //     explicit data-ziplogger-event attribute; the event holds the matched SELECTOR, never the element's
 //     text, value or attributes;
@@ -10,6 +11,9 @@
 // has not been granted.
 
 import { safePath, parseUrl, hostOf, cleanProperties, eventName, guard, sampledIn, truncate, isSensitiveKey } from './util.js';
+
+/** Campaign tags a page view may carry: link labels chosen by the site owner, not visitor data. */
+export const CAMPAIGN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
 /**
  * Replace the identifier that follows a sensitive WooCommerce endpoint slug ("order-received/123").
@@ -41,6 +45,19 @@ export function createAnalytics(ctx) {
 
   function currentPath() {
     return maskEndpointIds(safePath(win.location.href), sensitiveSlugs);
+  }
+
+  /** The five utm_* campaign tags of the address the visitor landed on. Nothing else from the query string. */
+  function campaignTags() {
+    const tags = {};
+    try {
+      const params = new URLSearchParams(win.location.search || '');
+      for (let i = 0; i < CAMPAIGN.length; i++) {
+        const value = params.get(CAMPAIGN[i]);
+        if (value) tags[CAMPAIGN[i]] = truncate(value, 200);
+      }
+    } catch (e) { /* an unreadable query has no campaign */ }
+    return tags;
   }
 
   function requestId() {
@@ -78,6 +95,7 @@ export function createAnalytics(ctx) {
         else props.navigation = 'internal';
       }
     } catch (e) { /* no referrer */ }
+    if (how === 'load') Object.assign(props, campaignTags());
     emit('page_view', props);
   }
 

@@ -2,8 +2,8 @@
   "generator": "ziplogger-wordpress-frontend",
   "bundles": {
     "ziplogger.min.js": {
-      "bytes": 87315,
-      "sha256": "5eec09c87a99a3324cd95165f1bfa90595a6705fed80a2e6deeb7e6fa4cfecc0",
+      "bytes": 87589,
+      "sha256": "48eb57dd3e813efced66c7e853d397ecd776b4305f7865ce373eb55d123cae4c",
       "source": "src/entry.js"
     },
     "ziplogger-recorder.min.js": {

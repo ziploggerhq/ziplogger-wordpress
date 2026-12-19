@@ -57,7 +57,8 @@ test('after consent the current page is counted once, with a path only and the p
   assert.equal(ev[0].properties.navigation, 'load');
   assert.ok(!('url' in ev[0]) && !('page' in ev[0]), 'the SDK added no page context');
   const raw = JSON.stringify(ev[0]);
-  assert.ok(!raw.includes('secret') && !raw.includes('utm_source'), 'no query string anywhere');
+  assert.ok(!raw.includes('secret') && !raw.includes('token'), 'nothing from the query string but campaign tags');
+  assert.equal(ev[0].properties.utm_source, 'x');
   assert.match(ev[0].anonymousId, /^anon_[0-9a-f]{20}$/);
   assert.match(ev[0].sessionId, /^sess_[0-9a-f]{20}$/);
   assert.equal(ev[0].userId, undefined);
@@ -97,6 +98,28 @@ test('a whole-page load from another site sends its host; from this site, only t
     assert.deepEqual({ navigation: p.navigation, referrerHost: p.referrerHost }, { referrerHost: undefined, ...expected }, referrer);
     assert.ok(!JSON.stringify(env.events()).includes('orderby') && !JSON.stringify(env.events()).includes('/cart/'), 'no referring path');
   }
+});
+
+test('the landing page view carries the five utm_* tags, scrubbed, and nothing else from the query', async () => {
+  const url = 'https://shop.example.test/shop/?utm_source=newsletter&utm_medium=email&utm_campaign=december_launch'
+    + '&utm_term=blue%20shirt&utm_content=jane%40example.com&utm_id=7&gclid=abc&email=a%40b.c';
+  const { a, consent, client } = setup({}, { url });
+  consent.grant('analytics');
+  a.start();
+  env.win.history.pushState({}, '', '/cart/?utm_campaign=other');
+  await env.settle(10);
+  await client.flush();
+  const [landing, next] = env.events().map((e) => e.properties);
+  assert.equal(landing.path, '/shop/');
+  assert.equal(landing.utm_source, 'newsletter');
+  assert.equal(landing.utm_medium, 'email');
+  assert.equal(landing.utm_campaign, 'december_launch');
+  assert.equal(landing.utm_term, 'blue shirt');
+  assert.ok(!String(landing.utm_content).includes('jane@example.com'), 'an email in a tag is scrubbed');
+  assert.ok(!('utm_id' in landing) && !('gclid' in landing) && !('email' in landing));
+  assert.ok(!JSON.stringify(env.events()).includes('a@b.c') && !JSON.stringify(env.events()).includes('abc'));
+  assert.equal(next.navigation, 'spa');
+  assert.ok(!Object.keys(next).some((k) => k.startsWith('utm_')), 'client-side navigations carry no tags');
 });
 
 test('a thank-you URL is reported without the order number', async () => {

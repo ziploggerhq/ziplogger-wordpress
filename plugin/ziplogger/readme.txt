@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,7 +47,7 @@ The service address is `https://app.ziplogger.ai` unless you enter your own (sel
 * **Tracing** (from your web server, with your server key; and from the browser if you enable that): request spans with the method, a route name (never the URL), status, duration, number of database queries and memory use, and outbound request spans with host, method, status and duration.
 * **Slow SQL queries** (part of tracing, with your server key): database queries slower than your threshold and query shapes a request repeats many times, with their duration, the plugin or theme that ran them, the route, the database type and version, and the active theme. SQL text follows the setting of your ZipLogger environment: until ZipLogger reports that it keeps full statements, every value in a statement is replaced with `?` on your site before anything is sent. Query parameters are never sent.
 * **Browser monitoring** (sent by the visitor's browser with your browser key, on the visitor's pages): JavaScript errors and failing or slow requests (sanitized message and stack; the page path without its query string; the host, method, status and duration of requests), page-load timing and Core Web Vitals. Nothing is stored on the visitor's device.
-* **Analytics** (sent by the visitor's browser, by default only after the visitor consents): page views, client-side navigation, the interactions you allowlist and custom events, tied together by a random identifier stored in the visitor's browser. Optionally a one-way pseudonym of a signed-in user.
+* **Analytics** (sent by the visitor's browser, by default only after the visitor consents): page views (the path and, on the page a visitor lands on, the link's `utm_*` campaign tags; never the rest of the query string), client-side navigation, the interactions you allowlist and custom events, tied together by a random identifier stored in the visitor's browser. Optionally a one-way pseudonym of a signed-in user.
 * **Session replay** (sent by the visitor's browser, only for a sample of sessions and only after the visitor consents): a recording of the page in which all text and form fields are masked; payment and password fields, and the sign-in, account, cart and checkout pages, are never recorded.
 * **Agent Detection** (sent by the visitor's browser with your browser key, under the "browser" consent category): timing statistics of pointer movement, scrolling and key presses, with the user agent and the page path; never positions, typed text, passwords, payment details or form values. A visitor recognised as a person gets a short-lived signed token in a first-party cookie. **Protection** (from your web server, with your Bot Protection key): the protection policy is fetched once a minute, and counts and samples of decisions (path, method, outcome, reason, category; no IP addresses, cookies or form contents) are reported once a minute.
 * **Dashboard** (your web server asks ZipLogger, with your read key, only for administrators): recent errors, trends, Core Web Vitals, request statistics and traces of your own site, for display in the WordPress admin.
@@ -142,6 +142,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.3.8 =
+* Analytics: the page view of the page a visitor lands on now carries the link's five campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`), so ZipLogger's Traffic page shows which newsletter, post or ad brought the visit. Nothing else from the query string is sent, and the tags are scrubbed like every other value.
 
 = 1.3.7 =
 * Analytics: a visitor who opens another page of your site through a link (a whole page load, not client-side navigation) is now reported as moving inside the site, not as a new direct visit. ZipLogger's Traffic page counts only real arrivals. The referring page's path is still never sent.
