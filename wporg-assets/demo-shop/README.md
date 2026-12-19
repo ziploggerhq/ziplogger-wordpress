@@ -12,6 +12,7 @@ records. Nothing is for sale. This folder holds the sources of the parts that ar
 | Payment | Cash on delivery, renamed "Demo payment (no money is taken)"; no other gateway |
 | Consent banner | Custom HTML block in the footer template part; "Privacy choices" link in the footer |
 | Live panels | Snippet "ZipLogger demo shop: live panels" (`ziplogger-demo-live.php`), shown on the tour page |
+| "Sent from this page" card | Snippet id 9 "ZipLogger demo shop: sent-from-this-page strip" (`ziplogger-demo-strip.php`), front end only, on shop, product, cart, checkout and the tour page |
 | Checkout trimming and order cleanup | Snippet "ZipLogger demo shop helpers" (`ziplogger-demo-shop.php`) |
 | Styles | Additional CSS in the global styles (sections "Demo shop", "Consent banner", "Live panels") |
 
@@ -50,6 +51,18 @@ requests are removed, and the answer is cached for five minutes. SiteGround cach
 tour page adds a five-minute window number to the URL.
 
 The read interface has no query for product analytics or replays, so the tour shows those as "in the workspace".
+
+## "Sent from this page" card
+
+A small card at the bottom left of the demo shop pages lists what the page has sent to ZipLogger and which screen of
+the ZipLogger app shows it. A line turns to "sent" only when the browser's resource timing shows a request to the
+matching endpoint (`/ingest/v1/logs`, `/ingest/v1/events`, `/ingest/v1/replay`, `/v1/traces`); consent comes from
+`ZipLoggerWP.status()`. It reads nothing from ZipLogger and uses no key. Cart and checkout start closed; it sits
+above the WooCommerce store notice. `$shots` in the snippet holds the media-library URLs of ZipLogger screenshots (media 87-94, `ziplogger-app-*.jpg`,
+taken 2026-12-19 from workspace ziplogger-wp with the user's name and the City column hidden), one per line ("See it"
+opens it). The same eight screens are the gallery "What the shop owner sees in ZipLogger" on the tour page.
+
+After editing the snippet: purge the SiteGround cache (admin bar).
 
 ## Rebuilding the product images
 
