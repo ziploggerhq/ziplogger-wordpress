@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,9 @@ If you created a drop rule in ZipLogger (Log processing), logs that match it are
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.3.7 =
+* Analytics: a visitor who opens another page of your site through a link (a whole page load, not client-side navigation) is now reported as moving inside the site, not as a new direct visit. ZipLogger's Traffic page counts only real arrivals. The referring page's path is still never sent.
 
 = 1.3.6 =
 * When a request from inside a page is blocked (AJAX, REST, the block checkout), the visitor sees ZipLogger's popup with a button to verify and come back to the same page. Its texts, colours and logo are set in ZipLogger, next to the block page.

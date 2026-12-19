@@ -70,8 +70,13 @@ export function createAnalytics(ctx) {
     const props = { navigation: how };
     try {
       const ref = doc.referrer ? parseUrl(doc.referrer) : null;
-      const own = win.location.hostname.toLowerCase();
-      if (how === 'load' && ref && ref.hostname && ref.hostname.toLowerCase() !== own) props.referrerHost = hostOf(doc.referrer);
+      const bare = (h) => h.toLowerCase().replace(/^www\./, '');
+      if (how === 'load' && ref && ref.hostname) {
+        // From another site: its host only. From this site (a link or form that loaded a whole page): only that it
+        // was internal, so ZipLogger does not count it as a new arrival. The referring path is never sent.
+        if (bare(ref.hostname) !== bare(win.location.hostname)) props.referrerHost = hostOf(doc.referrer);
+        else props.navigation = 'internal';
+      }
     } catch (e) { /* no referrer */ }
     emit('page_view', props);
   }

@@ -7,7 +7,7 @@ import { JSDOM } from 'jsdom';
 
 export function setupDom(options = {}) {
   const url = options.url || 'https://shop.example.test/';
-  const dom = new JSDOM(options.html || '<!doctype html><html><head></head><body></body></html>', { url, pretendToBeVisual: true });
+  const dom = new JSDOM(options.html || '<!doctype html><html><head></head><body></body></html>', { url, referrer: options.referrer, pretendToBeVisual: true });
   const win = dom.window;
 
   const define = (name, value) => Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });

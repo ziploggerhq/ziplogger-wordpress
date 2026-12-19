@@ -10,7 +10,7 @@ const { installNavigation } = await import('../src/navigation.js');
 const { createAnalytics, maskEndpointIds } = await import('../src/analytics.js');
 
 function setup(analytics = {}, options = {}) {
-  env = setupDom({ url: options.url || 'https://shop.example.test/product/blue-shirt?utm_source=x&token=secret', html: options.html });
+  env = setupDom({ url: options.url || 'https://shop.example.test/product/blue-shirt?utm_source=x&token=secret', html: options.html, referrer: options.referrer });
   const cfg = baseConfig({ modules: { analytics: true }, analytics: { pageViews: true, spaNavigation: true, interactions: false, selectors: [], identify: false, sampleRate: 100, ...analytics }, page: { type: 'product', replay: true, sensitiveEndpoints: ['order-received', 'view-order'] } });
   const consent = createConsent(cfg.consent, { win: env.win, doc: env.doc });
   const identity = createIdentity({ win: env.win }, consent, () => {});
@@ -79,6 +79,24 @@ test('client-side navigation produces a page view per new path, not per call', a
   assert.deepEqual(paths, ['/product/blue-shirt', '/cart/', '/shop/']);
   assert.ok(env.events().slice(1).every((e) => e.properties.navigation === 'spa'));
   assert.ok(!JSON.stringify(env.events()).includes('SAVE10'));
+});
+
+test('a whole-page load from another site sends its host; from this site, only that it was internal', async () => {
+  const cases = [
+    ['https://www.google.com/search?q=blue+shirt', { navigation: 'load', referrerHost: 'www.google.com' }],
+    ['https://shop.example.test/shop/?orderby=price', { navigation: 'internal' }],
+    ['https://www.shop.example.test/cart/', { navigation: 'internal' }],
+    ['', { navigation: 'load' }],
+  ];
+  for (const [referrer, expected] of cases) {
+    const { a, consent, client } = setup({}, { referrer: referrer || undefined });
+    consent.grant('analytics');
+    a.start();
+    await client.flush();
+    const p = env.events()[0].properties;
+    assert.deepEqual({ navigation: p.navigation, referrerHost: p.referrerHost }, { referrerHost: undefined, ...expected }, referrer);
+    assert.ok(!JSON.stringify(env.events()).includes('orderby') && !JSON.stringify(env.events()).includes('/cart/'), 'no referring path');
+  }
 });
 
 test('a thank-you URL is reported without the order number', async () => {
