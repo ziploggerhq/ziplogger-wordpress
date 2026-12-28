@@ -13,6 +13,7 @@ records. Nothing is for sale. This folder holds the sources of the parts that ar
 | Consent banner | Custom HTML block in the footer template part; "Privacy choices" link in the footer |
 | Live panels | Snippet "ZipLogger demo shop: live panels" (`ziplogger-demo-live.php`), shown on the tour page |
 | "Sent from this page" card | Snippet id 9 "ZipLogger demo shop: sent-from-this-page strip" (`ziplogger-demo-strip.php`), front end only, on shop, product, cart, checkout and the tour page |
+| Engage (messages, tours, surveys) | Snippet id 10 "ZipLogger demo shop: Engage" (`ziplogger-demo-engage.php`), front end only, on every page, only with analytics consent. Loads `@ziplogger/browser` 0.17.0 from jsDelivr; what it shows is managed in ZipLogger > Engage. The same snippet serves the push service worker at `/ziplogger-sw.js` and adds the footer button "Get plugin news as notifications" (asks only on a click, turns off again, unsubscribes when consent is withdrawn) |
 | Checkout trimming and order cleanup | Snippet "ZipLogger demo shop helpers" (`ziplogger-demo-shop.php`) |
 | Styles | Additional CSS in the global styles (sections "Demo shop", "Consent banner", "Live panels") |
 
