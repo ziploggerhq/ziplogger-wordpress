@@ -1,5 +1,5 @@
 === Vanraso: Monitoring & Session Replay ===
-Contributors: ahaliav
+Contributors: vanraso
 Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
