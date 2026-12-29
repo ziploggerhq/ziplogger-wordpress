@@ -1,6 +1,6 @@
 <?php
 /**
- * Read-only access to ZipLogger, for the dashboard: server side, with its own least-privilege key.
+ * Read-only access to Vanraso, for the dashboard: server side, with its own least-privilege key.
  *
  * @package ZipLogger
  */
@@ -16,18 +16,18 @@ use ZipLogger\WordPress\Transport;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The only thing this plugin reads back from ZipLogger is what the workspace exposes through its
+ * The only thing this plugin reads back from Vanraso is what the workspace exposes through its
  * Grafana-compatible query surface (/grafana/health, /grafana/loki/..., /grafana/prometheus/...,
  * /grafana/tempo/...), which accepts an API key with the READ scope. That is the whole trust model:
  *
  *  - The read key is a separate credential, checked to be different from the server and browser keys, and
  *    it is used here, on the server, and nowhere else. It is never printed, never in a URL, never sent to
- *    a browser: the admin screen asks WordPress (admin-ajax, capability + nonce), WordPress asks ZipLogger.
+ *    a browser: the admin screen asks WordPress (admin-ajax, capability + nonce), WordPress asks Vanraso.
  *  - Nobody is asked for a personal login token or a password. A visitor to the dashboard needs nothing.
  *  - Requests go only to the configured endpoint, over verified HTTPS, without redirects (a redirect
  *    would carry the key to another host), with a short timeout and a response size limit, and through the
  *    same SSRF checks as delivery.
- *  - Answers are cached briefly, so opening the dashboard does not become a query load on ZipLogger.
+ *  - Answers are cached briefly, so opening the dashboard does not become a query load on Vanraso.
  *
  * Nothing here is verified against the live service by this plugin's own tests: the request and response
  * shapes come from the service's source code and are exercised against a local
@@ -41,7 +41,7 @@ final class Remote {
 	const ERROR_TTL = 15;
 
 	/**
-	 * Why the dashboard cannot read from ZipLogger right now, or '' when it can.
+	 * Why the dashboard cannot read from Vanraso right now, or '' when it can.
 	 *
 	 * @return string
 	 */
@@ -73,7 +73,7 @@ final class Remote {
 		$key  = Settings::read_key();
 		$base = Settings::endpoint_base();
 		if ( 0 !== strpos( $path, '/grafana/' ) ) {
-			return self::fail( 'path', __( 'Only ZipLogger\'s read interface can be queried from here.', 'ziplogger-error-monitoring-session-replay' ) );
+			return self::fail( 'path', __( 'Only Vanraso\'s read interface can be queried from here.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
 		$problem = Endpoint::preflight( $base );
 		if ( '' !== $problem ) {
@@ -144,9 +144,9 @@ final class Remote {
 				$code = 'tls';
 			}
 			$text = array(
-				'timeout' => __( 'ZipLogger did not answer in time.', 'ziplogger-error-monitoring-session-replay' ),
-				'tls'     => __( 'The secure connection to ZipLogger could not be verified.', 'ziplogger-error-monitoring-session-replay' ),
-				'network' => __( 'ZipLogger could not be reached.', 'ziplogger-error-monitoring-session-replay' ),
+				'timeout' => __( 'Vanraso did not answer in time.', 'ziplogger-error-monitoring-session-replay' ),
+				'tls'     => __( 'The secure connection to Vanraso could not be verified.', 'ziplogger-error-monitoring-session-replay' ),
+				'network' => __( 'Vanraso could not be reached.', 'ziplogger-error-monitoring-session-replay' ),
 			);
 			return self::fail( $code, $text[ $code ] );
 		}
@@ -158,7 +158,7 @@ final class Remote {
 
 		if ( $status >= 200 && $status < 300 ) {
 			if ( ! is_array( $json ) ) {
-				return self::fail( 'format', __( 'ZipLogger answered, but not in a format this screen understands.', 'ziplogger-error-monitoring-session-replay' ) );
+				return self::fail( 'format', __( 'Vanraso answered, but not in a format this screen understands.', 'ziplogger-error-monitoring-session-replay' ) );
 			}
 			return array(
 				'ok'     => true,
@@ -169,21 +169,21 @@ final class Remote {
 			);
 		}
 		if ( 401 === $status || 403 === $status ) {
-			return self::fail( 'auth', __( 'ZipLogger did not accept the read key. It may be revoked, mistyped, or not have the read scope.', 'ziplogger-error-monitoring-session-replay' ) );
+			return self::fail( 'auth', __( 'Vanraso did not accept the read key. It may be revoked, mistyped, or not have the read scope.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
 		if ( 404 === $status ) {
-			return self::fail( 'unsupported', __( 'This ZipLogger server does not offer the read interface (it may be switched off or older).', 'ziplogger-error-monitoring-session-replay' ) );
+			return self::fail( 'unsupported', __( 'This Vanraso server does not offer the read interface (it may be switched off or older).', 'ziplogger-error-monitoring-session-replay' ) );
 		}
 		if ( 429 === $status ) {
-			return self::fail( 'rate', __( 'ZipLogger is rate-limiting reads right now. Try again in a minute.', 'ziplogger-error-monitoring-session-replay' ) );
+			return self::fail( 'rate', __( 'Vanraso is rate-limiting reads right now. Try again in a minute.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
 		if ( 400 === $status || 422 === $status ) {
-			return self::fail( 'query', '' !== $server ? $server : __( 'ZipLogger did not accept the query.', 'ziplogger-error-monitoring-session-replay' ) );
+			return self::fail( 'query', '' !== $server ? $server : __( 'Vanraso did not accept the query.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
 		if ( $status >= 500 ) {
-			return self::fail( 'server', __( 'ZipLogger reported a problem. Try again later.', 'ziplogger-error-monitoring-session-replay' ) );
+			return self::fail( 'server', __( 'Vanraso reported a problem. Try again later.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
-		return self::fail( 'http', sprintf( /* translators: %d: HTTP status */ __( 'ZipLogger answered with HTTP %d.', 'ziplogger-error-monitoring-session-replay' ), $status ) );
+		return self::fail( 'http', sprintf( /* translators: %d: HTTP status */ __( 'Vanraso answered with HTTP %d.', 'ziplogger-error-monitoring-session-replay' ), $status ) );
 	}
 
 	/**

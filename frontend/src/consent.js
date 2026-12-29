@@ -1,6 +1,6 @@
 // Consent state machine.
 //
-// ZipLogger itself has no consent handling, so the plugin owns it. Evidence, strongest first:
+// Vanraso itself has no consent handling, so the plugin owns it. Evidence, strongest first:
 //   1. Do-Not-Track / Global Privacy Control (for the identifying categories, when the site honours them);
 //   2. the WordPress Consent API (window.wp_has_consent), when the site uses it;
 //   3. this plugin's own cookie, written by ZipLoggerWP.consent.grant() / revoke().

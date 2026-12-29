@@ -1,9 +1,9 @@
 /**
- * ZipLogger demo shop: Google Tag Manager.
+ * Vanraso demo shop: Google Tag Manager.
  *
- * Code Snippets entry "ZipLogger demo shop: Google Tag Manager" on ziplogger.dev (scope: front-end).
- * Loads the Tag Manager container that carries the "Install ZipLogger with Google Tag Manager"
- * tags (https://ziplogger.ai/docs.html#gtm), and pushes a `purchase` event to the dataLayer on the
+ * Code Snippets entry "Vanraso demo shop: Google Tag Manager" on ziplogger.dev (scope: front-end).
+ * Loads the Tag Manager container that carries the "Install Vanraso with Google Tag Manager"
+ * tags (https://vanraso.com/docs.html#gtm), and pushes a `purchase` event to the dataLayer on the
  * order-received page so the event tag has something to fire on.
  */
 

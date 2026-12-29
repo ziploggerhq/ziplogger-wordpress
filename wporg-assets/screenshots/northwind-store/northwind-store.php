@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Northwind Store Tools (screenshots only)
- * Description: Produces the kind of problems a real shop has, so the ZipLogger screenshots show realistic data. Never shipped.
+ * Description: Produces the kind of problems a real shop has, so the Vanraso screenshots show realistic data. Never shipped.
  * Version: 1.0.0
  */
 
@@ -37,7 +37,7 @@ add_action(
 );
 
 // WP-Cron cannot loop back to this demo host inside the container, so deliver the queue the way the cron job
-// would, before a ZipLogger screen renders. (On a real site WP-Cron or a system cron does this.)
+// would, before a Vanraso screen renders. (On a real site WP-Cron or a system cron does this.)
 add_action(
 	'admin_init',
 	static function () {

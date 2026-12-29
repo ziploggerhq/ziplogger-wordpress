@@ -28,7 +28,7 @@ test('the stack is up and WordPress is installed', async () => {
   await waitFor(async () => (await fetch('http://localhost:8088/')).status < 500, { what: 'wordpress container', timeout: 120000 });
   const installed = wp(['core', 'is-installed'], { allowFail: true });
   if (installed.status !== 0) {
-    wp(['core', 'install', '--url=http://wordpress', '--title=ZipLogger E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
+    wp(['core', 'install', '--url=http://wordpress', '--title=Vanraso E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
   }
   await mock.clear();
 });
@@ -53,7 +53,7 @@ test('the ZIP installs and activates without transmitting anything', async () =>
   await get('/');
   await get('/wp-login.php');
   await sleep(500);
-  assert.equal((await mock.received()).length, 0, 'activation alone must not contact ZipLogger');
+  assert.equal((await mock.received()).length, 0, 'activation alone must not contact Vanraso');
   const s = JSON.parse(wp(['option', 'get', 'ziplogger_settings', '--format=json'], { allowFail: true }).stdout || 'null');
   assert.ok(s === null || s.enabled === false, 'collection stays off');
   assert.equal(status().state, 'off');
@@ -88,7 +88,7 @@ test('a PHP warning is captured, the page is unaffected, and delivery is asynchr
   enable();
   const page = await get('/?zl_fixture=warning');
   assert.equal(page.status, 200, 'the site keeps working');
-  assert.equal((await mock.logs()).length, 0, 'the request itself must not call ZipLogger');
+  assert.equal((await mock.logs()).length, 0, 'the request itself must not call Vanraso');
   assert.equal(queued(), 1);
 
   const out = flush();
@@ -185,7 +185,7 @@ test('an outage loses nothing: events wait, retries reuse the same key and bytes
   assert.equal(queued(), 30);
 
   for (let i = 0; i < 3; i++) flush(); // Each forced attempt hits the outage.
-  assert.equal(queued(), 30, 'nothing is deleted while ZipLogger is down');
+  assert.equal(queued(), 30, 'nothing is deleted while Vanraso is down');
   const attempts = await mock.logs();
   assert.ok(attempts.length >= 3);
   const byKey = new Map();

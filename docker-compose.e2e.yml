@@ -1,4 +1,4 @@
-# End-to-end stack: a real WordPress (Apache + PHP), MariaDB, WP-CLI and a local ZipLogger receiver.
+# End-to-end stack: a real WordPress (Apache + PHP), MariaDB, WP-CLI and a local Vanraso receiver.
 #
 #   docker compose -f docker-compose.e2e.yml up -d
 #   node tests/e2e/e2e.mjs                       # drives everything; see tests/e2e/README.md

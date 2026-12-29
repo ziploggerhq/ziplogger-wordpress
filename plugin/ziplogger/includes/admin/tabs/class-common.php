@@ -15,7 +15,7 @@ use ZipLogger\WordPress\Signal;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Status card, per-signal delivery table, held-data panel and the link to the ZipLogger application.
+ * Status card, per-signal delivery table, held-data panel and the link to the Vanraso application.
  */
 final class Common {
 
@@ -29,11 +29,11 @@ final class Common {
 		$labels                        = array(
 			'off'          => array( 'dashicons-controls-pause', __( 'Server collection is off', 'ziplogger-error-monitoring-session-replay' ), __( 'Nothing from your server is being collected or sent. Add a server API key, then switch server collection on (Server logs tab). Browser and other modules have their own switches.', 'ziplogger-error-monitoring-session-replay' ) ),
 			'unconfigured' => array( 'dashicons-warning', __( 'Needs a server API key', 'ziplogger-error-monitoring-session-replay' ), __( 'Server collection is on, but events cannot be delivered until a server API key is set. They wait in the local queue.', 'ziplogger-error-monitoring-session-replay' ) ),
-			'ready'        => array( 'dashicons-yes-alt', __( 'Ready', 'ziplogger-error-monitoring-session-replay' ), __( 'Server collection is on. Use "Send test event" to confirm ZipLogger accepts events from this site.', 'ziplogger-error-monitoring-session-replay' ) ),
-			'healthy'      => array( 'dashicons-yes-alt', __( 'Delivering normally', 'ziplogger-error-monitoring-session-replay' ), __( 'Events are reaching ZipLogger.', 'ziplogger-error-monitoring-session-replay' ) ),
+			'ready'        => array( 'dashicons-yes-alt', __( 'Ready', 'ziplogger-error-monitoring-session-replay' ), __( 'Server collection is on. Use "Send test event" to confirm Vanraso accepts events from this site.', 'ziplogger-error-monitoring-session-replay' ) ),
+			'healthy'      => array( 'dashicons-yes-alt', __( 'Delivering normally', 'ziplogger-error-monitoring-session-replay' ), __( 'Events are reaching Vanraso.', 'ziplogger-error-monitoring-session-replay' ) ),
 			'waiting'      => array( 'dashicons-clock', __( 'Events are waiting to be sent', 'ziplogger-error-monitoring-session-replay' ), __( 'Delivery runs in the background shortly after events are queued.', 'ziplogger-error-monitoring-session-replay' ) ),
 			'failing'      => array( 'dashicons-warning', __( 'Delivery is failing - retrying', 'ziplogger-error-monitoring-session-replay' ), __( 'The last attempt failed. Events are kept and retried with increasing delays.', 'ziplogger-error-monitoring-session-replay' ) ),
-			'blocked'      => array( 'dashicons-dismiss', __( 'Delivery is paused', 'ziplogger-error-monitoring-session-replay' ), __( 'ZipLogger did not accept this site\'s credentials or endpoint. Events are kept while you fix it; saving the connection settings or sending a test event retries at once.', 'ziplogger-error-monitoring-session-replay' ) ),
+			'blocked'      => array( 'dashicons-dismiss', __( 'Delivery is paused', 'ziplogger-error-monitoring-session-replay' ), __( 'Vanraso did not accept this site\'s credentials or endpoint. Events are kept while you fix it; saving the connection settings or sending a test event retries at once.', 'ziplogger-error-monitoring-session-replay' ) ),
 			'held'         => array( 'dashicons-warning', __( 'Queued data is on hold', 'ziplogger-error-monitoring-session-replay' ), __( 'The API key or endpoint changed while events were waiting. They will not be sent to the new destination until you decide (Connection tab).', 'ziplogger-error-monitoring-session-replay' ) ),
 			'overdue'      => array( 'dashicons-clock', __( 'The delivery worker is overdue', 'ziplogger-error-monitoring-session-replay' ), __( 'Events are due to be sent but the background job has not run. See the worker status below.', 'ziplogger-error-monitoring-session-replay' ) ),
 			'broken'       => array( 'dashicons-dismiss', __( 'Database tables are missing', 'ziplogger-error-monitoring-session-replay' ), __( 'Deactivate and reactivate the plugin to recreate them.', 'ziplogger-error-monitoring-session-replay' ) ),
@@ -81,8 +81,8 @@ final class Common {
 			echo '<th scope="row">' . esc_html( Signal::label( $signal ) ) . '</th>';
 			echo '<td>' . esc_html( number_format_i18n( $s['pending'] ) ) . '</td>';
 			$server_dropped = isset( $s['server_dropped'] ) ? (int) $s['server_dropped'] : 0;
-			echo '<td>' . esc_html( number_format_i18n( $s['sent_events'] ) ) . ( $s['server_rejected'] > 0 ? ' <span class="description">' . esc_html( sprintf( /* translators: %s: number */ __( '(%s refused by ZipLogger validation)', 'ziplogger-error-monitoring-session-replay' ), number_format_i18n( $s['server_rejected'] ) ) ) . '</span>' : '' )
-				. ( $server_dropped > 0 ? ' <span class="description">' . esc_html( sprintf( /* translators: %s: number */ __( '(%s not stored: dropped by a rule in your ZipLogger workspace)', 'ziplogger-error-monitoring-session-replay' ), number_format_i18n( $server_dropped ) ) ) . '</span>' : '' ) . '</td>';
+			echo '<td>' . esc_html( number_format_i18n( $s['sent_events'] ) ) . ( $s['server_rejected'] > 0 ? ' <span class="description">' . esc_html( sprintf( /* translators: %s: number */ __( '(%s refused by Vanraso validation)', 'ziplogger-error-monitoring-session-replay' ), number_format_i18n( $s['server_rejected'] ) ) ) . '</span>' : '' )
+				. ( $server_dropped > 0 ? ' <span class="description">' . esc_html( sprintf( /* translators: %s: number */ __( '(%s not stored: dropped by a rule in your Vanraso workspace)', 'ziplogger-error-monitoring-session-replay' ), number_format_i18n( $server_dropped ) ) ) . '</span>' : '' ) . '</td>';
 			echo '<td>' . ( $s['last_success'] ? esc_html( Settings_Page::ago( $s['last_success'], $h['now'] ) ) : esc_html__( 'None yet', 'ziplogger-error-monitoring-session-replay' ) ) . '</td>';
 			echo '<td>' . esc_html( $dropped ? implode( '; ', $dropped ) : '0' ) . '</td>';
 			echo '<td>' . ( '' !== $error ? esc_html( $error ) : esc_html__( 'None', 'ziplogger-error-monitoring-session-replay' ) ) . '</td>';
@@ -136,7 +136,7 @@ final class Common {
 			'unencodable' => __( 'Could not be encoded', 'ziplogger-error-monitoring-session-replay' ),
 			'expired'     => __( 'Older than the retention window', 'ziplogger-error-monitoring-session-replay' ),
 			'poison'      => __( 'Repeatedly failed delivery', 'ziplogger-error-monitoring-session-replay' ),
-			'rejected'    => __( 'Rejected by ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+			'rejected'    => __( 'Rejected by Vanraso', 'ziplogger-error-monitoring-session-replay' ),
 			'cleared'     => __( 'Cleared by an administrator', 'ziplogger-error-monitoring-session-replay' ),
 			'storage'     => __( 'Local database write failed', 'ziplogger-error-monitoring-session-replay' ),
 		);
@@ -161,7 +161,7 @@ final class Common {
 	}
 
 	/**
-	 * "Open ZipLogger" link to the application.
+	 * "Open Vanraso" link to the application.
 	 *
 	 * @param array  $h      Health snapshot.
 	 * @param string $source Site label.
@@ -169,7 +169,7 @@ final class Common {
 	 */
 	public static function open_link( array $h, $source ) {
 		$app = Endpoint::app_url( '' !== $h['endpoint'] ? $h['endpoint'] : Endpoint::DEFAULT_BASE );
-		echo '<p class="ziplogger-open"><a class="button button-primary" href="' . esc_url( $app ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open ZipLogger', 'ziplogger-error-monitoring-session-replay' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'ziplogger-error-monitoring-session-replay' ) . '</span></a> ';
+		echo '<p class="ziplogger-open"><a class="button button-primary" href="' . esc_url( $app ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open Vanraso', 'ziplogger-error-monitoring-session-replay' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'ziplogger-error-monitoring-session-replay' ) . '</span></a> ';
 		printf(
 			/* translators: %s: the site label, shown in code style. */
 			esc_html__( 'Then search for events with source %s.', 'ziplogger-error-monitoring-session-replay' ),
@@ -222,7 +222,7 @@ final class Common {
 	 * @return void
 	 */
 	public static function guarantee_note() {
-		echo '<p class="description">' . esc_html__( 'Delivery is at-least-once, not exactly-once: a batch retried after a timeout carries the same idempotency key so ZipLogger can recognise it, but a rare duplicate or loss is possible when the site or server dies at the wrong moment. "Accepted" means ZipLogger received the event; it can take a short while to be searchable. A log that matches a drop rule you created in ZipLogger (Log processing) is received and then discarded there: it is counted above as not stored.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Delivery is at-least-once, not exactly-once: a batch retried after a timeout carries the same idempotency key so Vanraso can recognise it, but a rare duplicate or loss is possible when the site or server dies at the wrong moment. "Accepted" means Vanraso received the event; it can take a short while to be searchable. A log that matches a drop rule you created in Vanraso (Log processing) is received and then discarded there: it is counted above as not stored.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
 	}
 
 	/**

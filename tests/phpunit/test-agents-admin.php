@@ -93,7 +93,7 @@ class Test_Agents_Admin extends ZL_TestCase {
 			'tenant'     => 'acme',
 			'site'       => 'zbs_wp',
 			'enabled'    => true,
-			'verifyUrl'  => 'https://app.ziplogger.ai/verify?site=zbs_wp',
+			'verifyUrl'  => 'https://app.vanraso.com/verify?site=zbs_wp',
 			'keys'       => array(),
 			'rules'      => array(),
 			'exclusions' => array(),

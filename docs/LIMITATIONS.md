@@ -4,12 +4,12 @@ This page lists what the plugin does **not** do, and what could **not be verifie
 
 ## External blockers: what could not be verified
 
-**Verified live, on 2026-09-30, against a real ZipLogger workspace** (`https://app.ziplogger.ai`, one ingestion key supplied for the purpose): the plugin's own delivery of logs, a server-side event and spans; the HTTP contract the plugin relies on (below); the plugin's reaction to a bad key; and a real Chromium at another origin sending errors, analytics, browser spans and a replay chunk cross-origin. 24 checks, all passed (`tests/live/live-check.mjs`, see `tests/live/README.md`; it can be re-run with any key). It ran against an earlier build of the plugin; the changes since are the plugin's name, the privacy-policy text, removal of the translation-loader call, third-party notices, documentation and code comments, none of which touches delivery or the browser script, but the live check has not been repeated on the final ZIP.
+**Verified live, on 2026-09-30, against a real Vanraso workspace** (`https://app.vanraso.com`, one ingestion key supplied for the purpose): the plugin's own delivery of logs, a server-side event and spans; the HTTP contract the plugin relies on (below); the plugin's reaction to a bad key; and a real Chromium at another origin sending errors, analytics, browser spans and a replay chunk cross-origin. 24 checks, all passed (`tests/live/live-check.mjs`, see `tests/live/README.md`; it can be re-run with any key). It ran against an earlier build of the plugin; the changes since are the plugin's name, the privacy-policy text, removal of the translation-loader call, third-party notices, documentation and code comments, none of which touches delivery or the browser script, but the live check has not been repeated on the final ZIP.
 
 **Still not verified live:**
 
 - **The read interface (`/grafana/...`) and therefore the dashboard's live panels.** The key that was available had no read scope (the service answered 401 to a read request). The panels were verified against a stand-in modelled on the service's source.
-- **How the data looks inside ZipLogger** (its screens, the replay player, trace views). The service accepted everything with the expected status; nobody read it back. Look for the source `wp-plugin-live-test`.
+- **How the data looks inside Vanraso** (its screens, the replay player, trace views). The service accepted everything with the expected status; nobody read it back. Look for the source `wp-plugin-live-test`.
 - **Whether the key type used for the browser is an ingestion-only "browser" key.** The one key played the server role and, separately, the browser role; the service accepted it in both, cross-origin. A workspace's separate browser key was not exercised.
 - **Overload and quota behaviour**: `429` with `Retry-After` and partial acceptance, `503`, `413`, plan-quota `403` were not provoked (they would need a flood or a full quota); those paths are verified against the stand-in and the service's source only.
 - Behaviour over days, at volume, or from a production site.
@@ -19,15 +19,15 @@ This page lists what the plugin does **not** do, and what could **not be verifie
 | Logs (`POST /ingest/v1/logs`) | 202 with `accepted`/`rejected`; the same `Idempotency-Key` and body answered again as before; the same key with another body refused (422); bad JSON (400); wrong or missing key (401); an out-of-range severity is accepted | Partial acceptance with `429` and `Retry-After`; `409` in flight; `413` |
 | Events (`/ingest/v1/events`) | Accepted with a user or anonymous id; an event without either is processed but rejected (not retried); server-side events from the plugin | Quota responses; the `identified` count with real user ids |
 | Traces (`/v1/traces`) | OTLP/JSON spans from the server and from the browser: `200`; nested (`kvlist`) attributes also answer `200` (whether they are stored is not known) | Span de-duplication under retry |
-| Replay (`/ingest/v1/replay`, `/config`) | Configuration fetched cross-origin (`200`, input masking on); a recorded chunk accepted (`202`) | Chunk ordering and the `final` reopening; the recording in ZipLogger's player |
+| Replay (`/ingest/v1/replay`, `/config`) | Configuration fetched cross-origin (`200`, input masking on); a recorded chunk accepted (`202`) | Chunk ordering and the `final` reopening; the recording in Vanraso's player |
 | Browser cross-origin use | Requests from another origin succeed and carry `access-control-allow-origin: *` (real Chromium, all five request types) | An ad-blocker or a corporate proxy in front of the browser |
 | Bad key handling in the plugin | `401 Invalid API key` pauses delivery and keeps the data; after the key changes the data is held; retargeting delivers it | — |
 | Read interface (`/grafana/...`) and dashboard | Only that a non-read key is refused (`401`) | Everything else: health, Loki-style, Prometheus-style and Tempo-style queries, the panels |
 
-## Gaps in the ZipLogger platform that shaped the design
+## Gaps in the Vanraso platform that shaped the design
 
-- **No consent or Do-Not-Track handling in ZipLogger or its browser SDK.** The plugin implements consent gating itself (in the browser and on the server). The SDK also lacks Core Web Vitals, XHR instrumentation, error sampling and privacy-preserving request instrumentation (it sends full URLs, including query strings, and sends baggage to every propagation target), so the plugin wraps the SDK and does its own network observation and tracing.
-- **No read API for product analytics or replays.** The only credentialed read surface is the Grafana-compatible one (logs, request metrics, traces). The dashboard therefore shows live numbers for server errors, JavaScript errors, Core Web Vitals, request statistics and traces, and **links into ZipLogger** for analytics, replay and WooCommerce.
+- **No consent or Do-Not-Track handling in Vanraso or its browser SDK.** The plugin implements consent gating itself (in the browser and on the server). The SDK also lacks Core Web Vitals, XHR instrumentation, error sampling and privacy-preserving request instrumentation (it sends full URLs, including query strings, and sends baggage to every propagation target), so the plugin wraps the SDK and does its own network observation and tracing.
+- **No read API for product analytics or replays.** The only credentialed read surface is the Grafana-compatible one (logs, request metrics, traces). The dashboard therefore shows live numbers for server errors, JavaScript errors, Core Web Vitals, request statistics and traces, and **links into Vanraso** for analytics, replay and WooCommerce.
 - **Server-side events are geolocated by the sender's address** (a default setting of the service), so order and payment events show the web server's location, not the customer's.
 
 ## Server-side capture
@@ -54,7 +54,7 @@ This page lists what the plugin does **not** do, and what could **not be verifie
 - **Cross-origin iframes cannot be recorded** by any browser; payment frames are cross-origin. They are also blocked by selector as a second layer.
 - **Canvas contents are not recorded** (off, and not exposed as a setting).
 - **Recording begins at the moment of consent**, from a snapshot of the page as it is then. It never reconstructs earlier activity.
-- **Withdrawing consent stops recording and discards what has not been sent.** A chunk already in flight cannot be recalled, and data already at ZipLogger is not deleted by this plugin.
+- **Withdrawing consent stops recording and discards what has not been sent.** A chunk already in flight cannot be recalled, and data already at Vanraso is not deleted by this plugin.
 - **Fails closed**: if the plugin cannot ask the server whether the visitor's role may be recorded (for example a security plugin blocks `admin-ajax.php` for visitors), it does not record.
 - Masking is thorough for text and inputs but **cannot know what is sensitive in images, canvas, custom elements or CSS-generated content**. Review a few recordings on your own pages, and add block/mask selectors for anything specific to your site.
 
@@ -74,7 +74,7 @@ This page lists what the plugin does **not** do, and what could **not be verifie
 
 ## Dashboard
 
-- Live panels require a *read* key and a ZipLogger server that offers the read interface. Answers are cached for a minute.
+- Live panels require a *read* key and a Vanraso server that offers the read interface. Answers are cached for a minute.
 - The panels' queries were verified against the service source and a stand-in, not the live service (see above).
 - Analytics, replay and WooCommerce tabs show local counters and links, by design.
 
@@ -84,7 +84,7 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) for the matrix that was run (PHP 7.4 to
 
 ## Distribution
 
-- **The name** is "ZipLogger: Monitoring & Session Replay" (slug `ziplogger`), which contains no WordPress trademark.
+- **The name** is "Vanraso: Monitoring & Session Replay" (slug `ziplogger`), which contains no WordPress trademark.
 - **Plugin Check** reports 0 errors and 40 warnings, each assessed in [COMPATIBILITY.md](COMPATIBILITY.md) and [WORDPRESS-ORG-REVIEW.md](WORDPRESS-ORG-REVIEW.md); none is a defect.
 - **Translations.** The plugin is translation-ready (`languages/ziplogger.pot` is shipped) but no translation is included. The admin screens were checked with axe-core with the page direction switched to right-to-left (not a real right-to-left locale) and at phone width; no native reader of a right-to-left language reviewed them.
 - **Privacy tooling.** The plugin offers suggested text for the site's privacy policy (`wp_add_privacy_policy_content()`), describing the modules that are switched on. It does not register WordPress personal-data exporters or erasers: what it stores about a person is pseudonymous identifiers in the browser and two private markers on WooCommerce orders (see `plugin/ziplogger/docs/PRIVACY.md`).

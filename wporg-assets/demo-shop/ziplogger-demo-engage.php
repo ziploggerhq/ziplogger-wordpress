@@ -1,9 +1,9 @@
 <?php
 /**
- * ZipLogger demo shop: Engage.
+ * Vanraso demo shop: Engage.
  *
- * Code Snippets entry "ZipLogger demo shop: Engage" on ziplogger.dev (scope: front-end). Shows the messages, tours and
- * surveys of ZipLogger > Engage (workspace ZipLogger WP). Uses the ZipLogger plugin's own page configuration, so there
+ * Code Snippets entry "Vanraso demo shop: Engage" on ziplogger.dev (scope: front-end). Shows the messages, tours and
+ * surveys of Vanraso > Engage (workspace Vanraso WP). Uses the Vanraso plugin's own page configuration, so there
  * is no key in here. Deactivate the snippet to take it off the site.
  *
  * Push notifications: serves the SDK's service worker at /ziplogger-sw.js and adds a button to the footer. The browser is
@@ -20,7 +20,7 @@ add_action( 'init', function () {
 	// ziplogger-sw.js of @ziplogger/browser 0.17.0, unchanged.
 	echo <<<'ZLSW'
 /*
- * ZipLogger push notifications. Serve this file from your own site, at the top level (https://example.com/ziplogger-sw.js),
+ * Vanraso push notifications. Serve this file from your own site, at the top level (https://example.com/ziplogger-sw.js),
  * or add importScripts('/ziplogger-sw.js') to the service worker you already have and pass its address to attachEngage:
  * attachEngage(zl, { serviceWorker: '/sw.js' }). Without that option this file is registered and replaces yours.
  */
@@ -70,7 +70,7 @@ add_action( 'wp_footer', function () {
 .zl-push button:disabled{opacity:.6;cursor:default}
 </style>
 <script>
-/* ZipLogger Engage on ziplogger.dev: starts with the visitor's analytics consent, stops when it is withdrawn. */
+/* Vanraso Engage on ziplogger.dev: starts with the visitor's analytics consent, stops when it is withdrawn. */
 (function () {
   var sdk = 'https://cdn.jsdelivr.net/npm/@ziplogger/browser@0.17.0/', running = null, loading = false, bar = null, on = false;
   function allowed() { var z = window.ZipLoggerWP; return !!(z && z.booted && z.consent.allows('analytics')); }
@@ -121,7 +121,7 @@ add_action( 'wp_footer', function () {
       bar.button.disabled = false;
       bar.button.hidden = state === 'denied';
       bar.button.textContent = on ? 'Turn off notifications' : 'Get plugin news as notifications';
-      bar.note.textContent = said[result || (state === 'not_subscribed' ? '' : state)] || 'New versions of the ZipLogger plugin, in this browser. Turn it off here whenever you like.';
+      bar.note.textContent = said[result || (state === 'not_subscribed' ? '' : state)] || 'New versions of the Vanraso plugin, in this browser. Turn it off here whenever you like.';
       bar.hidden = state === 'denied' && !result;
     }).catch(function () { /* no button then */ });
   }

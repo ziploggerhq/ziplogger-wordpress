@@ -1,4 +1,4 @@
-// The official ZipLogger browser client, with the plugin in charge of identity.
+// The official Vanraso browser client, with the plugin in charge of identity.
 //
 // The SDK mints an anonymous id (localStorage) and a session id (sessionStorage) for itself. The plugin
 // must decide WHEN those may exist (consent), so it always hands the SDK both ids explicitly - the SDK

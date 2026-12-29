@@ -10,7 +10,7 @@ Every number on this page was produced by the scripts in `tests/perf` against th
 | --- | --- |
 | Machine | A Windows 11 developer machine running Docker Desktop (WSL2): 16 logical CPUs and 15.5 GiB of memory available to Docker. Not a production server; no CPU pinning, other software was running |
 | Site | WordPress 7.1.2 on PHP 8.3.35 (Apache `mod_php`, OPcache on), MariaDB 11, WooCommerce 11.1.2, the Twenty Twenty-Five block theme, the front page |
-| Receiver | A local stand-in, so ZipLogger's own response time is not part of any number (the plugin never waits for it during a page request) |
+| Receiver | A local stand-in, so Vanraso's own response time is not part of any number (the plugin never waits for it during a page request) |
 | Browser | Chromium from the Playwright 1.63.0 image, desktop viewport, no throttling |
 
 ## How it was measured, and why
@@ -40,7 +40,7 @@ Every number on this page was produced by the scripts in `tests/perf` against th
 
 ### Browser: one cold page load in Chromium (30 loads per row, interleaved, after 2 warm-up rounds; measured 2026-09-30)
 
-| Configuration | Script execution, median (ms) | Main-thread task time, median (ms) | Added task time (ms) | Longest task, median (ms) | JS heap, median (MB) | Plugin bytes on the wire | Requests to ZipLogger, median | Load event, median (ms) |
+| Configuration | Script execution, median (ms) | Main-thread task time, median (ms) | Added task time (ms) | Longest task, median (ms) | JS heap, median (MB) | Plugin bytes on the wire | Requests to Vanraso, median | Load event, median (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Plugin deactivated | 28.7 | 93.3 | baseline | 0.0 | 2.7 | 0 | 0 | 167 |
 | Plugin active, every browser module off | 29.2 | 94.4 | +1.1 | 0.0 | 2.7 | 0 | 0 | 170 |
@@ -57,15 +57,15 @@ Every number on this page was produced by the scripts in `tests/perf` against th
 - **The plugin loaded and idle costs about 1 ms and 0.1 MiB per page request, with no extra database query.** That is the price of having the classes available (the loader is lazy) and the hooks registered.
 - **Server logs add about another 0.6 ms** (the error handlers and collectors). The browser, analytics, replay, tracing (at 10%) and WooCommerce modules add nothing you can distinguish from that on a page view: their server part on a page view is a settings read and, for the browser modules, one `<script>` tag and a small JSON block in the HTML. The differences between those rows (0.3 ms) are smaller than the noise.
 - **Tracing every request (100% sampling) is the one server setting with a visible cost: about 1.4 ms and 4 queries more than plain logging** (one request span written to the queue at shutdown). At 10% it is indistinguishable from logging. Server spans are bounded (a per-request span cap, a per-minute budget for inbound "sample this" requests), so this does not grow with traffic patterns you do not control.
-- **A request that logs something pays about 1.3 ms and 3 queries more** for storing the event (at shutdown, batched with anything else the request logged). Nothing is sent to ZipLogger during the request.
+- **A request that logs something pays about 1.3 ms and 3 queries more** for storing the event (at shutdown, batched with anything else the request logged). Nothing is sent to Vanraso during the request.
 - **All modules on (tracing at 10%): about 1.6 ms more than the site without the plugin, on a page that takes about 102 ms, with the same number of queries and 0.16 MiB more memory.**
 - The page-to-page spread of this site (the p95 is about 140 ms against a 102 ms median) is many times larger than every difference above. Treat anything under about 1 ms as zero.
 
 ### In the browser
 
-- **The script that carries browser monitoring, analytics and tracing is 22.8 KB over the wire (gzip; 65.7 KB decoded) and costs about 6 to 9 ms of script execution** on this machine and page. The main-thread task time rises by roughly 7 to 13 ms, which is close to this benchmark's noise floor (the baseline itself ranges over 78 to 107 ms). The load event is about 10 to 14 ms later (deferred scripts run before DOMContentLoaded). One request to ZipLogger is made per page view for the events that were collected.
+- **The script that carries browser monitoring, analytics and tracing is 22.8 KB over the wire (gzip; 65.7 KB decoded) and costs about 6 to 9 ms of script execution** on this machine and page. The main-thread task time rises by roughly 7 to 13 ms, which is close to this benchmark's noise floor (the baseline itself ranges over 78 to 107 ms). The load event is about 10 to 14 ms later (deferred scripts run before DOMContentLoaded). One request to Vanraso is made per page view for the events that were collected.
 - **The plugin with every browser module off adds nothing measurable** (no script, no config block in the HTML).
-- **Session replay is the expensive module, by design.** For a session that is being recorded (consented, in the sample, allowed by role and page): a second lazy script of 23 KB is fetched (45.8 KB in total), **the main thread does about 49 ms more work in the first seconds** (taking and encoding the page snapshot and observing changes), and the JavaScript heap grows by about 3 MB. Two requests to ZipLogger were made in the measured window. By design the recorder is fetched only when a session is going to be recorded, so sessions that are not sampled, not consented, or excluded load none of it (this benchmark did not measure that split).
+- **Session replay is the expensive module, by design.** For a session that is being recorded (consented, in the sample, allowed by role and page): a second lazy script of 23 KB is fetched (45.8 KB in total), **the main thread does about 49 ms more work in the first seconds** (taking and encoding the page snapshot and observing changes), and the JavaScript heap grows by about 3 MB. Two requests to Vanraso were made in the measured window. By design the recorder is fetched only when a session is going to be recorded, so sessions that are not sampled, not consented, or excluded load none of it (this benchmark did not measure that split).
 - **Everything on and consented: about 57 ms more main-thread work, 3.3 MB more heap, 46 KB transferred**, dominated by replay.
 - The scripts are loaded with `defer`, so they do not block HTML parsing. In no configuration did the median load contain a "long task" (over 50 ms) in the settling window: the replay work is spread over many short tasks.
 

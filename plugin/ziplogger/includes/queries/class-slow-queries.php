@@ -31,11 +31,11 @@ defined( 'ABSPATH' ) || exit;
  *  - every slow query (up to the per-request cap) becomes one database span with its real start and duration;
  *  - every shape run at least "repeat_min_calls" times becomes ONE aggregate span carrying the executions that were
  *    not already sent as slow ones (ziplogger.db.calls, ziplogger.db.max_ms; its duration is their summed time).
- * ZipLogger groups both by the same fingerprint and flags potential N+1 patterns from them. The request span is kept
+ * Vanraso groups both by the same fingerprint and flags potential N+1 patterns from them. The request span is kept
  * whenever there is something to report, whatever the trace sampling rate said.
  *
- * SQL text: raw only when the ZipLogger environment keeps full text (see Sql_Text_Mode), otherwise normalized here
- * (no literal values leave the site). ZipLogger applies the environment's mode again on its side.
+ * SQL text: raw only when the Vanraso environment keeps full text (see Sql_Text_Mode), otherwise normalized here
+ * (no literal values leave the site). Vanraso applies the environment's mode again on its side.
  */
 final class Slow_Queries {
 
@@ -45,7 +45,7 @@ final class Slow_Queries {
 	const TRIM_EVERY     = 200;
 
 	/**
-	 * A repeated shape is reported only when its executions cost at least this much together (ms). ZipLogger never
+	 * A repeated shape is reported only when its executions cost at least this much together (ms). Vanraso never
 	 * flags a cheaper pattern (its N+1 rule has the same floor), and reporting one would keep the whole request
 	 * whatever the trace sampling: ordinary pages repeat cheap lookups all the time.
 	 */

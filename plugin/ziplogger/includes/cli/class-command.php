@@ -16,7 +16,7 @@ use ZipLogger\WordPress\Worker;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Manage ZipLogger delivery.
+ * Manage Vanraso delivery.
  *
  * ## EXAMPLES
  *
@@ -146,7 +146,7 @@ class Command extends \WP_CLI_Command {
 		);
 
 		if ( 'disabled' === $report['status'] ) {
-			\WP_CLI::error( 'Collection is switched off (Settings > ZipLogger), so nothing was delivered.' );
+			\WP_CLI::error( 'Collection is switched off (Settings > Vanraso), so nothing was delivered.' );
 		}
 		if ( 'not_configured' === $report['status'] ) {
 			\WP_CLI::error( $report['error'] );
@@ -159,7 +159,7 @@ class Command extends \WP_CLI_Command {
 	}
 
 	/**
-	 * Send one test event and report what ZipLogger answered.
+	 * Send one test event and report what Vanraso answered.
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Flags.
@@ -173,7 +173,7 @@ class Command extends \WP_CLI_Command {
 			return;
 		}
 		if ( $result['ok'] ) {
-			\WP_CLI::success( sprintf( 'ZipLogger accepted the test event (HTTP %d).', $result['status'] ) );
+			\WP_CLI::success( sprintf( 'Vanraso accepted the test event (HTTP %d).', $result['status'] ) );
 			return; // success() does not exit.
 		}
 		\WP_CLI::error( $result['message'] );

@@ -24,8 +24,10 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Endpoint {
 
-	const DEFAULT_BASE = 'https://app.ziplogger.ai';
-	const INGEST_PATH  = '/ingest/v1/logs';
+	const DEFAULT_BASE = 'https://app.vanraso.com';
+	/** The same service under its name until December 2026 (ZipLogger). It keeps answering. */
+	const FORMER_BASE = 'https://app.ziplogger.ai';
+	const INGEST_PATH = '/ingest/v1/logs';
 
 	/**
 	 * Test hook: callable( string $host ): string[] returning resolved IPs. Null uses DNS.
@@ -46,7 +48,7 @@ final class Endpoint {
 	/**
 	 * Validate and normalize an endpoint base URL.
 	 *
-	 * @param string $url  Candidate, e.g. "https://app.ziplogger.ai" (a pasted full ingest URL is accepted).
+	 * @param string $url  Candidate, e.g. "https://app.vanraso.com" (a pasted full ingest URL is accepted).
 	 * @param array  $opts resolve: bool, force DNS check even for the default host.
 	 *                     dns:     false skips every DNS lookup. Only for callers whose requests are made by a
 	 *                     visitor's browser, where server-side request forgery does not apply, and which must not
@@ -111,7 +113,7 @@ final class Endpoint {
 			return $fail( 'path', __( 'The URL path contains unsupported characters.', 'ziplogger-error-monitoring-session-replay' ) );
 		}
 
-		$is_default = self::same_host( $host, self::DEFAULT_BASE ) && '' === $path && 443 === $port && 'https' === $scheme;
+		$is_default = ( self::same_host( $host, self::DEFAULT_BASE ) || self::same_host( $host, self::FORMER_BASE ) ) && '' === $path && 443 === $port && 'https' === $scheme;
 		$check_dns  = ! isset( $opts['dns'] ) || false !== $opts['dns'];
 		if ( $check_dns && ! $is_default && ( ! empty( $opts['resolve'] ) || ! $dev ) ) {
 			$dns_error = self::resolution_error( $host, $dev );
@@ -140,8 +142,8 @@ final class Endpoint {
 	}
 
 	/**
-	 * The ZipLogger application URL for the admin "Open ZipLogger" link. For the default endpoint this
-	 * is https://app.ziplogger.ai/ (the search page is the application root); for a custom endpoint
+	 * The Vanraso application URL for the admin "Open Vanraso" link. For the default endpoint this
+	 * is https://app.vanraso.com/ (the search page is the application root); for a custom endpoint
 	 * it is that server's origin.
 	 *
 	 * @param string $base Validated base URL.

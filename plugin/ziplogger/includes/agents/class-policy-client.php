@@ -1,6 +1,6 @@
 <?php
 /**
- * The protection policy from ZipLogger, cached locally, and the decision report back to it.
+ * The protection policy from Vanraso, cached locally, and the decision report back to it.
  *
  * @package ZipLogger
  */
@@ -19,9 +19,9 @@ defined( 'ABSPATH' ) || exit;
  * GET {endpoint}/bot/v1/policy with the secret Bot Protection key (and the policy version as an ETag, so an
  * unchanged policy costs a 304), POST {endpoint}/bot/v1/report with the decision counters. Both run from
  * WP-Cron (and, when the cached policy is stale, once after a response has been sent), never while a page
- * is being built: no visitor ever waits for ZipLogger.
+ * is being built: no visitor ever waits for Vanraso.
  *
- * The policy is kept in a non-autoloaded option, so a site whose ZipLogger is unreachable keeps enforcing
+ * The policy is kept in a non-autoloaded option, so a site whose Vanraso is unreachable keeps enforcing
  * the last good policy. Whether verification is "available" is decided the way the Node.js middleware
  * decides it: the policy was fetched or confirmed unchanged within max(60, unavailableAfterSeconds) seconds.
  */
@@ -116,7 +116,7 @@ final class Policy_Client {
 	}
 
 	/**
-	 * Whether tokens can be verified now: a policy that ZipLogger confirmed recently, and OpenSSL.
+	 * Whether tokens can be verified now: a policy that Vanraso confirmed recently, and OpenSSL.
 	 *
 	 * @return bool
 	 */
@@ -145,7 +145,7 @@ final class Policy_Client {
 	}
 
 	/**
-	 * Ask ZipLogger whether a key may read the protection policy, without storing anything: the key, the policy
+	 * Ask Vanraso whether a key may read the protection policy, without storing anything: the key, the policy
 	 * and the state in use stay as they are.
 	 *
 	 * @param string $key     Candidate key (already checked for its format).
@@ -402,7 +402,7 @@ final class Policy_Client {
 	}
 
 	/**
-	 * Send the decision report. Restored when ZipLogger cannot be reached or answers 5xx.
+	 * Send the decision report. Restored when Vanraso cannot be reached or answers 5xx.
 	 *
 	 * @param int $timeout Seconds.
 	 * @return array{ok:bool,status:int}

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Activation creates the tables and an hourly maintenance event. It does NOT enable collection and
- * does not contact ZipLogger: the administrator has to enter a key and switch collection on.
+ * does not contact Vanraso: the administrator has to enter a key and switch collection on.
  *
  * Deactivation removes every scheduled event and stops all collection (the plugin code is simply no
  * longer loaded). Settings and queued events are kept, so reactivating resumes where things stood;

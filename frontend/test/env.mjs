@@ -1,7 +1,7 @@
 // Test environment: a jsdom "browser" wired into Node's globals the way a real page is (window IS the
 // global object there, so `fetch` and `window.fetch` are one thing, and the SDK reads the globals).
 //
-// Import this BEFORE anything from ../src: the ZipLogger SDK decides at load time whether a window exists.
+// Import this BEFORE anything from ../src: the Vanraso SDK decides at load time whether a window exists.
 
 import { JSDOM } from 'jsdom';
 

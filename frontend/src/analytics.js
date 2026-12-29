@@ -90,7 +90,7 @@ export function createAnalytics(ctx) {
       const bare = (h) => h.toLowerCase().replace(/^www\./, '');
       if (how === 'load' && ref && ref.hostname) {
         // From another site: its host only. From this site (a link or form that loaded a whole page): only that it
-        // was internal, so ZipLogger does not count it as a new arrival. The referring path is never sent.
+        // was internal, so Vanraso does not count it as a new arrival. The referring path is never sent.
         if (bare(ref.hostname) !== bare(win.location.hostname)) props.referrerHost = hostOf(doc.referrer);
         else props.navigation = 'internal';
       }

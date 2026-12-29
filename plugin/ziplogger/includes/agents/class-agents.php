@@ -16,14 +16,14 @@ defined( 'ABSPATH' ) || exit;
  * Two halves, switched separately:
  *
  *  - Detection: the browser script measures how the visitor moves and types (timing statistics only) and
- *    asks ZipLogger whether a person or an automated agent is at the keyboard. Needs the public browser key.
- *  - Protection: this server checks the signed verification token ZipLogger gives a verified person against
- *    two sets of rules: the path rules managed in ZipLogger's Bot Protection screen, and one local rule built
+ *    asks Vanraso whether a person or an automated agent is at the keyboard. Needs the public browser key.
+ *  - Protection: this server checks the signed verification token Vanraso gives a verified person against
+ *    two sets of rules: the path rules managed in Vanraso's Bot Protection screen, and one local rule built
  *    from this plugin's settings that covers the WordPress forms and APIs bots abuse. Needs the secret
  *    Bot Protection ("botprotect") key, which never leaves the server.
  *
  * The classification itself (the observation window, the thresholds of the score) is centralised in
- * ZipLogger; the plugin never scores a visitor and never trusts a classification a client sends.
+ * Vanraso; the plugin never scores a visitor and never trusts a classification a client sends.
  */
 final class Agents {
 
@@ -101,10 +101,10 @@ final class Agents {
 	 *  - off              switched off by the administrator
 	 *  - missing_key      switched on, but no key is set
 	 *  - invalid_key      switched on, but the key cannot be used (a site key, malformed, shared with another slot)
-	 *  - refused_key      switched on, but ZipLogger refuses the key (revoked, or without the botprotect scope)
+	 *  - refused_key      switched on, but Vanraso refuses the key (revoked, or without the botprotect scope)
 	 *  - emergency_off    ZIPLOGGER_DISABLE_AGENT_PROTECTION
 	 *  - no_openssl       tokens cannot be checked, so the fail mode applies
-	 *  - unconfirmed      ZipLogger has not confirmed the policy recently (or ever), so the fail mode applies
+	 *  - unconfirmed      Vanraso has not confirmed the policy recently (or ever), so the fail mode applies
 	 *  - off_in_ziplogger the workspace switched protection off
 	 *  - monitor, enforce working
 	 *
@@ -150,21 +150,21 @@ final class Agents {
 			case 'invalid_key':
 				return Settings::key_problem( 'botprotect' );
 			case 'refused_key':
-				return __( 'ZipLogger refuses the Bot Protection key: it was revoked, or it was created without the "Bot Protection middleware" permission.', 'ziplogger-error-monitoring-session-replay' );
+				return __( 'Vanraso refuses the Bot Protection key: it was revoked, or it was created without the "Bot Protection middleware" permission.', 'ziplogger-error-monitoring-session-replay' );
 			case 'emergency_off':
 				return __( 'ZIPLOGGER_DISABLE_AGENT_PROTECTION is set in wp-config.php: no request is checked.', 'ziplogger-error-monitoring-session-replay' );
 			case 'no_openssl':
 				return __( 'PHP\'s OpenSSL extension is missing, so verification tokens cannot be checked.', 'ziplogger-error-monitoring-session-replay' );
 			case 'unconfirmed':
-				return __( 'ZipLogger has not confirmed the key and the protection rules recently.', 'ziplogger-error-monitoring-session-replay' );
+				return __( 'Vanraso has not confirmed the key and the protection rules recently.', 'ziplogger-error-monitoring-session-replay' );
 			case 'off_in_ziplogger':
-				return __( 'Bot Protection is switched off in ZipLogger, so nothing is checked.', 'ziplogger-error-monitoring-session-replay' );
+				return __( 'Bot Protection is switched off in Vanraso, so nothing is checked.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		return '';
 	}
 
 	/**
-	 * Whether the policy client talks to ZipLogger at all: a key, and detection or protection switched on.
+	 * Whether the policy client talks to Vanraso at all: a key, and detection or protection switched on.
 	 *
 	 * @return bool
 	 */
@@ -203,7 +203,7 @@ final class Agents {
 	/**
 	 * The local rule, built from the settings. It is context-based: the guard adds it to the policy only for
 	 * requests on a protected WordPress surface, so its pattern is "everything" and its priority is the
-	 * lowest, which lets every rule from ZipLogger win.
+	 * lowest, which lets every rule from Vanraso win.
 	 *
 	 * @param array|null $a     Module settings (current ones when null).
 	 * @param int        $order Position after the policy's own rules.
@@ -282,7 +282,7 @@ final class Agents {
 		if ( is_array( $schedules ) && ! isset( $schedules[ self::SCHEDULE ] ) ) {
 			$schedules[ self::SCHEDULE ] = array(
 				'interval' => 60,
-				'display'  => 'ZipLogger Agent Detection (every minute)',
+				'display'  => 'Vanraso Agent Detection (every minute)',
 			);
 		}
 		return $schedules;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Builds ZipLogger log records (the wire contract) from raw events.
+ * Builds Vanraso log records (the wire contract) from raw events.
  *
  * @package ZipLogger
  */
@@ -102,7 +102,7 @@ final class Event_Factory {
 			'messageTemplate'  => $template,
 		);
 
-		// While a request is being traced, its logs carry the trace and span id: ZipLogger links logs to the
+		// While a request is being traced, its logs carry the trace and span id: Vanraso links logs to the
 		// trace that produced them by these two fields.
 		$ids = Tracing\Tracer::ids();
 		if ( null !== $ids ) {
@@ -254,7 +254,7 @@ final class Event_Factory {
 	}
 
 	/**
-	 * A stable "message template": the message with variable parts replaced, so ZipLogger can group
+	 * A stable "message template": the message with variable parts replaced, so Vanraso can group
 	 * occurrences of the same event (the backend hashes fields.messageTemplate at ingest).
 	 *
 	 * @param string $message Redacted message.
@@ -337,7 +337,7 @@ final class Event_Factory {
 	public static function commit_sha_value() {
 		$value = defined( 'ZIPLOGGER_COMMIT_SHA' ) ? (string) ZIPLOGGER_COMMIT_SHA : (string) getenv( 'ZIPLOGGER_COMMIT_SHA' );
 		/**
-		 * Filters the commit SHA attached to every event (enables ZipLogger's regression attribution).
+		 * Filters the commit SHA attached to every event (enables Vanraso's regression attribution).
 		 *
 		 * @param string $sha Hexadecimal commit id.
 		 */

@@ -72,6 +72,16 @@ class Test_Destination_Credentials extends ZL_TestCase {
 		$this->assertNotSame( $a, Destination::current(), 'A different endpoint is a different destination.' );
 	}
 
+	public function test_the_former_address_of_the_service_is_the_same_destination() {
+		$this->enable();
+		$default = Destination::current();
+		Settings::save( array( 'enabled' => true, 'endpoint' => 'https://app.ziplogger.ai' ) );
+		$this->assertSame( 'https://app.ziplogger.ai', Settings::endpoint_base(), 'A site that names the former address keeps using it.' );
+		$this->assertSame( $default, Destination::current() );
+		// What an earlier version of the plugin wrote on the rows it queued: they must not be held after the update.
+		$this->assertSame( \ZipLogger\WordPress\Secrets::fingerprint( 'destination|https://app.ziplogger.ai|' . self::KEY ), $default );
+	}
+
 	public function test_the_fingerprint_reveals_nothing_about_the_key() {
 		$this->enable();
 		$this->assertStringNotContainsString( substr( self::KEY, 3, 8 ), Destination::current() );

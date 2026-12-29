@@ -1,4 +1,4 @@
-// The read side of the local ZipLogger stand-in: what the workspace's Grafana-compatible query surface would
+// The read side of the local Vanraso stand-in: what the workspace's Grafana-compatible query surface would
 // answer, computed from what the receiver has been sent. It follows the request and response shapes documented
 // in the service's own source, so the plugin's dashboard code can be exercised end to end.
 //

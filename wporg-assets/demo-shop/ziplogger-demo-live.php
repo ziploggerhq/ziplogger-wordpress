@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: ZipLogger demo shop: live panels
- * Description: For the ziplogger.dev demo only. A public, read-only REST route that shows visitors what the demo site has sent to ZipLogger (Web Vitals, JavaScript and server errors, request statistics, recent traces), built by the ZipLogger plugin's own dashboard panels with the read key on the server.
+ * Plugin Name: Vanraso demo shop: live panels
+ * Description: For the ziplogger.dev demo only. A public, read-only REST route that shows visitors what the demo site has sent to Vanraso (Web Vitals, JavaScript and server errors, request statistics, recent traces), built by the Vanraso plugin's own dashboard panels with the read key on the server.
  * Version: 1.0.0
  *
  * GET /wp-json/ziplogger-demo/v1/live
  *
  * Safety:
  *  - The read key never leaves the server; the panels are the plugin's own, scoped to this site's source label.
- *  - The answer is cached for five minutes, so visitors can never turn into a query load on ZipLogger.
- *  - The HTML is filtered again here: links into the ZipLogger app (which visitors cannot open) and any
+ *  - The answer is cached for five minutes, so visitors can never turn into a query load on Vanraso.
+ *  - The HTML is filtered again here: links into the Vanraso app (which visitors cannot open) and any
  *    attribute that is not on the list below are removed.
  */
 
@@ -38,7 +38,7 @@ add_action(
 function ziplogger_demo_live_panels() {
 	$panels_class = '\ZipLogger\WordPress\Dashboard\Panels';
 	if ( ! class_exists( $panels_class ) ) {
-		return new WP_Error( 'ziplogger_demo_unavailable', 'The ZipLogger plugin is not active.', array( 'status' => 503 ) );
+		return new WP_Error( 'ziplogger_demo_unavailable', 'The Vanraso plugin is not active.', array( 'status' => 503 ) );
 	}
 	$cached = get_transient( 'ziplogger_demo_live_v4' );
 	if ( is_array( $cached ) ) {
@@ -87,7 +87,7 @@ function ziplogger_demo_live_panels() {
 		}
 		$ok   = is_array( $r ) && ! empty( $r['ok'] );
 		$html = $ok ? (string) $r['html'] : '<p class="description">This panel is not available right now.</p>';
-		// Links into the ZipLogger app need a ZipLogger login: keep their text, drop the link.
+		// Links into the Vanraso app need a Vanraso login: keep their text, drop the link.
 		$html = preg_replace( '#<p>\s*<a [^>]*>[^<]*</a>\s*</p>#', '', $html );
 		// The administrator's own requests (wp-admin, admin-ajax, cron, login, REST admin) are not part of the demo.
 		$html = preg_replace( '#<li>(?:(?!</li>).)*(?:wp-admin|admin-ajax|wp-cron|wp-login|code-snippets|sg-ai-studio|sg-cachepress|ziplogger-demo/|/wp/v2/)(?:(?!</li>).)*</li>#s', '', $html );

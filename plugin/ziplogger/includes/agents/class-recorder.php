@@ -1,6 +1,6 @@
 <?php
 /**
- * Decision counters, samples and errors, reported to ZipLogger by WP-Cron.
+ * Decision counters, samples and errors, reported to Vanraso by WP-Cron.
  *
  * @package ZipLogger
  */

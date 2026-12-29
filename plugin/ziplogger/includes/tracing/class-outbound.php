@@ -17,12 +17,12 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Two separate decisions per outbound request made through the WordPress HTTP API:
  *
- *  1. Is a span recorded? Yes, for blocking requests of a sampled trace, except ZipLogger's own traffic.
+ *  1. Is a span recorded? Yes, for blocking requests of a sampled trace, except Vanraso's own traffic.
  *     A span holds the HOST, the method, the status and the duration (and a normalized path only if the
  *     administrator switched "record paths" on). Query strings and bodies are never read: webhook URLs and
  *     API calls routinely carry tokens there.
  *  2. Is a traceparent header sent? Only to this site itself and to hosts on the administrator's list.
- *     Never to anyone else, never with baggage or any other request context, and never to ZipLogger.
+ *     Never to anyone else, never with baggage or any other request context, and never to Vanraso.
  *     Sending it to a third party would tell that party which of its requests belong to which of our
  *     traces, and lets it correlate our traffic: that is the administrator's call, host by host.
  */
@@ -85,7 +85,7 @@ final class Outbound {
 				return $args;
 			}
 			if ( Settings::endpoint_host() === $host ) {
-				return $args; // ZipLogger's own traffic.
+				return $args; // Vanraso's own traffic.
 			}
 
 			$span_id           = Context::random_id( 8 );

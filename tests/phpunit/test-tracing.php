@@ -641,9 +641,9 @@ class Test_Tracing extends ZL_TestCase {
 	}
 
 	public function test_zipLoggers_own_traffic_and_non_http_urls_are_never_touched() {
-		$this->turn_on( array( 'propagate_hosts' => 'app.ziplogger.ai' ) );
+		$this->turn_on( array( 'propagate_hosts' => 'app.vanraso.com' ) );
 		$this->start();
-		$own = $this->outbound( 'https://app.ziplogger.ai/ingest/v1/logs' );
+		$own = $this->outbound( 'https://app.vanraso.com/ingest/v1/logs' );
 		$this->assertArrayNotHasKey( 'traceparent', $own['headers'] );
 		$this->assertArrayNotHasKey( Outbound::ARG, $own );
 		$tr = $this->outbound( 'https://api.partner.example/x', array( 'ziplogger_transport' => true ) );

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Every module screen states three things plainly: what data it collects, what it does to traffic,
- * and what it does to storage (queue size and ZipLogger volume).
+ * and what it does to storage (queue size and Vanraso volume).
  */
 final class Module_Specs {
 
@@ -57,16 +57,16 @@ final class Module_Specs {
 	private static function browser() {
 		return array(
 			'title'   => __( 'Browser monitoring', 'ziplogger-error-monitoring-session-replay' ),
-			'intro'   => __( 'Reports JavaScript errors, unhandled promise rejections, failing network requests and (optionally) page performance from your visitors\' browsers straight to ZipLogger, using the browser key. Nothing passes through your server.', 'ziplogger-error-monitoring-session-replay' ),
+			'intro'   => __( 'Reports JavaScript errors, unhandled promise rejections, failing network requests and (optionally) page performance from your visitors\' browsers straight to Vanraso, using the browser key. Nothing passes through your server.', 'ziplogger-error-monitoring-session-replay' ),
 			'data'    => __( 'Error message and a sanitized stack trace, the page path (never the query string or fragment), the plugin version and a random per-page-view id. For requests: host, method, status and duration only. For performance: timings and Core Web Vitals numbers. No cookies are set and nothing is stored in the browser; identifiers live in memory for one page view. URLs, emails, tokens and IP-like values in messages are masked in the browser before sending.', 'ziplogger-error-monitoring-session-replay' ),
 			'traffic' => __( 'One script (about 23 KB compressed, measured at build time; see assets/js/manifest.json), loaded once and cached. Data is sent in batches only when something is reported. Sampling below limits how many page views report performance.', 'ziplogger-error-monitoring-session-replay' ),
-			'storage' => __( 'Each report is one log entry in ZipLogger and counts toward your ingest volume. Errors are capped per page view.', 'ziplogger-error-monitoring-session-replay' ),
+			'storage' => __( 'Each report is one log entry in Vanraso and counts toward your ingest volume. Errors are capped per page view.', 'ziplogger-error-monitoring-session-replay' ),
 			'fields'  => array(
 				array(
 					'key'            => 'enabled',
 					'type'           => 'checkbox',
 					'label'          => __( 'Browser monitoring', 'ziplogger-error-monitoring-session-replay' ),
-					'checkbox_label' => __( 'Load the monitoring script and report to ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Load the monitoring script and report to Vanraso', 'ziplogger-error-monitoring-session-replay' ),
 				),
 				array(
 					'key'            => 'errors',
@@ -145,16 +145,16 @@ final class Module_Specs {
 	private static function analytics() {
 		return array(
 			'title'   => __( 'Product analytics', 'ziplogger-error-monitoring-session-replay' ),
-			'intro'   => __( 'Sends page views and the interactions you choose to ZipLogger as product-analytics events, and exposes a small JavaScript API for your own events.', 'ziplogger-error-monitoring-session-replay' ),
+			'intro'   => __( 'Sends page views and the interactions you choose to Vanraso as product-analytics events, and exposes a small JavaScript API for your own events.', 'ziplogger-error-monitoring-session-replay' ),
 			'data'    => __( 'Event name, page path (no query string), timestamp, a random anonymous visitor id and a random session id. Nothing else is read from the page: not text, not form values, not every click. With "identify" on, logged-in users also get an opaque keyed hash of their WordPress user id - never an email address or username.', 'ziplogger-error-monitoring-session-replay' ),
 			'traffic' => __( 'Small batches sent from the browser while the visitor browses, and when the page is hidden.', 'ziplogger-error-monitoring-session-replay' ),
-			'storage' => __( 'Each event counts toward your ZipLogger event allowance. The visitor id is kept in your visitors\' browser storage (localStorage) once the analytics consent policy allows it.', 'ziplogger-error-monitoring-session-replay' ),
+			'storage' => __( 'Each event counts toward your Vanraso event allowance. The visitor id is kept in your visitors\' browser storage (localStorage) once the analytics consent policy allows it.', 'ziplogger-error-monitoring-session-replay' ),
 			'fields'  => array(
 				array(
 					'key'            => 'enabled',
 					'type'           => 'checkbox',
 					'label'          => __( 'Product analytics', 'ziplogger-error-monitoring-session-replay' ),
-					'checkbox_label' => __( 'Send analytics events to ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Send analytics events to Vanraso', 'ziplogger-error-monitoring-session-replay' ),
 				),
 				array(
 					'key'            => 'page_views',
@@ -200,7 +200,7 @@ final class Module_Specs {
 					'key'            => 'rum',
 					'type'           => 'checkbox',
 					'label'          => __( 'Browser RUM', 'ziplogger-error-monitoring-session-replay' ),
-					'checkbox_label' => __( 'Also fill ZipLogger\'s Browser RUM page: page loads, Core Web Vitals, request timings, the slowest page assets and main-thread blocking', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Also fill Vanraso\'s Browser RUM page: page loads, Core Web Vitals, request timings, the slowest page assets and main-thread blocking', 'ziplogger-error-monitoring-session-replay' ),
 					'help'           => __( 'Sent as analytics events, so only with the analytics consent and within the sampling above, and each counts toward your event allowance (about 15 per page view). Asset and request addresses are reduced to host and path, with ids in the path replaced. The Web Vitals on the Browser monitoring tab are separate and stay as they are.', 'ziplogger-error-monitoring-session-replay' ),
 				),
 			),
@@ -215,10 +215,10 @@ final class Module_Specs {
 	private static function replay() {
 		return array(
 			'title'   => __( 'Session replay', 'ziplogger-error-monitoring-session-replay' ),
-			'intro'   => __( 'Records a sample of visitor sessions with ZipLogger\'s official replay recorder so you can watch what happened before an error. It is separate from every other module and off until you switch it on here.', 'ziplogger-error-monitoring-session-replay' ),
+			'intro'   => __( 'Records a sample of visitor sessions with Vanraso\'s official replay recorder so you can watch what happened before an error. It is separate from every other module and off until you switch it on here.', 'ziplogger-error-monitoring-session-replay' ),
 			'data'    => __( 'A recording of the page as the visitor sees it: structure, clicks, scrolling and typing activity. All input values are masked and this cannot be turned off; password and payment fields are never recorded. By default all text is masked too. WordPress admin, login, account, cart, checkout and payment pages are never recorded, and you can add more exclusions. Cross-origin iframes (for example payment card fields hosted by your payment provider) cannot be recorded by any browser-side tool.', 'ziplogger-error-monitoring-session-replay' ),
 			'traffic' => __( 'The recorder script (about 23 KB compressed, measured at build time) is downloaded only for sessions that are sampled in, consented and on an eligible page. Recordings upload in compressed chunks every few seconds.', 'ziplogger-error-monitoring-session-replay' ),
-			'storage' => __( 'Replay is metered separately in ZipLogger (sessions and stored bytes). The limits below cap one session\'s length and size.', 'ziplogger-error-monitoring-session-replay' ),
+			'storage' => __( 'Replay is metered separately in Vanraso (sessions and stored bytes). The limits below cap one session\'s length and size.', 'ziplogger-error-monitoring-session-replay' ),
 			'fields'  => array(
 				array(
 					'key'            => 'enabled',
@@ -298,16 +298,16 @@ final class Module_Specs {
 	private static function tracing() {
 		return array(
 			'title'   => __( 'Distributed tracing', 'ziplogger-error-monitoring-session-replay' ),
-			'intro'   => __( 'Records how long WordPress takes to answer requests, and the outbound HTTP calls it makes while doing so, as OpenTelemetry traces in ZipLogger. Requests that already carry a trace context from the browser are joined to it.', 'ziplogger-error-monitoring-session-replay' ),
+			'intro'   => __( 'Records how long WordPress takes to answer requests, and the outbound HTTP calls it makes while doing so, as OpenTelemetry traces in Vanraso. Requests that already carry a trace context from the browser are joined to it.', 'ziplogger-error-monitoring-session-replay' ),
 			'data'    => __( 'For a sampled request: method, a route template (for example "single" or "/wc/v3/orders/(?P<id>)"), response status, duration, the WordPress request type (front end, admin, REST, AJAX, cron) and a count of database queries. For outbound calls: host, method, status and duration - never the path or query string. The URL path of your own pages is added only if you switch that on below.', 'ziplogger-error-monitoring-session-replay' ),
 			'traffic' => __( 'Spans are queued locally and sent by the same background job as logs. The trace header is added to outbound requests only for the hosts you list below, never to other third parties.', 'ziplogger-error-monitoring-session-replay' ),
-			'storage' => __( 'Spans share your ZipLogger ingest volume with logs. Sampling controls how many requests produce a trace; the local queue keeps at most half of its capacity for spans.', 'ziplogger-error-monitoring-session-replay' ),
+			'storage' => __( 'Spans share your Vanraso ingest volume with logs. Sampling controls how many requests produce a trace; the local queue keeps at most half of its capacity for spans.', 'ziplogger-error-monitoring-session-replay' ),
 			'fields'  => array(
 				array(
 					'key'            => 'enabled',
 					'type'           => 'checkbox',
 					'label'          => __( 'Tracing', 'ziplogger-error-monitoring-session-replay' ),
-					'checkbox_label' => __( 'Send traces to ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Send traces to Vanraso', 'ziplogger-error-monitoring-session-replay' ),
 				),
 				array(
 					'key'            => 'server_spans',
@@ -342,7 +342,7 @@ final class Module_Specs {
 					'type'        => 'text',
 					'label'       => __( 'Service name', 'ziplogger-error-monitoring-session-replay' ),
 					'placeholder' => 'wordpress',
-					'help'        => __( 'How this site appears in ZipLogger traces. Defaults to the site label.', 'ziplogger-error-monitoring-session-replay' ),
+					'help'        => __( 'How this site appears in Vanraso traces. Defaults to the site label.', 'ziplogger-error-monitoring-session-replay' ),
 				),
 				array(
 					'key'            => 'record_path',
@@ -382,7 +382,7 @@ final class Module_Specs {
 					'key'    => '_slow_queries',
 					'type'   => 'section',
 					'label'  => __( 'Slow SQL queries', 'ziplogger-error-monitoring-session-replay' ),
-					'help'   => __( 'Reports database queries slower than the threshold, and query patterns a single request repeats many times (often an N+1 problem), as database spans of the request. They appear in ZipLogger under APM, Queries, with the plugin or theme that ran them. Requests with something to report are always sent, whatever the sampling above; wp-admin requests too, so slow order screens show up.', 'ziplogger-error-monitoring-session-replay' ),
+					'help'   => __( 'Reports database queries slower than the threshold, and query patterns a single request repeats many times (often an N+1 problem), as database spans of the request. They appear in Vanraso under APM, Queries, with the plugin or theme that ran them. Requests with something to report are always sent, whatever the sampling above; wp-admin requests too, so slow order screens show up.', 'ziplogger-error-monitoring-session-replay' ),
 					'status' => array( self::class, 'slow_query_status' ),
 				),
 				array(
@@ -427,7 +427,7 @@ final class Module_Specs {
 					'unit'  => __( 'executions', 'ziplogger-error-monitoring-session-replay' ),
 					'min'   => 3,
 					'max'   => 1000,
-					'help'  => __( 'A query shape run at least this many times in one request, taking at least 20 ms together, is reported once, with its count and total time. ZipLogger flags a potential N+1 only when the repeats also cost real time. Default 10.', 'ziplogger-error-monitoring-session-replay' ),
+					'help'  => __( 'A query shape run at least this many times in one request, taking at least 20 ms together, is reported once, with its count and total time. Vanraso flags a potential N+1 only when the repeats also cost real time. Default 10.', 'ziplogger-error-monitoring-session-replay' ),
 				),
 				array(
 					'key'   => 'slow_query_sample',
@@ -443,7 +443,7 @@ final class Module_Specs {
 	}
 
 	/**
-	 * Status lines under the Slow SQL queries heading: what the ZipLogger environment keeps of SQL text (set there,
+	 * Status lines under the Slow SQL queries heading: what the Vanraso environment keeps of SQL text (set there,
 	 * not here), and whether this site lets the plugin time queries.
 	 *
 	 * @return array[]
@@ -452,16 +452,16 @@ final class Module_Specs {
 		$state = \ZipLogger\WordPress\Queries\Sql_Text_Mode::state();
 		switch ( $state['mode'] ) {
 			case 'full':
-				$mode = __( 'Full: statements are sent as your site ran them (up to 8 KB), including the values in them. Set by an administrator of your ZipLogger workspace, who acknowledged that statements can contain personal data. Query parameters are never sent.', 'ziplogger-error-monitoring-session-replay' );
+				$mode = __( 'Full: statements are sent as your site ran them (up to 8 KB), including the values in them. Set by an administrator of your Vanraso workspace, who acknowledged that statements can contain personal data. Query parameters are never sent.', 'ziplogger-error-monitoring-session-replay' );
 				break;
 			case 'normalized':
-				$mode = __( 'Normalized: every value in a statement (numbers, strings, lists) is replaced with ? on this site before anything is sent, and ZipLogger normalizes again on its side. Statements that cannot be normalized with certainty are not sent at all.', 'ziplogger-error-monitoring-session-replay' );
+				$mode = __( 'Normalized: every value in a statement (numbers, strings, lists) is replaced with ? on this site before anything is sent, and Vanraso normalizes again on its side. Statements that cannot be normalized with certainty are not sent at all.', 'ziplogger-error-monitoring-session-replay' );
 				break;
 			case 'off':
-				$mode = __( 'Off: ZipLogger keeps no SQL text. The plugin sends the normalized shape (no values) only so ZipLogger can group identical queries; ZipLogger keeps a one-way fingerprint, the operation and the table name, and discards the text.', 'ziplogger-error-monitoring-session-replay' );
+				$mode = __( 'Off: Vanraso keeps no SQL text. The plugin sends the normalized shape (no values) only so Vanraso can group identical queries; Vanraso keeps a one-way fingerprint, the operation and the table name, and discards the text.', 'ziplogger-error-monitoring-session-replay' );
 				break;
 			default:
-				$mode = __( 'Not reported yet (ZipLogger reports it on the first trace delivery). Until then the plugin behaves as Off: no values leave the site.', 'ziplogger-error-monitoring-session-replay' );
+				$mode = __( 'Not reported yet (Vanraso reports it on the first trace delivery). Until then the plugin behaves as Off: no values leave the site.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		if ( $state['at'] > 0 ) {
 			/* translators: %s: date and time. */
@@ -478,9 +478,9 @@ final class Module_Specs {
 				$log = __( 'Available: the plugin turns WordPress\'s query log on for the requests it observes and empties it as it goes.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		return array(
-			array( __( 'SQL text in ZipLogger', 'ziplogger-error-monitoring-session-replay' ), $mode ),
+			array( __( 'SQL text in Vanraso', 'ziplogger-error-monitoring-session-replay' ), $mode ),
 			array( __( 'Query timing', 'ziplogger-error-monitoring-session-replay' ), $log ),
-			array( __( 'Change what is kept', 'ziplogger-error-monitoring-session-replay' ), __( 'In ZipLogger: Settings, Data, SQL text in traces (workspace administrators only). This plugin cannot keep more than that setting allows.', 'ziplogger-error-monitoring-session-replay' ) ),
+			array( __( 'Change what is kept', 'ziplogger-error-monitoring-session-replay' ), __( 'In Vanraso: Settings, Data, SQL text in traces (workspace administrators only). This plugin cannot keep more than that setting allows.', 'ziplogger-error-monitoring-session-replay' ) ),
 		);
 	}
 
@@ -495,13 +495,13 @@ final class Module_Specs {
 			'intro'   => __( 'Tracks the shopping journey and the business outcomes that matter. Interactions (product views, cart changes, checkout) come from the browser; order, payment and refund outcomes come from your server, so they keep working when analytics scripts are blocked.', 'ziplogger-error-monitoring-session-replay' ),
 			'data'    => __( 'Currency, amounts (in the currency\'s smallest unit), quantities and product ids or SKUs (your choice), plus an opaque order reference - a keyed hash, never the order number, order key or order id. Never sent: names, addresses, email addresses, phone numbers, order notes, payment details or custom order fields.', 'ziplogger-error-monitoring-session-replay' ),
 			'traffic' => __( 'Server events are queued locally and sent by the background job. Browser events are sent by the analytics script, subject to your consent settings.', 'ziplogger-error-monitoring-session-replay' ),
-			'storage' => __( 'Each event counts toward your ZipLogger event allowance. Every event has a deterministic id, so repeated hooks, retries and page reloads never create duplicates.', 'ziplogger-error-monitoring-session-replay' ),
+			'storage' => __( 'Each event counts toward your Vanraso event allowance. Every event has a deterministic id, so repeated hooks, retries and page reloads never create duplicates.', 'ziplogger-error-monitoring-session-replay' ),
 			'fields'  => array(
 				array(
 					'key'            => 'enabled',
 					'type'           => 'checkbox',
 					'label'          => __( 'WooCommerce events', 'ziplogger-error-monitoring-session-replay' ),
-					'checkbox_label' => __( 'Send WooCommerce events to ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+					'checkbox_label' => __( 'Send WooCommerce events to Vanraso', 'ziplogger-error-monitoring-session-replay' ),
 				),
 				array(
 					'key'            => 'product_views',

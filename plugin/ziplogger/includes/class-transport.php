@@ -1,6 +1,6 @@
 <?php
 /**
- * HTTP delivery to ZipLogger and classification of the response.
+ * HTTP delivery to Vanraso and classification of the response.
  *
  * @package ZipLogger
  */
@@ -41,7 +41,7 @@ defined( 'ABSPATH' ) || exit;
 final class Transport {
 
 	/**
-	 * True while a ZipLogger request is in flight; other classes use it to recognise (and ignore)
+	 * True while a Vanraso request is in flight; other classes use it to recognise (and ignore)
 	 * the plugin's own HTTP traffic.
 	 *
 	 * @var bool
@@ -278,7 +278,7 @@ final class Transport {
 			);
 		}
 		$result = new Delivery_Result( Delivery_Result::SUCCESS, $status, 'accepted', '', $accepted, $rejected );
-		// "dropped" (ZipLogger log drop rules): received, counted in "accepted", deliberately not stored.
+		// "dropped" (Vanraso log drop rules): received, counted in "accepted", deliberately not stored.
 		$result->dropped = isset( $json['dropped'] ) && is_numeric( $json['dropped'] ) ? max( 0, min( $accepted, (int) $json['dropped'] ) ) : 0;
 		return $result;
 	}
@@ -322,7 +322,7 @@ final class Transport {
 	}
 
 	/**
-	 * One request to ZipLogger outside the delivery queue (the Bot Protection policy and its reports), with
+	 * One request to Vanraso outside the delivery queue (the Bot Protection policy and its reports), with
 	 * the same hardening as send(): certificates verified, redirects never followed, the response size
 	 * capped, and the request marked as the plugin's own so tracing and the HTTP collectors ignore it.
 	 *

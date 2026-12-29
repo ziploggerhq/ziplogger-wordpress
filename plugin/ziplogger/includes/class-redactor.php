@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Recursively redacts structured values and sanitizes free text (messages, stack traces).
  *
- * Runs BEFORE an event is persisted, so neither the queue table nor a request to ZipLogger ever
+ * Runs BEFORE an event is persisted, so neither the queue table nor a request to Vanraso ever
  * holds the raw value. Redaction reduces exposure; it cannot guarantee that no secret survives in
  * an arbitrary application message (see docs/PRIVACY.md).
  */

@@ -635,9 +635,9 @@ class Test_Collectors extends ZL_TestCase {
 		$error = new WP_Error( 'http_request_failed', 'cURL error 7' );
 
 		// Flagged by the transport.
-		$c->observe( $error, 'response', 'Requests', array( 'blocking' => true, 'ziplogger_transport' => true ), 'https://app.ziplogger.ai/ingest/v1/logs' );
+		$c->observe( $error, 'response', 'Requests', array( 'blocking' => true, 'ziplogger_transport' => true ), 'https://app.vanraso.com/ingest/v1/logs' );
 		// Same host, even without the flag (defence in depth).
-		$c->observe( $error, 'response', 'Requests', array( 'blocking' => true ), 'https://app.ziplogger.ai/ingest/v1/events' );
+		$c->observe( $error, 'response', 'Requests', array( 'blocking' => true ), 'https://app.vanraso.com/ingest/v1/events' );
 		// A configured custom endpoint host is excluded as well.
 		\ZipLogger\WordPress\Settings::save( array( 'enabled' => true, 'endpoint' => 'https://logs.example.org', 'collectors' => array( 'http_failures' => true ) ) );
 		$c->observe( $error, 'response', 'Requests', array( 'blocking' => true ), 'https://logs.example.org/anything' );

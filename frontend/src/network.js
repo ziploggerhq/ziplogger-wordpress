@@ -6,7 +6,7 @@
 //   - our own follow-up work hangs off a separate branch whose errors are swallowed;
 //   - request and response bodies are never read, and neither are cookies or authorization headers;
 //   - a copy of the script that already wrapped the page's network functions is reused, never wrapped twice;
-//   - requests to ZipLogger itself (this plugin's telemetry) are never observed or altered.
+//   - requests to Vanraso itself (this plugin's telemetry) are never observed or altered.
 
 import { safePath, parseUrl, isSameOrigin, hostOf, guard, sampledIn, truncate } from './util.js';
 

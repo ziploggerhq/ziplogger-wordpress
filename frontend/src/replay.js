@@ -1,6 +1,6 @@
 // Session replay: when it may run, and what it may not record.
 //
-// The recording itself is the official ZipLogger replay module (which drives rrweb). This file decides:
+// The recording itself is the official Vanraso replay module (which drives rrweb). This file decides:
 //
 //   WHETHER   replay is enabled, the visitor consented, the page and the visitor's role are not excluded,
 //             and the session was sampled in. Any doubt means no recording (fail closed).

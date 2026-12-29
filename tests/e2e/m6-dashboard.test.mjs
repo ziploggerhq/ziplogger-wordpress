@@ -27,7 +27,7 @@ test('the stack is up and the ZIP is installed', async () => {
   await waitFor(async () => (await fetch('http://localhost:5081/__stats')).ok, { what: 'receiver' });
   await waitFor(async () => (await fetch('http://localhost:8088/')).status < 500, { what: 'WordPress', timeout: 120000 });
   if (wp(['core', 'is-installed'], { allowFail: true }).status !== 0) {
-    wp(['core', 'install', '--url=http://wordpress', '--title=ZipLogger E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
+    wp(['core', 'install', '--url=http://wordpress', '--title=Vanraso E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
   }
   installZip();
   wp(['user', 'get', 'shopper', '--field=ID'], { allowFail: true }).status === 0 || wp(['user', 'create', 'shopper', 'shopper@example.org', '--role=subscriber', '--user_pass=shopper-pass-1']);
@@ -96,7 +96,7 @@ test('the dashboard reads recent errors, trends, vitals, request stats and trace
   assert.match(r.refresh, /Uncaught RuntimeException/);
 });
 
-test('the browser never sees a ZipLogger credential, and never talks to ZipLogger, while using the dashboard', async () => {
+test('the browser never sees a Vanraso credential, and never talks to Vanraso, while using the dashboard', async () => {
   const r = runBrowser('adminDashboard', {});
   for (const [tab, t] of Object.entries(r.tabs)) {
     for (const secret of [KEYS.read, KEYS.server, KEYS.browser, 'zk_e2e']) {
@@ -104,8 +104,8 @@ test('the browser never sees a ZipLogger credential, and never talks to ZipLogge
     }
   }
   assert.deepEqual(r.xApiKeyRequests, [], 'no request from the browser carried an API key');
-  assert.deepEqual(r.requests.filter((u) => u.startsWith(ENDPOINT)), [], 'the admin browser made no request to ZipLogger at all');
-  // The key does reach ZipLogger - from the server.
+  assert.deepEqual(r.requests.filter((u) => u.startsWith(ENDPOINT)), [], 'the admin browser made no request to Vanraso at all');
+  // The key does reach Vanraso - from the server.
   const reads = (await mock.received()).filter((e) => e.path.startsWith('/grafana/'));
   assert.ok(reads.length > 0);
   assert.ok(reads.every((e) => e.headers['x-api-key'] === KEYS.read), 'reads are made with the read key only');
@@ -118,7 +118,7 @@ test('a subscriber, and a visitor, get nothing from the panel endpoint', async (
     const { answers } = runBrowser('panelAsUser', args);
     for (const a of Object.values(answers)) assert.ok(!/Uncaught|e2e-workspace|Recent/.test(a.text), JSON.stringify(a));
     assert.equal(answers.get.status === 200 ? JSON.parse(answers.get.text).success : false, false);
-    assert.equal((await mock.received()).filter((e) => e.path.startsWith('/grafana/')).length, before, 'nothing was requested from ZipLogger on their behalf');
+    assert.equal((await mock.received()).filter((e) => e.path.startsWith('/grafana/')).length, before, 'nothing was requested from Vanraso on their behalf');
   }
 });
 
@@ -147,7 +147,7 @@ test('a key without the read scope is reported as not accepted, in every panel, 
   setKeys();
 });
 
-test('when ZipLogger is down the dashboard still renders and says so', async () => {
+test('when Vanraso is down the dashboard still renders and says so', async () => {
   wp(['transient', 'delete', '--all']); // A good answer is kept for a minute.
   await mock.control({ mode: 'down' });
   const r = runBrowser('adminDashboard', { tabs: ['logs', 'tracing'] });
@@ -155,7 +155,7 @@ test('when ZipLogger is down the dashboard still renders and says so', async () 
   for (const tab of ['logs', 'tracing']) {
     assert.ok(r.tabs[tab].panels.length >= 2);
     for (const p of r.tabs[tab].panels) assert.match(p.text, /reported a problem|could not be reached|did not answer in time/, `${tab}/${p.id}: ${p.text}`);
-    assert.match(r.tabs[tab].body, /Delivery health|Live from ZipLogger|Traces/, 'the rest of the screen is intact');
+    assert.match(r.tabs[tab].body, /Delivery health|Live from Vanraso|Traces/, 'the rest of the screen is intact');
   }
   assert.deepEqual(r.pageErrors, []);
 });

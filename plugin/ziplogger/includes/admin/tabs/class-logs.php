@@ -27,7 +27,7 @@ final class Logs {
 	 */
 	public static function render( array $s, array $h ) {
 		echo '<h2>' . esc_html__( 'Server logs', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Captures PHP warnings, uncaught exceptions and fatal errors without changing how PHP or WordPress report them, plus optional operational events. Events are redacted, stored in a small local queue and delivered in the background; your pages never wait for ZipLogger.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
+		echo '<p>' . esc_html__( 'Captures PHP warnings, uncaught exceptions and fatal errors without changing how PHP or WordPress report them, plus optional operational events. Events are redacted, stored in a small local queue and delivered in the background; your pages never wait for Vanraso.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
 		echo '<dl class="ziplogger-effects">';
 		echo '<dt>' . esc_html__( 'Data', 'ziplogger-error-monitoring-session-replay' ) . '</dt><dd>' . esc_html__( 'Message, severity, time, the site\'s host name, WordPress and PHP versions, file paths relative to WordPress and a stack trace without function arguments. Never: passwords, keys, cookies, tokens, request or response bodies, query strings, payment details, email addresses, usernames or IP addresses. Redaction reduces exposure but cannot guarantee that a secret typed into an arbitrary message is caught.', 'ziplogger-error-monitoring-session-replay' ) . '</dd>';
 		echo '<dt>' . esc_html__( 'Traffic', 'ziplogger-error-monitoring-session-replay' ) . '</dt><dd>' . esc_html__( 'One background job sends batches over HTTPS. Nothing is sent from the request that produced the event.', 'ziplogger-error-monitoring-session-replay' ) . '</dd>';
@@ -54,7 +54,7 @@ final class Logs {
 		Fields::form_header( 'logs', 'logs' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Server collection', 'ziplogger-error-monitoring-session-replay' ) . '</th><td><label for="ziplogger-enabled"><input type="checkbox" id="ziplogger-enabled" name="enabled" value="1" ' . checked( $s['enabled'], true, false ) . ' /> ' . esc_html__( 'Collect events and send them to ZipLogger', 'ziplogger-error-monitoring-session-replay' ) . '</label></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Server collection', 'ziplogger-error-monitoring-session-replay' ) . '</th><td><label for="ziplogger-enabled"><input type="checkbox" id="ziplogger-enabled" name="enabled" value="1" ' . checked( $s['enabled'], true, false ) . ' /> ' . esc_html__( 'Collect events and send them to Vanraso', 'ziplogger-error-monitoring-session-replay' ) . '</label></td></tr>';
 
 		echo '<tr><th scope="row"><label for="ziplogger-min-severity">' . esc_html__( 'Minimum severity', 'ziplogger-error-monitoring-session-replay' ) . '</label></th><td>';
 		echo '<select id="ziplogger-min-severity" name="min_severity" aria-describedby="ziplogger-severity-help">';
@@ -83,7 +83,7 @@ final class Logs {
 		submit_button( __( 'Save server logs settings', 'ziplogger-error-monitoring-session-replay' ) );
 		echo '</form>';
 
-		echo '<h2>' . esc_html__( 'Live from ZipLogger', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Live from Vanraso', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
 		\ZipLogger\WordPress\Dashboard\Panels::slot( 'errors', __( 'Recent server errors', 'ziplogger-error-monitoring-session-replay' ) );
 		\ZipLogger\WordPress\Dashboard\Panels::slot( 'error_trend', __( 'Server errors, last 24 hours', 'ziplogger-error-monitoring-session-replay' ) );
 

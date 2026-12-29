@@ -4,7 +4,7 @@
 //   docker compose -f docker-compose.e2e.yml up -d
 //   node --test tests/e2e/m3-browser.test.mjs
 //
-// The receiver is a local stand-in for ZipLogger (see mock-ziplogger.mjs); nothing here contacts the real service.
+// The receiver is a local stand-in for Vanraso (see mock-ziplogger.mjs); nothing here contacts the real service.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { KEYS, wp, get, getAsHost, putStatic, mock, sleep, waitFor, setSettings, installZip, setKeys, runBrowser } from './lib.mjs';
@@ -29,7 +29,7 @@ test('the stack is up, WordPress is installed and the built ZIP is active', asyn
   await waitFor(async () => (await fetch('http://localhost:5081/__stats')).ok, { what: 'receiver' });
   await waitFor(async () => (await fetch('http://localhost:8088/')).status < 500, { what: 'WordPress', timeout: 120000 });
   if (wp(['core', 'is-installed'], { allowFail: true }).status !== 0) {
-    wp(['core', 'install', '--url=http://wordpress', '--title=ZipLogger E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
+    wp(['core', 'install', '--url=http://wordpress', '--title=Vanraso E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
   }
   installZip();
   if (wp(['user', 'get', SHOPPER.user, '--field=ID'], { allowFail: true }).status !== 0) {
@@ -126,7 +126,7 @@ test('browser monitoring: errors, rejections, failed and slow requests arrive sa
   assert.ok(slow, 'the slow request was reported');
   assert.ok(slow.fields.durationMs >= 1000);
   assert.equal(byType('request_failed').filter((l) => l.fields.status === 404).length, 0, '404 is not a server failure');
-  assert.equal(logs.filter((l) => /ingest|\/v1\/traces/.test(JSON.stringify(l.fields))).length, 0, 'ZipLogger\'s own traffic is never reported');
+  assert.equal(logs.filter((l) => /ingest|\/v1\/traces/.test(JSON.stringify(l.fields))).length, 0, 'Vanraso\'s own traffic is never reported');
 
   for (const secret of ['NONCESECRET', 'TOPSECRETBEARER', 'XHRSECRET', '4242424242424242', 'jane@example.com', 'abc123secret', 'Bearer']) {
     assert.ok(!text.includes(secret), `leaked: ${secret}`);
@@ -442,7 +442,7 @@ test('when the plugin script is blocked the page works normally', async () => {
   assert.equal((await mock.received()).length, 0);
 });
 
-test('when ZipLogger is unreachable the page works normally and loads as fast', async () => {
+test('when Vanraso is unreachable the page works normally and loads as fast', async () => {
   setKeys();
   configure({ browser: { enabled: true, failed_requests: true, slow_requests: true }, analytics: { enabled: true }, tracing: { enabled: true, browser: true } });
   await mock.clear();
@@ -453,7 +453,7 @@ test('when ZipLogger is unreachable the page works normally and loads as fast', 
   assert.equal(down.pageErrors.length, 2, 'still only the fixture own error and rejection: ' + JSON.stringify(down.pageErrors));
   assert.ok(down.pageErrors.every((m) => /^e2e /.test(m)));
   assert.ok(down.loadMs < baseline.loadMs + 3000, `load ${down.loadMs} ms vs ${baseline.loadMs} ms with the service up`);
-  assert.ok(down.failures.every((u) => u.startsWith('http://mock:5081')), 'only ZipLogger requests failed');
+  assert.ok(down.failures.every((u) => u.startsWith('http://mock:5081')), 'only Vanraso requests failed');
 });
 
 test('a service that answers 5xx is retried a little and then dropped, without page impact', async () => {

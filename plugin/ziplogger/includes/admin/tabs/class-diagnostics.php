@@ -48,7 +48,7 @@ final class Diagnostics {
 		Settings_Page::row(
 			__( 'Page cache', 'ziplogger-error-monitoring-session-replay' ),
 			$r['page_cache']['detected']
-				? sprintf( /* translators: %s: cache plugin names */ __( 'Detected (%s). ZipLogger never writes visitor- or request-specific identifiers into pages, so cached pages are safe; requests answered from the cache do not run PHP and produce no server spans.', 'ziplogger-error-monitoring-session-replay' ), implode( ', ', $r['page_cache']['signals'] ) )
+				? sprintf( /* translators: %s: cache plugin names */ __( 'Detected (%s). Vanraso never writes visitor- or request-specific identifiers into pages, so cached pages are safe; requests answered from the cache do not run PHP and produce no server spans.', 'ziplogger-error-monitoring-session-replay' ), implode( ', ', $r['page_cache']['signals'] ) )
 				: __( 'None detected. If you use a caching service in front of WordPress, requests it answers do not reach PHP and produce no server spans.', 'ziplogger-error-monitoring-session-replay' )
 		);
 		Settings_Page::row( __( 'Consent evidence', 'ziplogger-error-monitoring-session-replay' ), $r['consent']['wp_consent_api'] ? __( 'WP Consent API detected', 'ziplogger-error-monitoring-session-replay' ) : __( 'WP Consent API not installed (use the JavaScript API or the ziplogger_has_consent filter)', 'ziplogger-error-monitoring-session-replay' ) );

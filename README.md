@@ -1,6 +1,8 @@
-# ZipLogger for your WordPress site
+# Vanraso for your WordPress site
 
-The source of the ZipLogger plugin for WordPress (public repository: https://github.com/ziploggerhq/ziplogger-wordpress). It sends a site's PHP errors, browser errors, product analytics, session replays, distributed traces and WooCommerce events to [ZipLogger](https://ziplogger.ai/), and shows the results in the WordPress dashboard.
+The source of the Vanraso plugin for WordPress (public repository: https://github.com/ziploggerhq/ziplogger-wordpress). It sends a site's PHP errors, browser errors, product analytics, session replays, distributed traces and WooCommerce events to [Vanraso](https://vanraso.com/), and shows the results in the WordPress dashboard.
+
+> Vanraso was called ZipLogger until December 2026. The plugin's folder, functions, hooks and settings keep their old names, so existing sites keep working.
 
 Everything is **off until you switch it on**, the three credentials (server, browser, read) are kept apart, and nothing is queued, recorded or sent to a visitor's browser before the consent the site requires.
 
@@ -33,7 +35,7 @@ dist/ziplogger.zip    the installable package (build output, not committed)
 
 ## Install
 
-Upload the plugin ZIP (build it as described in [docs/BUILD.md](docs/BUILD.md); the result is `dist/ziplogger.zip`) in **Plugins > Add New > Upload Plugin**, activate it, then open **Settings > ZipLogger > Connection**. The setup guide walks through creating the three keys.
+Upload the plugin ZIP (build it as described in [docs/BUILD.md](docs/BUILD.md); the result is `dist/ziplogger.zip`) in **Plugins > Add New > Upload Plugin**, activate it, then open **Settings > Vanraso > Connection**. The setup guide walks through creating the three keys.
 
 ## Requirements
 
@@ -41,4 +43,4 @@ WordPress 6.0 or later, PHP 7.4 or later. WooCommerce is optional (the WooCommer
 
 ## Licence
 
-GPL-2.0-or-later. The bundled browser scripts include the ZipLogger browser SDK and rrweb (MIT) and web-vitals (Apache-2.0); see `plugin/ziplogger/assets/js/THIRD-PARTY-LICENSES.txt`.
+GPL-2.0-or-later. The bundled browser scripts include the Vanraso browser SDK and rrweb (MIT) and web-vitals (Apache-2.0); see `plugin/ziplogger/assets/js/THIRD-PARTY-LICENSES.txt`.

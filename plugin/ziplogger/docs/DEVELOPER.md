@@ -134,7 +134,7 @@ Queued commands run once the script starts. A `track` queued before consent is *
 
 The configuration in the page (`<script type="application/json" id="ziplogger-config">`) depends only on your settings and on the URL being rendered, never on the visitor, so page caches and CDNs may store it. Per-visitor facts (who is signed in, whether they may be recorded, their pseudonym) come from an uncached `admin-ajax.php` POST (`action=ziplogger_context`) that answers only about the asker.
 
-## Events ZipLogger receives from WooCommerce
+## Events Vanraso receives from WooCommerce
 
 Browser (through Analytics; `origin` is absent): `product_viewed`, `product_added_to_cart`, `product_removed_from_cart`, `checkout_started`.
 Server (`origin: "server"`): `order_created`, `order_status_changed`, `payment_completed`, `payment_failed`, `order_refunded`.

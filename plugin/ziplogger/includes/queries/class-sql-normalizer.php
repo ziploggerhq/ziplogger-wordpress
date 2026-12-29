@@ -10,10 +10,10 @@ namespace ZipLogger\WordPress\Queries;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A byte-for-byte port of ZipLogger's server normalizer (PostgreSqlQueryNormalizer, with MySQL's double-quoted
+ * A byte-for-byte port of Vanraso's server normalizer (PostgreSqlQueryNormalizer, with MySQL's double-quoted
  * strings), so a statement normalized here has the same text and the same fingerprint as one normalized there.
  * The server normalizes again whatever it receives (and decides what is kept); this copy only exists so that a
- * site whose ZipLogger environment does not keep full text never sends literal values.
+ * site whose Vanraso environment does not keep full text never sends literal values.
  *
  * Conservative on purpose: anything it does not understand (an unterminated string, a "#" comment, a non-ASCII
  * character outside a string, an identifier that looks like a token) makes it give up and return null. The caller

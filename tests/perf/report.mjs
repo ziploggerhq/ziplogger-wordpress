@@ -41,7 +41,7 @@ if (fs.existsSync(browserFile)) {
   const b = JSON.parse(fs.readFileSync(browserFile, 'utf8'));
   const base = b.configs.find((c) => c.id === 'inactive');
   out.push(`### Browser: one cold page load in Chromium (${b.rounds} loads per row, interleaved, after ${b.warmupRounds} warm-up rounds; measured ${b.generated.slice(0, 10)})`, '');
-  out.push(row(['Configuration', 'Script execution, median (ms)', 'Main-thread task time, median (ms)', 'Added task time (ms)', 'Longest task, median (ms)', 'JS heap, median (MB)', 'Plugin bytes on the wire', 'Requests to ZipLogger, median', 'Load event, median (ms)']));
+  out.push(row(['Configuration', 'Script execution, median (ms)', 'Main-thread task time, median (ms)', 'Added task time (ms)', 'Longest task, median (ms)', 'JS heap, median (MB)', 'Plugin bytes on the wire', 'Requests to Vanraso, median', 'Load event, median (ms)']));
   out.push(row(['---', '---:', '---:', '---:', '---:', '---:', '---:', '---:', '---:']));
   for (const c of b.configs) {
     const isBase = c.id === 'inactive';

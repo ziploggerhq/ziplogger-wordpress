@@ -28,7 +28,7 @@ final class Privacy {
 	public static function render( array $s, array $h ) {
 		unset( $h );
 		echo '<h2>' . esc_html__( 'What each feature does with identifiers', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
-		echo '<p>' . esc_html__( 'ZipLogger itself has no consent or Do-Not-Track handling, so this plugin does it. Nothing here is legal advice: check the settings against the rules that apply to your visitors.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
+		echo '<p>' . esc_html__( 'Vanraso itself has no consent or Do-Not-Track handling, so this plugin does it. Nothing here is legal advice: check the settings against the rules that apply to your visitors.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
 
 		$rows = array(
 			array( __( 'Server logs', 'ziplogger-error-monitoring-session-replay' ), __( 'None. Server events describe the site, not a visitor.', 'ziplogger-error-monitoring-session-replay' ), __( 'Not consent-gated.', 'ziplogger-error-monitoring-session-replay' ) ),
@@ -96,7 +96,7 @@ final class Privacy {
 			"\treturn my_cmp_allows( \$category ) ? true : false;\n" .
 			'} , 10, 2 );'
 		) . '</code></pre>';
-		echo '<p class="description">' . esc_html__( 'Withdrawing consent stops collection and recording at once and blocks uploads of unsent replay data. Events the browser had already handed to its sending queue a moment earlier may still be delivered. Data already sent to ZipLogger is not deleted by withdrawing consent - delete it in ZipLogger.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Withdrawing consent stops collection and recording at once and blocks uploads of unsent replay data. Events the browser had already handed to its sending queue a moment earlier may still be delivered. Data already sent to Vanraso is not deleted by withdrawing consent - delete it in Vanraso.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
 
 		echo '<h2>' . esc_html__( 'Retention', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
 		echo '<ul class="ul-disc">';
@@ -107,7 +107,7 @@ final class Privacy {
 				(int) ( Limits::get( 'retention_seconds' ) / 3600 )
 			)
 		) . '</li>';
-		echo '<li>' . esc_html__( 'How long ZipLogger keeps delivered logs, events, traces and replays depends on your ZipLogger plan and workspace settings.', 'ziplogger-error-monitoring-session-replay' ) . '</li>';
+		echo '<li>' . esc_html__( 'How long Vanraso keeps delivered logs, events, traces and replays depends on your Vanraso plan and workspace settings.', 'ziplogger-error-monitoring-session-replay' ) . '</li>';
 		echo '<li>' . esc_html__( 'Browser identifiers stay in the visitor\'s browser until they clear site data or consent is revoked.', 'ziplogger-error-monitoring-session-replay' ) . '</li>';
 		echo '</ul>';
 

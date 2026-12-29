@@ -248,7 +248,7 @@ for (const [name, storage, search] of [
   ['the parameter is kept', false, true],
   ['a redirect removed the parameter', true, false],
 ]) {
-  test('a cached page after the block reload opens the ZipLogger popup instead of reloading again: ' + name, async () => {
+  test('a cached page after the block reload opens the Vanraso popup instead of reloading again: ' + name, async () => {
     const p = page({}, 'https://shop.example.test/shop/');
     const { win, doc } = p.env;
     doc.cookie = '__zl_bv_bot=token; Path=/';

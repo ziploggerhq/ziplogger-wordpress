@@ -1,6 +1,6 @@
 <?php
 /**
- * What the receiving ZipLogger environment keeps of SQL text.
+ * What the receiving Vanraso environment keeps of SQL text.
  *
  * @package ZipLogger
  */
@@ -10,8 +10,8 @@ namespace ZipLogger\WordPress\Queries;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The SQL text mode is an environment setting in ZipLogger (Settings, Data, SQL text in traces): off, normalized or
- * full. It is changed there, by an admin of the workspace, never here. ZipLogger reports it in the
+ * The SQL text mode is an environment setting in Vanraso (Settings, Data, SQL text in traces): off, normalized or
+ * full. It is changed there, by an admin of the workspace, never here. Vanraso reports it in the
  * X-ZipLogger-Sql-Text header of every trace delivery; this class remembers the last answer so the plugin knows
  * whether a raw statement would be kept at all.
  *
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * changes, the mode is "unknown" again until the new destination answers.
  *
  * The plugin only ever sends LESS than the mode allows: raw text when the mode is "full", normalized text (no
- * literal values) otherwise, including before the first answer. ZipLogger applies the mode again on its side, so a
+ * literal values) otherwise, including before the first answer. Vanraso applies the mode again on its side, so a
  * stale answer here can never make it keep more than the environment allows.
  */
 final class Sql_Text_Mode {
@@ -38,7 +38,7 @@ final class Sql_Text_Mode {
 	private static $memo = null;
 
 	/**
-	 * The last mode ZipLogger reported, or "unknown".
+	 * The last mode Vanraso reported, or "unknown".
 	 *
 	 * @return string
 	 */
@@ -79,7 +79,7 @@ final class Sql_Text_Mode {
 	 * Remember the header of a successful trace delivery. Written only when the mode changed or the last write is an
 	 * hour old, so busy sites do not write an option on every delivery.
 	 *
-	 * @param string $header Header value ('' when absent: an older ZipLogger, nothing changes).
+	 * @param string $header Header value ('' when absent: an older Vanraso, nothing changes).
 	 * @return void
 	 */
 	public static function remember( $header ) {
@@ -121,7 +121,7 @@ final class Sql_Text_Mode {
 	}
 
 	/**
-	 * A mode ZipLogger can report.
+	 * A mode Vanraso can report.
 	 *
 	 * @param mixed $mode Value.
 	 * @return bool

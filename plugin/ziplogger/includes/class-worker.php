@@ -237,7 +237,7 @@ final class Worker {
 					$m->incr( $m->sk( Meta_Store::SERVER_REJECTED, $signal ), (int) $result->rejected );
 				}
 				if ( $result->dropped > 0 ) {
-					// Discarded by a drop rule of the ZipLogger workspace: delivered, but not stored there.
+					// Discarded by a drop rule of the Vanraso workspace: delivered, but not stored there.
 					$m->incr( $m->sk( Meta_Store::SERVER_DROPPED, $signal ), (int) $result->dropped );
 				}
 				$m->set_num( $m->sk( Meta_Store::LAST_SUCCESS, $signal ), $now );
@@ -327,7 +327,7 @@ final class Worker {
 	}
 
 	/**
-	 * Whether ZipLogger accepted something for this signal after this batch first failed. That is the
+	 * Whether Vanraso accepted something for this signal after this batch first failed. That is the
 	 * evidence that the endpoint works and this batch specifically is the problem.
 	 *
 	 * @param int    $first_attempt_at Unix time of the batch's first attempt.
@@ -430,8 +430,8 @@ final class Worker {
 			array(
 				'type'     => 'connection_test',
 				'severity' => 'info',
-				'message'  => 'ZipLogger connection test',
-				'template' => 'ZipLogger connection test',
+				'message'  => 'Vanraso connection test',
+				'template' => 'Vanraso connection test',
 				'fields'   => array( 'test' => true ),
 			)
 		);
@@ -448,12 +448,12 @@ final class Worker {
 			$this->meta->set_num( Meta_Store::LAST_SUCCESS, Clock::time() );
 			if ( $result->dropped > 0 ) {
 				// The connection works, but the administrator will not find the event: say why.
-				return $this->test_outcome( true, __( 'ZipLogger received the test event, but a drop rule in your ZipLogger workspace discarded it, so it will not appear in Search. The connection itself works. Check Log processing in ZipLogger if that is not what you want.', 'ziplogger-error-monitoring-session-replay' ), $result->status, $result->accepted, $result->dropped );
+				return $this->test_outcome( true, __( 'Vanraso received the test event, but a drop rule in your Vanraso workspace discarded it, so it will not appear in Search. The connection itself works. Check Log processing in Vanraso if that is not what you want.', 'ziplogger-error-monitoring-session-replay' ), $result->status, $result->accepted, $result->dropped );
 			}
-			return $this->test_outcome( true, __( 'ZipLogger accepted the test event.', 'ziplogger-error-monitoring-session-replay' ), $result->status, $result->accepted );
+			return $this->test_outcome( true, __( 'Vanraso accepted the test event.', 'ziplogger-error-monitoring-session-replay' ), $result->status, $result->accepted );
 		}
 		if ( Delivery_Result::AUTH === $result->outcome ) {
-			return $this->test_outcome( false, __( 'ZipLogger rejected the API key. Check that it is an ingestion key, that it has not been revoked, and that you copied all of it.', 'ziplogger-error-monitoring-session-replay' ) . ' (' . $result->message . ')', $result->status, null );
+			return $this->test_outcome( false, __( 'Vanraso rejected the API key. Check that it is an ingestion key, that it has not been revoked, and that you copied all of it.', 'ziplogger-error-monitoring-session-replay' ) . ' (' . $result->message . ')', $result->status, null );
 		}
 		/* translators: %s: sanitized error detail. */
 		return $this->test_outcome( false, sprintf( __( 'The test event was not delivered: %s', 'ziplogger-error-monitoring-session-replay' ), $result->message ), $result->status, $result->accepted );

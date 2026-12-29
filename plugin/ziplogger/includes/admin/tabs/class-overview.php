@@ -28,7 +28,7 @@ final class Overview {
 		Common::status_card( $h );
 		Common::held_panel( $h );
 
-		echo '<h2>' . esc_html__( 'Live from ZipLogger', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Live from Vanraso', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
 		\ZipLogger\WordPress\Dashboard\Panels::slot( 'errors', __( 'Recent server errors', 'ziplogger-error-monitoring-session-replay' ) );
 		\ZipLogger\WordPress\Dashboard\Panels::slot( 'error_trend', __( 'Server errors, last 24 hours', 'ziplogger-error-monitoring-session-replay' ) );
 

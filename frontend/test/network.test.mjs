@@ -59,7 +59,7 @@ test('a header the page set itself is not overwritten', async () => {
   net.stop();
 });
 
-test('requests to ZipLogger itself are neither observed nor altered', async () => {
+test('requests to Vanraso itself are neither observed nor altered', async () => {
   fresh();
   const seen = [];
   const net = installNetwork(ctx());
@@ -209,7 +209,7 @@ test('XMLHttpRequest: headers added before send, result untouched, failure repor
   assert.ok(env.win.XMLHttpRequest.prototype.open.name !== 'wrappedOpen');
 });
 
-test('XMLHttpRequest to ZipLogger is not observed', async () => {
+test('XMLHttpRequest to Vanraso is not observed', async () => {
   fresh();
   env.win.XMLHttpRequest = FakeXHR;
   const seen = [];

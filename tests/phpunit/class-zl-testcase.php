@@ -17,7 +17,7 @@ use ZipLogger\WordPress\Settings;
 abstract class ZL_TestCase extends WP_UnitTestCase {
 
 	const KEY      = 'zk_test_0123456789abcdef0123456789';
-	const ENDPOINT = 'https://app.ziplogger.ai';
+	const ENDPOINT = 'https://app.vanraso.com';
 
 	/**
 	 * Requests captured by the HTTP mock: list of [ url, args ].

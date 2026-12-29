@@ -93,7 +93,7 @@ test('browser monitoring: an error is delivered as a sanitized log with the site
   assert.equal(p.env.win.sessionStorage.length + p.env.win.localStorage.length, 0, 'browser monitoring alone stores nothing on the device');
 });
 
-test('browser monitoring keeps working when the ZipLogger service is down: the page never notices', async () => {
+test('browser monitoring keeps working when the Vanraso service is down: the page never notices', async () => {
   const p = page({ modules: { browser: true } });
   p.env.respond((r) => { if (r.url.includes('ziplogger.test')) throw new TypeError('offline'); return new Response('ok'); });
   const api = boot(p.env.win, p.env.doc);

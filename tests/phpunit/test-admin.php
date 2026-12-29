@@ -428,7 +428,7 @@ class Test_Admin extends ZL_TestCase {
 		$meta->incr( Meta_Store::SENT_EVENTS, 9 );
 		$meta->incr( Meta_Store::SERVER_DROPPED, 4 );
 		$html = $this->render_tab( 'diagnostics' );
-		$this->assertStringContainsString( '(4 not stored: dropped by a rule in your ZipLogger workspace)', $html );
+		$this->assertStringContainsString( '(4 not stored: dropped by a rule in your Vanraso workspace)', $html );
 	}
 
 	public function test_the_settings_screen_and_the_plugins_screen_link_the_documentation_site() {
@@ -616,7 +616,7 @@ class Test_Admin extends ZL_TestCase {
 	public function test_open_zipLogger_links_to_the_verified_application_url() {
 		$this->login();
 		$html = $this->render_tab( 'overview' );
-		$this->assertStringContainsString( 'href="https://app.ziplogger.ai/"', $html );
+		$this->assertStringContainsString( 'href="https://app.vanraso.com/"', $html );
 		$this->assertStringContainsString( 'rel="noopener noreferrer"', $html );
 	}
 

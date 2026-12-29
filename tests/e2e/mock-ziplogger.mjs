@@ -1,4 +1,4 @@
-// A local ZipLogger receiver for end-to-end tests. It is NOT the real service: it models the parts of the
+// A local Vanraso receiver for end-to-end tests. It is NOT the real service: it models the parts of the
 // ingestion contract the plugin depends on (written from the service's own source) so
 // delivery behaviour can be exercised deterministically, including faults.
 //
@@ -275,4 +275,4 @@ const server = http.createServer(async (req, res) => {
   json(res, 404, { error: 'not found' });
 });
 
-server.listen(PORT, () => console.log(`mock ZipLogger receiver on :${PORT}`));
+server.listen(PORT, () => console.log(`mock Vanraso receiver on :${PORT}`));

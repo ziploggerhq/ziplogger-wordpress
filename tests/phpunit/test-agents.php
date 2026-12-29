@@ -165,7 +165,7 @@ class Test_Agents extends ZL_TestCase {
 				'tenant'                  => 'acme',
 				'site'                    => 'zbs_wp',
 				'enabled'                 => true,
-				'verifyUrl'               => 'https://app.ziplogger.ai/verify?site=zbs_wp',
+				'verifyUrl'               => 'https://app.vanraso.com/verify?site=zbs_wp',
 				'cookieName'              => '__zl_bv',
 				'headerName'              => 'X-ZipLogger-Verification',
 				'tokenParam'              => '__zlbv',
@@ -184,7 +184,7 @@ class Test_Agents extends ZL_TestCase {
 		);
 	}
 
-	/** Store a policy that ZipLogger confirmed $age seconds ago. */
+	/** Store a policy that Vanraso confirmed $age seconds ago. */
 	private function install_policy( array $overrides = array(), $age = 5 ) {
 		update_option( Agents::OPTION_POLICY, self::policy( $overrides ), false );
 		Policy_Client::reset_cache();
@@ -259,7 +259,7 @@ class Test_Agents extends ZL_TestCase {
 		$this->assertSame( 'open', $s['agents']['fail_mode'] );
 		$this->assertSame( '', $s['agents']['exclude_paths'] );
 		$this->assertSame( 7, $s['replay']['sample_rate'], 'Existing settings are kept.' );
-		$this->assertArrayNotHasKey( 'observation_seconds', $s['agents'], 'The observation window is set in ZipLogger, not here.' );
+		$this->assertArrayNotHasKey( 'observation_seconds', $s['agents'], 'The observation window is set in Vanraso, not here.' );
 	}
 
 	public function test_stored_agent_values_are_coerced() {
@@ -324,7 +324,7 @@ class Test_Agents extends ZL_TestCase {
 		$r                       = $this->decide();
 		$this->assertSame( 303, $r['status'] );
 		$this->assertSame( 'no-store', $r['headers']['Cache-Control'] );
-		$this->assertStringStartsWith( 'https://app.ziplogger.ai/verify?site=zbs_wp&return=', $r['headers']['Location'] );
+		$this->assertStringStartsWith( 'https://app.vanraso.com/verify?site=zbs_wp&return=', $r['headers']['Location'] );
 		$this->assertStringContainsString( rawurlencode( home_url( '/wp-login.php?redirect_to=x' ) ), $r['headers']['Location'] );
 		$this->assertSame( 'challenged', $this->last()['outcome'] );
 	}
@@ -365,7 +365,7 @@ class Test_Agents extends ZL_TestCase {
 			$this->assertSame( 403, $response['status'] );
 			$this->assertSame( 'bot', $response['headers']['X-ZipLogger-Blocked'] );
 			if ( 'GET' === $method ) {
-				$this->assertStringContainsString( '<p>Blocked. <a href="https://app.ziplogger.ai/verify?', $response['body'] );
+				$this->assertStringContainsString( '<p>Blocked. <a href="https://app.vanraso.com/verify?', $response['body'] );
 				$this->assertStringNotContainsString( '{{verifyUrl}}', $response['body'] );
 				$this->assertSame( 'no-store', $response['headers']['Cache-Control'] );
 			}
@@ -427,7 +427,7 @@ class Test_Agents extends ZL_TestCase {
 		$this->assertSame( 'no-store', $r['headers']['Cache-Control'] );
 		$this->assertSame( 'ZipLogger-Verification', $r['headers']['WWW-Authenticate'] );
 		$this->assertSame( 'bot_verification_required', $r['json']['error'] );
-		$this->assertStringStartsWith( 'https://app.ziplogger.ai/verify', $r['json']['verifyUrl'] );
+		$this->assertStringStartsWith( 'https://app.vanraso.com/verify', $r['json']['verifyUrl'] );
 	}
 
 	public function test_the_plugins_own_visitor_context_action_is_not_challenged() {
@@ -449,7 +449,7 @@ class Test_Agents extends ZL_TestCase {
 		$this->assertSame( 200, $r['status'] );
 		$this->assertSame( 'failure', $r['json']['result'] );
 		$this->assertStringContainsString( 'woocommerce-error', $r['json']['messages'] );
-		$this->assertStringContainsString( 'https://app.ziplogger.ai/verify', $r['json']['messages'] );
+		$this->assertStringContainsString( 'https://app.vanraso.com/verify', $r['json']['messages'] );
 		$this->assertSame( 'no-store', $r['headers']['Cache-Control'] );
 	}
 
@@ -457,11 +457,11 @@ class Test_Agents extends ZL_TestCase {
 		$r = Guard::respond(
 			array( 'action' => 'block', 'reason' => 'bot', 'rule' => null ),
 			array( 'kind' => 'wc_ajax', 'wantsHtml' => false, 'method' => 'POST', 'uri' => '/?wc-ajax=checkout' ),
-			array( 'verifyUrl' => 'https://app.ziplogger.ai/verify?site=zbs_0123456789abcdef01234567' )
+			array( 'verifyUrl' => 'https://app.vanraso.com/verify?site=zbs_0123456789abcdef01234567' )
 		);
 		$this->assertSame( 'failure', $r['json']['result'] );
 		$this->assertStringContainsString( 'looks automated', $r['json']['messages'] );
-		$this->assertStringContainsString( 'https://app.ziplogger.ai/verify', $r['json']['messages'] );
+		$this->assertStringContainsString( 'https://app.vanraso.com/verify', $r['json']['messages'] );
 	}
 
 	public function test_add_to_cart_links_are_protected_and_return_to_the_same_url() {
@@ -630,7 +630,7 @@ class Test_Agents extends ZL_TestCase {
 		$this->assertSame( "default-src 'none'; style-src 'unsafe-inline'; img-src https: data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'", $r['headers']['Content-Security-Policy'] );
 		$this->assertSame( 'no-store', $r['headers']['Cache-Control'] );
 		$this->assertSame( 'nosniff', $r['headers']['X-Content-Type-Options'] );
-		$this->assertStringContainsString( 'href="https://app.ziplogger.ai/verify?site=zbs_wp&amp;return=', $r['body'], 'The verify URL is HTML-escaped into the block page.' );
+		$this->assertStringContainsString( 'href="https://app.vanraso.com/verify?site=zbs_wp&amp;return=', $r['body'], 'The verify URL is HTML-escaped into the block page.' );
 
 		$this->protect( array( 'block_ai' => false ) );
 		$this->assertNull( $this->decide() );
@@ -770,7 +770,7 @@ class Test_Agents extends ZL_TestCase {
 	}
 
 	// ---------------------------------------------------------------------------------------------
-	// ZipLogger rules, fail modes and safety.
+	// Vanraso rules, fail modes and safety.
 
 	public function test_ziplogger_rules_win_over_the_local_rule_and_monitor_mode_caps_them() {
 		$this->protect();
@@ -793,7 +793,7 @@ class Test_Agents extends ZL_TestCase {
 		$this->install_policy( array( 'rules' => array( $rule ) ) );
 		$_SERVER['REQUEST_METHOD'] = 'GET';
 		$_SERVER['REQUEST_URI']    = '/private/report';
-		$this->assertSame( 403, $this->decide()['status'], 'A path rule from ZipLogger covers plain page views.' );
+		$this->assertSame( 403, $this->decide()['status'], 'A path rule from Vanraso covers plain page views.' );
 
 		$this->protect( array( 'mode' => 'monitor' ) );
 		$this->assertNull( $this->decide() );
@@ -940,7 +940,7 @@ class Test_Agents extends ZL_TestCase {
 		$r               = $client->refresh();
 		$this->assertTrue( $r['ok'] );
 		$req = $this->requests[0];
-		$this->assertSame( 'https://app.ziplogger.ai/bot/v1/policy', $req['url'] );
+		$this->assertSame( 'https://app.vanraso.com/bot/v1/policy', $req['url'] );
 		$this->assertSame( self::BP_KEY, $req['args']['headers']['X-Api-Key'] );
 		$this->assertSame( Agents::instance_id(), $req['args']['headers']['X-ZipLogger-Instance'] );
 		$this->assertArrayNotHasKey( 'If-None-Match', $req['args']['headers'] );
@@ -996,7 +996,7 @@ class Test_Agents extends ZL_TestCase {
 		$client->report();
 		$this->assertCount( 1, $this->requests );
 		$sent = json_decode( $this->requests[0]['args']['body'], true );
-		$this->assertSame( 'https://app.ziplogger.ai/bot/v1/report', $this->requests[0]['url'] );
+		$this->assertSame( 'https://app.vanraso.com/bot/v1/report', $this->requests[0]['url'] );
 		$this->assertSame( self::BP_KEY, $this->requests[0]['args']['headers']['X-Api-Key'] );
 		$this->assertSame( 'wordpress', $sent['kind'] );
 		$this->assertSame( ZIPLOGGER_VERSION, $sent['version'] );
@@ -1069,8 +1069,8 @@ class Test_Agents extends ZL_TestCase {
 		$this->responses = array( self::response( 200, self::policy() ), self::response( 404, '' ), self::response( 202, '' ) );
 		Agents::run_tick();
 		$urls = array_column( $this->requests, 'url' );
-		$this->assertContains( 'https://app.ziplogger.ai/bot/v1/policy', $urls );
-		$this->assertContains( 'https://app.ziplogger.ai/bot/v1/report', $urls );
+		$this->assertContains( 'https://app.vanraso.com/bot/v1/policy', $urls );
+		$this->assertContains( 'https://app.vanraso.com/bot/v1/report', $urls );
 		$this->requests = array();
 		Agents::run_tick();
 		$this->assertSame( array(), $this->requests, 'Nothing is due a second later.' );

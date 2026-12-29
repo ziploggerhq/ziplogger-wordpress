@@ -10,7 +10,7 @@ namespace ZipLogger\WordPress;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * ZipLogger itself has no consent or Do-Not-Track handling, so this plugin owns it.
+ * Vanraso itself has no consent or Do-Not-Track handling, so this plugin owns it.
  *
  * Categories (each with its own policy):
  *

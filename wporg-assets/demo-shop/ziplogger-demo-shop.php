@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: ZipLogger demo shop helpers
+ * Plugin Name: Vanraso demo shop helpers
  * Description: For the ziplogger.dev demo shop only. Completes "Demo payment" orders so WooCommerce's one-day "anonymize completed orders" rule cleans them up, and trims checkout to country, name and email.
  * Version: 1.0.0
  *

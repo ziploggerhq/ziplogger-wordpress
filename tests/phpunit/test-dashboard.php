@@ -1,7 +1,7 @@
 <?php
 /**
  * The dashboard: the read client (a separate least-privilege key, used on the server only), the panels built
- * from ZipLogger's read interface, the admin-ajax endpoint behind them, and what is (never) rendered.
+ * from Vanraso's read interface, the admin-ajax endpoint behind them, and what is (never) rendered.
  */
 
 use ZipLogger\WordPress\Admin\Settings_Page;
@@ -49,7 +49,7 @@ class Test_Dashboard extends ZL_TestCase {
 	}
 
 	/**
-	 * The requests made to ZipLogger's read interface.
+	 * The requests made to Vanraso's read interface.
 	 */
 	private function reads() {
 		return array_values( array_filter( $this->requests, static function ( $r ) {
@@ -92,7 +92,7 @@ class Test_Dashboard extends ZL_TestCase {
 		$this->assertSame( 'acme', $r['data']['workspace'] );
 
 		$req = $this->reads()[0];
-		$this->assertSame( 'https://app.ziplogger.ai/grafana/health', $req['url'] );
+		$this->assertSame( 'https://app.vanraso.com/grafana/health', $req['url'] );
 		$this->assertSame( self::READ_KEY, $req['args']['headers']['X-Api-Key'] );
 		$this->assertStringNotContainsString( self::KEY, wp_json_encode( $req['args'] ), 'Never the server key.' );
 		$this->assertStringNotContainsString( self::BROWSER_KEY, wp_json_encode( $req['args'] ), 'Never the browser key.' );
@@ -403,7 +403,7 @@ class Test_Dashboard extends ZL_TestCase {
 		);
 		$r = Panels::render( 'traces' );
 		$this->assertTrue( $r['ok'] );
-		$this->assertStringContainsString( 'href="https://app.ziplogger.ai/traces/' . $good . '"', $r['html'] );
+		$this->assertStringContainsString( 'href="https://app.vanraso.com/traces/' . $good . '"', $r['html'] );
 		$this->assertStringContainsString( 'rel="noopener noreferrer"', $r['html'] );
 		$this->assertStringContainsString( '&lt;b&gt;bold&lt;/b&gt;', $r['html'] );
 		$this->assertStringNotContainsString( 'evil', $r['html'] );
@@ -474,7 +474,7 @@ class Test_Dashboard extends ZL_TestCase {
 		}
 		list( , $died ) = $this->ajax( array( 'panel' => 'errors' ), 'administrator', 'POST', false );
 		$this->assertInstanceOf( WPDieException::class, $died, 'No nonce, no answer.' );
-		$this->assertCount( 0, $this->reads(), 'Nothing was requested from ZipLogger for any of them.' );
+		$this->assertCount( 0, $this->reads(), 'Nothing was requested from Vanraso for any of them.' );
 
 		list( $json ) = $this->ajax( array( 'panel' => 'errors' ) );
 		$this->assertTrue( $json['success'] );
@@ -551,12 +551,12 @@ class Test_Dashboard extends ZL_TestCase {
 	public function test_analytics_replay_and_woocommerce_show_links_and_local_facts_not_invented_numbers() {
 		$this->configure();
 		$analytics = $this->render_tab( 'analytics' );
-		$this->assertStringContainsString( 'https://app.ziplogger.ai/events', $analytics );
+		$this->assertStringContainsString( 'https://app.vanraso.com/events', $analytics );
 		$this->assertStringContainsString( 'no product-analytics query', $analytics );
 		$replay = $this->render_tab( 'replay' );
-		$this->assertStringContainsString( 'https://app.ziplogger.ai/replays', $replay );
+		$this->assertStringContainsString( 'https://app.vanraso.com/replays', $replay );
 		$woo = $this->render_tab( 'woocommerce' );
-		$this->assertStringContainsString( 'https://app.ziplogger.ai/events/name/order_created', $woo );
+		$this->assertStringContainsString( 'https://app.vanraso.com/events/name/order_created', $woo );
 		$this->assertStringContainsString( 'No order event has been queued yet.', $woo );
 		$this->assertStringContainsString( 'Orders created', $woo );
 	}

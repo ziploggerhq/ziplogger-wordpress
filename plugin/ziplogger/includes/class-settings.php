@@ -58,7 +58,7 @@ final class Settings {
 	);
 
 	/**
-	 * What ZipLogger's secret API keys look like. Only checked when a Bot Protection key is entered: a key that
+	 * What Vanraso's secret API keys look like. Only checked when a Bot Protection key is entered: a key that
 	 * is already in use is never dropped over its format.
 	 */
 	const BOTPROTECT_PATTERN = '/^zk_[A-Za-z0-9_\-]{16,253}$/D';
@@ -379,19 +379,19 @@ final class Settings {
 		$key = trim( (string) $key );
 		if ( self::is_site_key( $key ) ) {
 			return 'botprotect' === $kind
-				? __( 'That is the public site key (zbs_...). It only identifies your site and cannot be used for Bot Protection. You need a secret API key that starts with "zk_": in ZipLogger open Settings, API keys, tick "Bot Protection middleware" and create a key. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' )
-				: __( 'That is the public Bot Protection site key (zbs_...), not an API key. Create an API key in ZipLogger (Settings, API keys); it starts with "zk_". The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
+				? __( 'That is the public site key (zbs_...). It only identifies your site and cannot be used for Bot Protection. You need a secret API key that starts with "zk_": in Vanraso open Settings, API keys, tick "Bot Protection middleware" and create a key. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' )
+				: __( 'That is the public Bot Protection site key (zbs_...), not an API key. Create an API key in Vanraso (Settings, API keys); it starts with "zk_". The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		if ( 'botprotect' === $kind && 1 !== preg_match( self::BOTPROTECT_PATTERN, $key ) ) {
-			return __( 'That is not a Bot Protection key. The key starts with "zk_" and is shown once when you create it: in ZipLogger open Settings, API keys, tick "Bot Protection middleware" and create a key. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
+			return __( 'That is not a Bot Protection key. The key starts with "zk_" and is shown once when you create it: in Vanraso open Settings, API keys, tick "Bot Protection middleware" and create a key. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		if ( ! self::is_valid_key( $key ) ) {
-			return __( 'That does not look like a ZipLogger API key. Keys contain only letters, numbers and _ - . ~ + / = (8 to 256 characters). The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
+			return __( 'That does not look like a Vanraso API key. Keys contain only letters, numbers and _ - . ~ + / = (8 to 256 characters). The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		foreach ( array_keys( self::KEY_KINDS ) as $other ) {
 			if ( $other !== $kind && self::raw_key( $other ) === $key ) {
 				/* translators: %s: the other credential's name (server, browser or read). */
-				return sprintf( __( 'That key is already used as the %s key. Create a separate key in ZipLogger so each one can be revoked on its own. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' ), self::key_label( $other ) );
+				return sprintf( __( 'That key is already used as the %s key. Create a separate key in Vanraso so each one can be revoked on its own. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' ), self::key_label( $other ) );
 			}
 		}
 		return '';
@@ -622,7 +622,7 @@ final class Settings {
 
 	/**
 	 * Host name of the configured endpoint, without validating it or touching DNS. For cheap
-	 * comparisons (for example "is this request to ZipLogger itself?").
+	 * comparisons (for example "is this request to Vanraso itself?").
 	 *
 	 * @return string
 	 */

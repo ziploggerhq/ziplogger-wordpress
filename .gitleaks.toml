@@ -4,7 +4,7 @@
 # automated tests use as API keys. The redaction tests' sample "secrets" (provider-shaped tokens) are assembled at
 # run time, so no provider-shaped token appears in a source file. Values are allowed by pattern, not by folder, so a
 # real key committed anywhere would still be found.
-title = "ZipLogger plugin"
+title = "Vanraso plugin"
 
 [extend]
 useDefault = true

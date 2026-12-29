@@ -70,7 +70,7 @@ wp(['plugin', 'delete', 'demo-shop'], { allowFail: true });
 wp(['plugin', 'activate', 'northwind-store']);
 wp(['plugin', 'delete', 'hello', 'akismet'], { allowFail: true });
 
-step('ZipLogger: keys and modules, as a site owner would set them');
+step('Vanraso: keys and modules, as a site owner would set them');
 await mock.clear();
 setKeys();
 setSettings(settings('http://mock:5081'));
@@ -183,7 +183,7 @@ const shots = browserRun('shots', {
 });
 console.log(JSON.stringify(shots.shots));
 
-step('Connection tab, with the default ZipLogger endpoint (as a real site has it)');
+step('Connection tab, with the default Vanraso endpoint (as a real site has it)');
 // No tracing for this shot: the admin's own page loads would otherwise queue spans for an endpoint the demo keys
 // cannot reach. Nothing else on this screen depends on it.
 setSettings({ ...settings(''), tracing: { ...settings('').tracing, enabled: false } });

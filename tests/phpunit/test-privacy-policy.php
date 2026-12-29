@@ -25,8 +25,8 @@ class Test_Privacy_Policy extends ZL_TestCase {
 	public function test_a_site_with_nothing_switched_on_describes_nothing_it_does_not_do() {
 		$this->configure( array( 'enabled' => false ) );
 		$text = Privacy_Policy::content();
-		$this->assertStringContainsString( 'ZipLogger', $text );
-		$this->assertStringContainsString( 'https://ziplogger.ai/privacy', $text );
+		$this->assertStringContainsString( 'Vanraso', $text );
+		$this->assertStringContainsString( 'https://vanraso.com/privacy', $text );
 		foreach ( array( 'zl_anon', 'ziplogger_consent', 'recording of the page', 'ziplogger_v', 'trace identifier', 'Server errors', '__zl_bv' ) as $absent ) {
 			$this->assertStringNotContainsString( $absent, $text, $absent );
 		}
@@ -73,7 +73,7 @@ class Test_Privacy_Policy extends ZL_TestCase {
 	public function test_the_endpoint_host_is_named_and_the_text_is_well_formed_html() {
 		$this->configure( array( 'enabled' => true ) );
 		$text = Privacy_Policy::content();
-		$this->assertStringContainsString( 'app.ziplogger.ai', $text );
+		$this->assertStringContainsString( 'app.vanraso.com', $text );
 		$this->assertSame( substr_count( $text, '<p>' ), substr_count( $text, '</p>' ) );
 		$this->assertSame( $text, str_replace( '&#39;', '&#039;', wp_kses_post( $text ) ), 'Nothing in it needs stripping (WordPress 7.2 writes an apostrophe as &#39;).' );
 	}

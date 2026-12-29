@@ -1,15 +1,15 @@
 /*
- * ZipLogger settings screen, in the light theme of the ZipLogger application.
+ * Vanraso settings screen, in the light theme of the Vanraso application.
  *
  * Every rule is scoped to .ziplogger-wrap, so nothing outside this screen changes. Logical properties
  * throughout so the layout mirrors correctly in RTL. The font stays the WordPress admin font.
  */
 
 .ziplogger-wrap {
-	--zl-accent: #c2481f;
-	--zl-accent-hover: #a63c17;
-	--zl-accent-text: #b8431a;
-	--zl-accent-soft: rgba(194, 72, 31, 0.1);
+	--zl-accent: #5b1fe0;
+	--zl-accent-hover: #4a17bd;
+	--zl-accent-text: #5b1fe0;
+	--zl-accent-soft: rgba(91, 31, 224, 0.1);
 	--zl-link: #1a5ea6;
 	--zl-link-hover: #144a84;
 	--zl-surface: #fff;
@@ -36,12 +36,12 @@
 	--zl-shadow: 0 1px 2px rgba(22, 24, 29, 0.05);
 
 	/* WordPress 7 draws its buttons, focus rings and checkboxes from these; older versions use the rules below. */
-	--wp-admin-theme-color: #c2481f;
-	--wp-admin-theme-color--rgb: 194, 72, 31;
-	--wp-admin-theme-color-darker-10: #a63c17;
-	--wp-admin-theme-color-darker-10--rgb: 166, 60, 23;
-	--wp-admin-theme-color-darker-20: #8f3313;
-	--wp-admin-theme-color-darker-20--rgb: 143, 51, 19;
+	--wp-admin-theme-color: #5b1fe0;
+	--wp-admin-theme-color--rgb: 91, 31, 224;
+	--wp-admin-theme-color-darker-10: #4a17bd;
+	--wp-admin-theme-color-darker-10--rgb: 74, 23, 189;
+	--wp-admin-theme-color-darker-20: #3a1196;
+	--wp-admin-theme-color-darker-20--rgb: 58, 17, 150;
 }
 
 /* Header band. */
@@ -64,8 +64,8 @@
 
 .ziplogger-wrap .ziplogger-logo {
 	flex: none;
-	inline-size: 22px;
-	block-size: 32px;
+	inline-size: 40px;
+	block-size: 28px;
 }
 
 .ziplogger-wrap .ziplogger-version {

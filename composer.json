@@ -1,6 +1,6 @@
 {
 	"name": "ziploggerhq/wordpress-plugin-dev",
-	"description": "Development tooling for the ZipLogger plugin. Not shipped: the plugin itself has no Composer dependencies.",
+	"description": "Development tooling for the Vanraso plugin. Not shipped: the plugin itself has no Composer dependencies.",
 	"type": "project",
 	"license": "GPL-2.0-or-later",
 	"require": {

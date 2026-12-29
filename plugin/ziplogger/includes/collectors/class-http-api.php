@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * slow requests. Only the destination HOST, the method, the status and the duration are kept: paths
  * and query strings routinely carry tokens (webhook URLs, bot tokens), so they are not read.
  *
- * ZipLogger's own transport requests are excluded so that delivering events can never create events.
+ * Vanraso's own transport requests are excluded so that delivering events can never create events.
  * Non-blocking requests (WP-Cron's loopback) are ignored: they have no observable outcome.
  */
 final class Http_Api {
@@ -81,7 +81,7 @@ final class Http_Api {
 		if ( 'response' !== $context || ! is_array( $args ) || ! is_string( $url ) ) {
 			return;
 		}
-		// Never observe ZipLogger's own traffic, however it is identified.
+		// Never observe Vanraso's own traffic, however it is identified.
 		if ( Transport::in_flight() || ! empty( $args['ziplogger_transport'] ) ) {
 			return;
 		}
@@ -95,7 +95,7 @@ final class Http_Api {
 		}
 		$host = strtolower( $host );
 		if ( Settings::endpoint_host() === $host ) {
-			return; // Traffic to the configured ZipLogger host is ZipLogger's own.
+			return; // Traffic to the configured Vanraso host is Vanraso's own.
 		}
 
 		$settings = Settings::get();

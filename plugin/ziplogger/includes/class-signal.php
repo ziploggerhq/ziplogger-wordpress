@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Three signals travel through the local queue. (Browser signals go straight from the visitor's
- * browser to ZipLogger with the browser key; they never touch the queue.)
+ * browser to Vanraso with the browser key; they never touch the queue.)
  *
  * The signals:
  *  logs    POST /ingest/v1/logs     JSON array; full Idempotency-Key state machine on the backend.

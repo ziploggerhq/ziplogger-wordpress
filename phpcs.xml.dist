@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="ZipLogger">
+<ruleset name="Vanraso">
 	<description>WordPress coding standards, security sniffs and PHP compatibility for the plugin source.</description>
 
 	<file>plugin/ziplogger</file>
@@ -24,7 +24,7 @@
 		<properties>
 			<property name="prefixes" type="array">
 				<element value="ziplogger"/>
-				<element value="ZipLogger"/>
+				<element value="Vanraso"/>
 			</property>
 		</properties>
 	</rule>

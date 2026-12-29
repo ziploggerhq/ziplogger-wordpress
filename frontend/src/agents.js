@@ -1,6 +1,6 @@
 // Agent Detection: the SDK's actor detector, started only when the site switched it on and the visitor's
 // consent allows browser monitoring. It measures timing statistics of pointer, scroll and key events (never
-// positions, typed text or form values) and asks ZipLogger whether a person or an automated agent is at the
+// positions, typed text or form values) and asks Vanraso whether a person or an automated agent is at the
 // keyboard. A verified person gets a short-lived token in a first-party cookie, which the plugin's server
 // side checks on protected forms and APIs.
 //
@@ -140,7 +140,7 @@ export function createAgentDetection(opts) {
   // A top-level GET lets WordPress serve the configured HTML with its own CSP. It uses the checked URL, so it
   // cannot resubmit a form or replay a query action, plus a unique parameter, so a page cache that ignores the
   // bot cookie does not answer it. If the normal page comes back all the same, reloading again would never end:
-  // ZipLogger's own popup opens on the page instead (its look and texts come from Bot Protection).
+  // Vanraso's own popup opens on the page instead (its look and texts come from Bot Protection).
   function showBlock(url) {
     const page = url.href;
     let tried = new URL(win.location.href).searchParams.has(BLOCK_PARAM);

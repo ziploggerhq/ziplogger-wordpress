@@ -1,6 +1,6 @@
 <?php
 /**
- * The record built for ZipLogger matches the ingestion contract.
+ * The record built for Vanraso matches the ingestion contract.
  */
 
 use ZipLogger\WordPress\Event_Factory;

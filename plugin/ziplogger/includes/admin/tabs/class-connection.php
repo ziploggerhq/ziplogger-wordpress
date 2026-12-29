@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  *   server   sends logs, events and traces from PHP. Private.
  *   browser  ingestion-only, delivered to every visitor's browser. Public by design, so it must be a
  *            key that can do nothing but send telemetry, and it must not be the server key.
- *   read     lets this screen read recent errors back from ZipLogger, on the server only.
+ *   read     lets this screen read recent errors back from Vanraso, on the server only.
  *
  * No key is ever printed: the screen shows where it comes from and a masked ending.
  */
@@ -42,7 +42,7 @@ final class Connection {
 		Fields::form_header( 'connection', 'connection' );
 
 		echo '<h2>' . esc_html__( 'API keys', 'ziplogger-error-monitoring-session-replay' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Create keys in ZipLogger under Settings, API keys. Use a separate key for each purpose so each can be revoked on its own. Keys are stored in the database and never shown again; to keep one out of the database entirely, define it in wp-config.php (constant names are shown below) or set it as an environment variable.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
+		echo '<p>' . esc_html__( 'Create keys in Vanraso under Settings, API keys. Use a separate key for each purpose so each can be revoked on its own. Keys are stored in the database and never shown again; to keep one out of the database entirely, define it in wp-config.php (constant names are shown below) or set it as an environment variable.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
 		echo '<table class="form-table" role="presentation"><tbody>';
 
 		self::key_row(
@@ -60,7 +60,7 @@ final class Connection {
 		self::key_row(
 			'read',
 			__( 'Read key (optional)', 'ziplogger-error-monitoring-session-replay' ),
-			__( 'A key with the read scope, used only on the server to show recent errors and trends in this dashboard. It is never sent to a browser. Without it the dashboard shows local delivery health and links into ZipLogger.', 'ziplogger-error-monitoring-session-replay' ),
+			__( 'A key with the read scope, used only on the server to show recent errors and trends in this dashboard. It is never sent to a browser. Without it the dashboard shows local delivery health and links into Vanraso.', 'ziplogger-error-monitoring-session-replay' ),
 			'ZIPLOGGER_READ_KEY'
 		);
 		echo '</tbody></table>';
@@ -70,7 +70,7 @@ final class Connection {
 
 		echo '<tr><th scope="row"><label for="ziplogger-source">' . esc_html__( 'Site label', 'ziplogger-error-monitoring-session-replay' ) . '</label></th><td>';
 		printf( '<input type="text" id="ziplogger-source" name="source" value="%s" class="regular-text" maxlength="64" aria-describedby="ziplogger-source-help" />', esc_attr( $s['source'] ) );
-		echo '<p class="description" id="ziplogger-source-help">' . esc_html__( 'Shown as the "source" of every event. Use a different label per site to tell sites apart in ZipLogger. Letters, numbers, dots, dashes and underscores.', 'ziplogger-error-monitoring-session-replay' ) . '</p></td></tr>';
+		echo '<p class="description" id="ziplogger-source-help">' . esc_html__( 'Shown as the "source" of every event. Use a different label per site to tell sites apart in Vanraso. Letters, numbers, dots, dashes and underscores.', 'ziplogger-error-monitoring-session-replay' ) . '</p></td></tr>';
 
 		$env_options = array_merge( array( '' ), Settings::ENVIRONMENTS );
 		if ( '' !== $s['environment'] && ! in_array( $s['environment'], $env_options, true ) ) {
@@ -98,7 +98,7 @@ final class Connection {
 			echo '<details class="ziplogger-advanced"><summary>' . esc_html__( 'Advanced: use a different endpoint', 'ziplogger-error-monitoring-session-replay' ) . '</summary>';
 			echo '<p><label for="ziplogger-endpoint" class="screen-reader-text">' . esc_html__( 'Endpoint override', 'ziplogger-error-monitoring-session-replay' ) . '</label>';
 			printf( '<input type="url" id="ziplogger-endpoint" name="endpoint" value="%1$s" class="regular-text code" placeholder="%2$s" aria-describedby="ziplogger-endpoint-help" /></p>', esc_attr( $s['endpoint'] ), esc_attr( Endpoint::DEFAULT_BASE ) );
-			echo '<p class="description" id="ziplogger-endpoint-help">' . esc_html__( 'Only needed for a self-hosted ZipLogger. It must be an https:// address on a public host name. Your API keys are sent to this address, so only enter one you trust. Leave empty for the default. The browser key is also delivered to visitors together with this address.', 'ziplogger-error-monitoring-session-replay' ) . '</p></details>';
+			echo '<p class="description" id="ziplogger-endpoint-help">' . esc_html__( 'Only needed for a self-hosted Vanraso. It must be an https:// address on a public host name. Your API keys are sent to this address, so only enter one you trust. Leave empty for the default. The browser key is also delivered to visitors together with this address.', 'ziplogger-error-monitoring-session-replay' ) . '</p></details>';
 		}
 		echo '</td></tr>';
 

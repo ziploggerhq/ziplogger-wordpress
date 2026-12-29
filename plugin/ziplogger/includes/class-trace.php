@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Frames look like "#0 wp-content/plugins/x/x.php:12 Class->method()". The "file:line" shape is
- * what ZipLogger's stack-trace parser recognises for regression attribution, and no frame ever
+ * what Vanraso's stack-trace parser recognises for regression attribution, and no frame ever
  * carries function arguments (they routinely contain passwords, tokens and personal data): the
  * "args" key of PHP traces is never read.
  */

@@ -1,10 +1,10 @@
-// Live check: the built plugin, in the real-WordPress test stack, against a REAL ZipLogger service.
+// Live check: the built plugin, in the real-WordPress test stack, against a REAL Vanraso service.
 //
 //   docker compose -f docker-compose.e2e.yml up -d          # then `wp core install` if the site is new
 //   node tests/live/live-check.mjs <path to an env file>
 //
 // The env file is outside the repository and holds (KEY=value per line):
-//   ZL_ENDPOINT=https://app.ziplogger.ai
+//   ZL_ENDPOINT=https://app.vanraso.com
 //   ZL_SERVER_KEY=...    server key (ingestion)          or, with a single key:  ZL_KEY=...
 //   ZL_BROWSER_KEY=...   browser key (ingestion only)    (single-key mode: ZL_KEY plays this role in phase B)
 //   ZL_READ_KEY=...      optional; enables the read checks
@@ -28,7 +28,7 @@ import { wp, wpEval, setSettings, get, sleep, runBrowser, installZip } from '../
 const file = process.argv[2];
 if (!file) { console.error('usage: node tests/live/live-check.mjs <env file>'); process.exit(2); }
 const env = Object.fromEntries(fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split(/=(.*)/s).slice(0, 2)));
-const ENDPOINT = (env.ZL_ENDPOINT || 'https://app.ziplogger.ai').replace(/\/$/, '');
+const ENDPOINT = (env.ZL_ENDPOINT || 'https://app.vanraso.com').replace(/\/$/, '');
 const SERVER = env.ZL_SERVER_KEY || env.ZL_KEY;
 const BROWSER = env.ZL_BROWSER_KEY || env.ZL_KEY;
 const READ = env.ZL_READ_KEY || '';

@@ -1,6 +1,6 @@
 # Testing
 
-Four layers, each in containers, plus an optional live check. The four layers do not talk to the real ZipLogger service: the receiver in the end-to-end suites is a local stand-in (`tests/e2e/mock-ziplogger.mjs`, `mock-read-model.mjs`) written from the service's own source code. **What that means, and what it does not prove, is spelled out in [LIMITATIONS.md](LIMITATIONS.md).**
+Four layers, each in containers, plus an optional live check. The four layers do not talk to the real Vanraso service: the receiver in the end-to-end suites is a local stand-in (`tests/e2e/mock-ziplogger.mjs`, `mock-read-model.mjs`) written from the service's own source code. **What that means, and what it does not prove, is spelled out in [LIMITATIONS.md](LIMITATIONS.md).**
 
 | Layer | What it runs | Where | Command |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Suites: redaction, settings and schema, endpoint (SSRF) validation, queue and le
 
 ## JavaScript
 
-`npm test` runs unit tests for every module (utilities and sanitizing, consent, identity and storage, errors, network wrappers, tracing, analytics, replay eligibility and discard, commerce, performance, boot and duplicate-init) and tests of the **built files** (size budgets, no secret, no `eval`, no regex look-behind, manifest hashes, the bundle boots and reports an error, a second copy does nothing). `client.test.mjs` pins the behaviour of the bundled ZipLogger SDK that the plugin depends on.
+`npm test` runs unit tests for every module (utilities and sanitizing, consent, identity and storage, errors, network wrappers, tracing, analytics, replay eligibility and discard, commerce, performance, boot and duplicate-init) and tests of the **built files** (size budgets, no secret, no `eval`, no regex look-behind, manifest hashes, the bundle boots and reports an error, a second copy does nothing). `client.test.mjs` pins the behaviour of the bundled Vanraso SDK that the plugin depends on.
 
 ## End-to-end
 
@@ -59,7 +59,7 @@ Results and how to read them: [PERFORMANCE.md](PERFORMANCE.md).
 
 ## Live check
 
-With a key for a test workspace, `node tests/live/live-check.mjs <env file>` runs the built plugin against a real ZipLogger service and prints PASS or FAIL for 24 observations (delivery, the HTTP contract, a bad key, a real browser at another origin, and, with a read key, the dashboard). See `tests/live/README.md`. It was run once, on 2026-09-30, and passed; the read checks were skipped because that key had no read scope.
+With a key for a test workspace, `node tests/live/live-check.mjs <env file>` runs the built plugin against a real Vanraso service and prints PASS or FAIL for 24 observations (delivery, the HTTP contract, a bad key, a real browser at another origin, and, with a read key, the dashboard). See `tests/live/README.md`. It was run once, on 2026-09-30, and passed; the read checks were skipped because that key had no read scope.
 
 ## Secret scanning
 

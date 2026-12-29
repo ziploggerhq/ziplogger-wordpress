@@ -68,7 +68,7 @@ test('the stack is up and the ZIP is installed', async () => {
   await waitFor(async () => (await fetch(`${MOCK}/__stats`)).ok, { what: 'receiver' });
   await waitFor(async () => (await fetch(`${SITE}/`)).status < 500, { what: 'WordPress', timeout: 120000 });
   if (wp(['core', 'is-installed'], { allowFail: true }).status !== 0) {
-    wp(['core', 'install', '--url=http://wordpress', '--title=ZipLogger E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
+    wp(['core', 'install', '--url=http://wordpress', '--title=Vanraso E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
   }
   wp(['user', 'update', 'admin', '--user_pass=e2e-admin-pass-1']);
   await mock.control({ mode: 'ok' });
@@ -128,7 +128,7 @@ test('a key can be replaced, also with "remove" ticked', async () => {
   await assertProtected('with the new key');
 });
 
-test('a key revoked in ZipLogger is reported', async (t) => {
+test('a key revoked in Vanraso is reported', async (t) => {
   t.after(() => mock.control({ mode: 'ok' }));
   await mock.control({ mode: 'auth' });
   wpEval('( new \\ZipLogger\\WordPress\\Agents\\Policy_Client() )->refresh( 5 );');

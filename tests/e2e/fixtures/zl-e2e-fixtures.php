@@ -194,7 +194,7 @@ add_action(
 		class ZL_E2E_Gateway extends WC_Payment_Gateway {
 			public function __construct() {
 				$this->id           = 'zl_e2e';
-				$this->method_title = 'ZipLogger E2E gateway';
+				$this->method_title = 'Vanraso E2E gateway';
 				$this->title        = 'Test card';
 				$this->has_fields   = false;
 				$this->enabled      = 'yes';

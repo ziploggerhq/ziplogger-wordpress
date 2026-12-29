@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Administrators only, with a nonce, POST only, and only for the fixed list of panels. There is no
  * "nopriv" variant: a visitor cannot reach it. The response is finished HTML built on the server (escaped
- * there), so the browser needs neither the read key nor any ability to talk to ZipLogger.
+ * there), so the browser needs neither the read key nor any ability to talk to Vanraso.
  */
 final class Ajax {
 

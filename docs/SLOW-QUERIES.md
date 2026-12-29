@@ -1,9 +1,9 @@
 # Slow SQL queries
 
 Since 1.1.0 the plugin reports database queries slower than a threshold, and query shapes a single request
-repeats many times (often an N+1 problem), as database spans of the request trace. ZipLogger shows them under
+repeats many times (often an N+1 problem), as database spans of the request trace. Vanraso shows them under
 **APM → Queries**, grouped by shape, with the plugin or theme that ran them, the endpoint, timings and
-potential N+1 flags. The server side is documented in the ZipLogger repository, `docs/SQL-QUERIES.md`.
+potential N+1 flags. The server side is documented in the Vanraso repository, `docs/SQL-QUERIES.md`.
 
 ## What you get
 
@@ -12,7 +12,7 @@ potential N+1 flags. The server side is documented in the ZipLogger repository, 
 * **Repeated patterns**: every query shape a request runs at least 10 times, where those runs take at least 20 ms
   together, becomes one span with the number of
   executions (`ziplogger.db.calls`), the slowest one (`ziplogger.db.max_ms`) and their summed time. Cheaper
-  repeats are not reported at all, so an ordinary page that repeats fast lookups sends nothing. ZipLogger
+  repeats are not reported at all, so an ordinary page that repeats fast lookups sends nothing. Vanraso
   flags a *potential N+1* only when the repeats also cost real time (by default at least 100 ms, or a quarter of
   the request's database time), so a cheap cache lookup per item is never flagged.
 * **Attribution**: the first plugin, must-use plugin, theme or drop-in in the call stack of the query
@@ -33,7 +33,7 @@ so a slow order screen shows up. A request with nothing slow or repeated sends n
 
 ## Settings
 
-Settings → ZipLogger → Tracing → **Slow SQL queries** (tracing must be on).
+Settings → Vanraso → Tracing → **Slow SQL queries** (tracing must be on).
 
 | Setting | Default | Range |
 |---|---|---|
@@ -49,21 +49,21 @@ something new on its own.
 
 The section also shows, read only:
 
-* **SQL text in ZipLogger**: the mode the ZipLogger environment of your key reported (Off, Normalized, Full, or
+* **SQL text in Vanraso**: the mode the Vanraso environment of your key reported (Off, Normalized, Full, or
   not reported yet) and when.
 * **Query timing**: whether this site lets the plugin time queries (see *How it measures*).
-* **Change what is kept**: in ZipLogger, Settings → Data → *SQL text in traces*, workspace administrators only.
+* **Change what is kept**: in Vanraso, Settings → Data → *SQL text in traces*, workspace administrators only.
 
 ## Privacy: what SQL text leaves the site
 
-The ZipLogger environment decides what is kept of SQL text (Off, Normalized or Full), and enforces it when data
+The Vanraso environment decides what is kept of SQL text (Off, Normalized or Full), and enforces it when data
 arrives, for every sender. The plugin adds a second, local guard so that values do not leave the site unless that
 setting allows it:
 
-| Mode reported by ZipLogger | What the plugin sends | What ZipLogger keeps |
+| Mode reported by Vanraso | What the plugin sends | What Vanraso keeps |
 |---|---|---|
 | not reported yet (first delivery, new key or endpoint) | the shape, every value replaced with `?` on the site | depends on the mode |
-| Off | the shape only, so ZipLogger can group identical queries | a one-way fingerprint, the operation and the table name; no text |
+| Off | the shape only, so Vanraso can group identical queries | a one-way fingerprint, the operation and the table name; no text |
 | Normalized | the shape | the shape (normalized again on the server) |
 | Full | the statement as run, up to 8,000 bytes; longer ones as the shape, never cut | the statement, up to 8 KB |
 
@@ -74,7 +74,7 @@ setting allows it:
 * MySQL treats `"..."` as a string: it is replaced like `'...'`. Backtick names are kept.
 * Query parameters, bound values and the connection details are never sent. Nothing in this feature reads request
   bodies, cookies or headers.
-* Your ZipLogger scrub rules apply to everything that is kept.
+* Your Vanraso scrub rules apply to everything that is kept.
 
 ## How it measures
 
@@ -99,7 +99,7 @@ The plugin's own queries (its queue and settings) and everything while it is del
 ## Delivery and failure
 
 Spans go through the plugin's bounded queue and asynchronous worker, like every other signal, with idempotency
-keys, so a retry is never counted twice. If ZipLogger is slow or unreachable the spans wait in the queue
+keys, so a retry is never counted twice. If Vanraso is slow or unreachable the spans wait in the queue
 (5,000 items, 32 MiB, 48 hours by default; when it is full, new items are dropped and counted, and spans are capped
 at a share of it so they cannot crowd out errors). Delivery never happens in the page request: the observer catches
 every error, returns the filter's input unchanged, and only builds the spans at shutdown, where they are written
@@ -119,7 +119,7 @@ alternating requests, 60 rounds each. That includes the cost of `SAVEQUERIES` it
 
 About 25 microseconds per query, or roughly 8 ms on a 300-query page. Pages with fewer queries cost
 proportionally less; requests outside the observed sample (Slow query sampling below 100%) cost nothing. In the
-same run, with ZipLogger unreachable, a page with 1.7 s of slow queries took 1.76 s in total: delivery adds nothing
+same run, with Vanraso unreachable, a page with 1.7 s of slow queries took 1.76 s in total: delivery adds nothing
 to the page, and the spans waited in the queue.
 
 ## Limits
@@ -127,7 +127,7 @@ to the page, and the spans waited in the queue.
 * Queries that do not go through `$wpdb` (a plugin opening its own `mysqli` connection, an external object cache)
   are not seen.
 * The start of a query is WordPress's own timestamp; spans are placed at their real start inside the request span.
-* Percentiles in ZipLogger are over executions sent one by one; a repeated pattern contributes its count and total
+* Percentiles in Vanraso are over executions sent one by one; a repeated pattern contributes its count and total
   time, not per-execution durations.
-* The N+1 flag is per request (trace); ZipLogger counts a request's spans in the batch it receives, and the plugin
+* The N+1 flag is per request (trace); Vanraso counts a request's spans in the batch it receives, and the plugin
   sends a request in one batch.

@@ -8,7 +8,7 @@
 //   - the sampling decision is made once, at the root (this browser), from the trace id, and travels in
 //     the traceparent flags, so the server continues it (parent-aware sampling);
 //   - exported spans carry method, host, path without query string, status and duration - nothing else;
-//   - ZipLogger's own telemetry requests are never traced.
+//   - Vanraso's own telemetry requests are never traced.
 
 import { randomHex, fraction, safeUrl, safePath, hostOf, parseUrl, isSameOrigin, guard, truncate } from './util.js';
 

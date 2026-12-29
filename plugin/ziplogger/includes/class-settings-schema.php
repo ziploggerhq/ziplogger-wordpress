@@ -113,7 +113,7 @@ final class Settings_Schema {
 				'wp_consent_api' => true,
 			),
 			// Agent Detection (docs/AGENT-DETECTION.md). Everything off; Monitor before Enforce. The observation
-			// window is not here: scoring is centralised in ZipLogger (Bot Protection, Settings).
+			// window is not here: scoring is centralised in Vanraso (Bot Protection, Settings).
 			'agents'                => array(
 				'enabled'          => false,
 				'protect'          => false,

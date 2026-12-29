@@ -1,6 +1,6 @@
 <?php
 /**
- * Verification tokens: ES256 JWS of type "zlbv", issued by ZipLogger, checked locally.
+ * Verification tokens: ES256 JWS of type "zlbv", issued by Vanraso, checked locally.
  *
  * @package ZipLogger
  */
@@ -10,9 +10,9 @@ namespace ZipLogger\WordPress\Agents;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A token proves that ZipLogger classified one browser (bound by a hash of its User-Agent) as a person or a
+ * A token proves that Vanraso classified one browser (bound by a hash of its User-Agent) as a person or a
  * bot. It is checked against the public P-256 keys in the site's protection policy with PHP's OpenSSL
- * extension; nothing on the request path asks ZipLogger. Without OpenSSL no token can be checked, and the
+ * extension; nothing on the request path asks Vanraso. Without OpenSSL no token can be checked, and the
  * guard treats verification as unavailable (the fail mode applies).
  *
  * Status names (shared with the Node and .NET implementations): missing, valid, malformed, bad_signature,

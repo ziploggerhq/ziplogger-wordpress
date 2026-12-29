@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings -> ZipLogger: the tabbed screen shell, request handlers and shared pieces.
+ * Settings -> Vanraso: the tabbed screen shell, request handlers and shared pieces.
  *
  * @package ZipLogger
  */
@@ -95,14 +95,14 @@ final class Settings_Page {
 	}
 
 	/**
-	 * Settings -> ZipLogger.
+	 * Settings -> Vanraso.
 	 *
 	 * @return void
 	 */
 	public function add_menu() {
 		add_options_page(
-			__( 'ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
-			__( 'ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+			__( 'Vanraso', 'ziplogger-error-monitoring-session-replay' ),
+			__( 'Vanraso', 'ziplogger-error-monitoring-session-replay' ),
 			self::CAPABILITY,
 			self::SLUG,
 			array( $this, 'render' )
@@ -157,7 +157,7 @@ final class Settings_Page {
 	 */
 	private function authorize( $action ) {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to manage ZipLogger.', 'ziplogger-error-monitoring-session-replay' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to manage Vanraso.', 'ziplogger-error-monitoring-session-replay' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( $action );
 	}
@@ -306,7 +306,7 @@ final class Settings_Page {
 
 	/**
 	 * Apply the Bot Protection key fields of a submission. A new key replaces the saved one only when it has the
-	 * right format and ZipLogger accepts it, so a wrong key never costs a site its working protection.
+	 * right format and Vanraso accepts it, so a wrong key never costs a site its working protection.
 	 *
 	 * @param array $post Unslashed request.
 	 * @return array{errors:string[],notices:array[]}
@@ -341,12 +341,12 @@ final class Settings_Page {
 		$client = new Policy_Client();
 		$probe  = Policy_Client::probe( $key );
 		if ( 'refused' === $probe['result'] ) {
-			$out['errors'][] = __( 'ZipLogger refused that key, so it was not saved. Use a key created with "Bot Protection middleware" ticked (ZipLogger, Settings, API keys) that was not revoked. The server, browser and read keys do not work here. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
+			$out['errors'][] = __( 'Vanraso refused that key, so it was not saved. Use a key created with "Bot Protection middleware" ticked (Vanraso, Settings, API keys) that was not revoked. The server, browser and read keys do not work here. The saved key was not changed.', 'ziplogger-error-monitoring-session-replay' );
 			return $out;
 		}
 		if ( 'unknown' === $probe['result'] && '' !== Agents::key() && ! $client->key_refused() && null !== Policy_Client::policy() ) {
 			/* translators: %s: what went wrong. */
-			$out['errors'][] = sprintf( __( 'The new key could not be checked with ZipLogger (%s), so the saved key was kept. Try again in a few minutes.', 'ziplogger-error-monitoring-session-replay' ), $probe['message'] );
+			$out['errors'][] = sprintf( __( 'The new key could not be checked with Vanraso (%s), so the saved key was kept. Try again in a few minutes.', 'ziplogger-error-monitoring-session-replay' ), $probe['message'] );
 			return $out;
 		}
 		$error = Settings::save_key( 'botprotect', $key );
@@ -356,11 +356,11 @@ final class Settings_Page {
 		}
 		if ( 'accepted' === $probe['result'] ) {
 			$client->adopt( $probe['policy'], $probe['at'] );
-			$out['notices'][] = array( 'success', __( 'The Bot Protection key was saved, and ZipLogger accepted it.', 'ziplogger-error-monitoring-session-replay' ) );
+			$out['notices'][] = array( 'success', __( 'The Bot Protection key was saved, and Vanraso accepted it.', 'ziplogger-error-monitoring-session-replay' ) );
 		} else {
 			$client->forget(); // A new key may belong to another workspace.
 			/* translators: %s: what went wrong. */
-			$out['notices'][] = array( 'warning', sprintf( __( 'The Bot Protection key was saved, but ZipLogger could not confirm it yet (%s). Protection works once it does.', 'ziplogger-error-monitoring-session-replay' ), $probe['message'] ) );
+			$out['notices'][] = array( 'warning', sprintf( __( 'The Bot Protection key was saved, but Vanraso could not confirm it yet (%s). Protection works once it does.', 'ziplogger-error-monitoring-session-replay' ), $probe['message'] ) );
 		}
 		return $out;
 	}
@@ -392,7 +392,7 @@ final class Settings_Page {
 			}
 			$notice = array( 'success', sprintf( $text, $version ) );
 		} elseif ( 401 === $result['status'] || 403 === $result['status'] ) {
-			$notice = array( 'error', __( 'ZipLogger refused the Bot Protection key. Check that it is a key with the botprotect scope and that it was not revoked.', 'ziplogger-error-monitoring-session-replay' ) );
+			$notice = array( 'error', __( 'Vanraso refused the Bot Protection key. Check that it is a key with the botprotect scope and that it was not revoked.', 'ziplogger-error-monitoring-session-replay' ) );
 		} else {
 			/* translators: %s: what went wrong. */
 			$notice = array( 'error', sprintf( __( 'The policy could not be fetched: %s', 'ziplogger-error-monitoring-session-replay' ), $result['message'] ) );
@@ -470,7 +470,7 @@ final class Settings_Page {
 					/* translators: %s: server, browser or read. */
 					$notices[] = array( 'success', sprintf( __( 'The %s key was saved.', 'ziplogger-error-monitoring-session-replay' ), Settings::key_label( $kind ) ) );
 					if ( 0 !== strpos( trim( $new_keys[ $kind ] ), 'zk_' ) ) {
-						$notices[] = array( 'warning', __( 'ZipLogger keys normally start with "zk_". If sending fails, check that you copied the right key.', 'ziplogger-error-monitoring-session-replay' ) );
+						$notices[] = array( 'warning', __( 'Vanraso keys normally start with "zk_". If sending fails, check that you copied the right key.', 'ziplogger-error-monitoring-session-replay' ) );
 					}
 				}
 			}
@@ -551,7 +551,7 @@ final class Settings_Page {
 	}
 
 	/**
-	 * Send a test event and report exactly what ZipLogger answered.
+	 * Send a test event and report exactly what Vanraso answered.
 	 *
 	 * @return void
 	 */
@@ -569,8 +569,8 @@ final class Settings_Page {
 				sprintf(
 					/* translators: 1: HTTP status code, 2: number of events accepted. */
 					_n(
-						'ZipLogger accepted the test event (HTTP %1$d, %2$d event). "Accepted" means it was received and queued for indexing; it can take a short while to appear in Search.',
-						'ZipLogger accepted the test event (HTTP %1$d, %2$d events). "Accepted" means it was received and queued for indexing; it can take a short while to appear in Search.',
+						'Vanraso accepted the test event (HTTP %1$d, %2$d event). "Accepted" means it was received and queued for indexing; it can take a short while to appear in Search.',
+						'Vanraso accepted the test event (HTTP %1$d, %2$d events). "Accepted" means it was received and queued for indexing; it can take a short while to appear in Search.',
 						(int) $result['accepted'],
 						'ziplogger-error-monitoring-session-replay'
 					),
@@ -585,7 +585,7 @@ final class Settings_Page {
 	}
 
 	/**
-	 * Check that the read key works (asks ZipLogger who it belongs to). Server side; the key is never shown.
+	 * Check that the read key works (asks Vanraso who it belongs to). Server side; the key is never shown.
 	 *
 	 * @return void
 	 */
@@ -744,9 +744,9 @@ final class Settings_Page {
 
 		echo '<div class="wrap ziplogger-wrap">';
 		printf(
-			'<h1 class="ziplogger-title"><img class="ziplogger-logo" src="%1$s" width="22" height="32" alt="" />%2$s <span class="ziplogger-version">%3$s</span></h1>',
+			'<h1 class="ziplogger-title"><img class="ziplogger-logo" src="%1$s" width="40" height="28" alt="" />%2$s <span class="ziplogger-version">%3$s</span></h1>',
 			esc_url( ZIPLOGGER_URL . 'assets/images/logo.png' ),
-			esc_html__( 'ZipLogger', 'ziplogger-error-monitoring-session-replay' ),
+			esc_html__( 'Vanraso', 'ziplogger-error-monitoring-session-replay' ),
 			esc_html( ZIPLOGGER_VERSION )
 		);
 		// WordPress moves notices to this marker, so they land under the header band and not inside it.
@@ -754,7 +754,7 @@ final class Settings_Page {
 		$this->render_notices();
 		Tabs\Agent_Detection::protection_notice( $tab );
 
-		echo '<nav class="nav-tab-wrapper ziplogger-tabs" aria-label="' . esc_attr__( 'ZipLogger sections', 'ziplogger-error-monitoring-session-replay' ) . '">';
+		echo '<nav class="nav-tab-wrapper ziplogger-tabs" aria-label="' . esc_attr__( 'Vanraso sections', 'ziplogger-error-monitoring-session-replay' ) . '">';
 		foreach ( $tabs as $slug => $label ) {
 			printf(
 				'<a href="%1$s" class="nav-tab%2$s"%3$s>%4$s</a>',

@@ -214,7 +214,7 @@ export function boot(win, doc, override) {
     commerce = createCommerce({ win: win, doc: doc, cfg: cfg, analytics: analytics, consent: consent, identity: identity.current });
   }
 
-  // Browser RUM (ZipLogger's RUM page): the SDK's own collector, sent as analytics events, so it needs
+  // Browser RUM (Vanraso's RUM page): the SDK's own collector, sent as analytics events, so it needs
   // analytics consent and follows the analytics sampling rate. Addresses are reduced to host + templated
   // path by the SDK; the route is the plugin's own safe path.
   let rum = null;
@@ -280,7 +280,7 @@ export function boot(win, doc, override) {
     version: VERSION,
     /** Record a custom analytics event. Only allowlisted, cleaned properties are sent. */
     track: function (name, properties) { return analytics ? analytics.track(name, properties) : false; },
-    /** Record a log line in ZipLogger from the browser. */
+    /** Record a log line in Vanraso from the browser. */
     log: function (severity, message, fields) {
       return log({ severity: typeof severity === 'string' ? severity : 'info', message: String(message), fields: Object.assign(cleanProperties(fields, 20), pageFields()) });
     },

@@ -22,7 +22,7 @@ class Test_Transport extends ZL_TestCase {
 		$this->assertTrue( $result->is_success() );
 		$this->assertCount( 1, $this->requests );
 		$req = $this->requests[0];
-		$this->assertSame( 'https://app.ziplogger.ai/ingest/v1/logs', $req['url'] );
+		$this->assertSame( 'https://app.vanraso.com/ingest/v1/logs', $req['url'] );
 		$this->assertSame( 'POST', $req['args']['method'] );
 		$this->assertSame( 'application/json', $req['args']['headers']['Content-Type'] );
 		$this->assertSame( self::KEY, $req['args']['headers']['X-Api-Key'] );
@@ -70,7 +70,7 @@ class Test_Transport extends ZL_TestCase {
 
 		$this->assertTrue( $this->requests[0]['args']['sslverify'] );
 		$this->assertSame( 0, $this->requests[0]['args']['redirection'] );
-		$this->assertTrue( $seen, 'https_ssl_verify must be forced back to true while a ZipLogger request is in flight.' );
+		$this->assertTrue( $seen, 'https_ssl_verify must be forced back to true while a Vanraso request is in flight.' );
 		$this->assertFalse( apply_filters( 'https_ssl_verify', false, 'https://other.example.org' ), 'Other requests are left alone.' );
 	}
 
@@ -182,7 +182,7 @@ class Test_Transport extends ZL_TestCase {
 	}
 
 	public function test_logs_discarded_by_a_workspace_drop_rule_are_a_success_that_reports_the_count() {
-		// ZipLogger counts dropped logs inside "accepted": nothing is left to retry.
+		// Vanraso counts dropped logs inside "accepted": nothing is left to retry.
 		$this->responses = array( self::response( 202, array( 'accepted' => 5, 'rejected' => 0, 'dropped' => 3 ) ) );
 		$r               = $this->send( '[{},{},{},{},{}]', 5 );
 		$this->assertTrue( $r->is_success() );
@@ -226,15 +226,15 @@ class Test_Transport extends ZL_TestCase {
 	public function wp_error_provider() {
 		return array(
 			'timeout'      => array( 'http_request_failed', 'cURL error 28: Operation timed out after 8001 milliseconds with 0 bytes received', 'timeout' ),
-			'dns'          => array( 'http_request_failed', 'cURL error 6: Could not resolve host: app.ziplogger.ai', 'network' ),
-			'refused'      => array( 'http_request_failed', 'cURL error 7: Failed to connect to app.ziplogger.ai port 443: Connection refused', 'network' ),
+			'dns'          => array( 'http_request_failed', 'cURL error 6: Could not resolve host: app.vanraso.com', 'network' ),
+			'refused'      => array( 'http_request_failed', 'cURL error 7: Failed to connect to app.vanraso.com port 443: Connection refused', 'network' ),
 			'tls'          => array( 'http_request_failed', 'cURL error 60: SSL certificate problem: unable to get local issuer certificate', 'tls' ),
 			'blocked'      => array( 'http_request_not_executed', 'User has blocked requests through HTTP.', 'network' ),
 		);
 	}
 
 	public function test_diagnostics_never_contain_the_api_key_or_query_strings() {
-		$this->responses = array( new WP_Error( 'http_request_failed', 'cURL error 35: failed for https://app.ziplogger.ai/ingest/v1/logs?key=' . self::KEY . ' with ' . self::KEY ) );
+		$this->responses = array( new WP_Error( 'http_request_failed', 'cURL error 35: failed for https://app.vanraso.com/ingest/v1/logs?key=' . self::KEY . ' with ' . self::KEY ) );
 		$r               = $this->send();
 		$this->assertStringNotContainsString( self::KEY, $r->message );
 		$this->assertStringNotContainsString( '?key=', $r->message );

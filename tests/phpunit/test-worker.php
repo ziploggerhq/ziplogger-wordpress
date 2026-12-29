@@ -76,7 +76,7 @@ class Test_Worker extends ZL_TestCase {
 		$report          = $this->worker()->run();
 
 		$this->assertSame( 'sent', $report['status'] );
-		$this->assertSame( 0, $this->queue_count(), 'Nothing is left to retry: ZipLogger handled all five.' );
+		$this->assertSame( 0, $this->queue_count(), 'Nothing is left to retry: Vanraso handled all five.' );
 		$this->assertCount( 1, $this->requests );
 		$this->assertSame( 5, $this->meta->get_num( Meta_Store::SENT_EVENTS ) );
 		$this->assertSame( 3, $this->meta->get_num( Meta_Store::SERVER_DROPPED ) );
@@ -333,7 +333,7 @@ class Test_Worker extends ZL_TestCase {
 			$this->worker()->run();
 			Clock::advance( 1800 );
 		}
-		$this->assertSame( 250, $this->queue_count(), 'Nothing is lost while ZipLogger is unreachable.' );
+		$this->assertSame( 250, $this->queue_count(), 'Nothing is lost while Vanraso is unreachable.' );
 		$this->assertSame( 0, $this->meta->dropped_total() );
 		$this->assertSame( 0, $this->meta->get_num( Meta_Store::SENT_EVENTS ) );
 

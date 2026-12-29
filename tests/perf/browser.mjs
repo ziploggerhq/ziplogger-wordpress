@@ -75,7 +75,7 @@ for (const cfg of CONFIGS) {
     requestsToZipLogger: summary(pick('ownRequests')),
   };
   results.configs.push(entry);
-  console.log(`${cfg.id.padEnd(10)} script ${String(entry.scriptMs.median).padStart(7)} ms  task ${String(entry.taskMs.median).padStart(7)} ms  DCL ${String(entry.domContentLoadedMs.median).padStart(7)}  load ${String(entry.loadMs.median).padStart(7)}  heap ${entry.jsHeapMB.median} MB  plugin ${entry.pluginEncodedBytes} B on the wire  to ZipLogger ${entry.requestsToZipLogger.median} req`);
+  console.log(`${cfg.id.padEnd(10)} script ${String(entry.scriptMs.median).padStart(7)} ms  task ${String(entry.taskMs.median).padStart(7)} ms  DCL ${String(entry.domContentLoadedMs.median).padStart(7)}  load ${String(entry.loadMs.median).padStart(7)}  heap ${entry.jsHeapMB.median} MB  plugin ${entry.pluginEncodedBytes} B on the wire  to Vanraso ${entry.requestsToZipLogger.median} req`);
 }
 
 wp(['option', 'delete', 'zl_perf_cfgs'], { allowFail: true });

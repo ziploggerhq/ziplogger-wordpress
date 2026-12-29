@@ -45,7 +45,7 @@ if ( ! function_exists( 'ziplogger_track' ) ) {
 	/**
 	 * Record a product-analytics event from the server: a signup, an import, a subscription change.
 	 *
-	 * Sent to ZipLogger's events endpoint with the server key, through the same bounded queue. Nothing is sent
+	 * Sent to Vanraso's events endpoint with the server key, through the same bounded queue. Nothing is sent
 	 * from the call itself. Requires collection to be on AND the Analytics module to be enabled.
 	 *
 	 * Who the event belongs to: only what the visitor agreed to. When analytics consent is evident in this

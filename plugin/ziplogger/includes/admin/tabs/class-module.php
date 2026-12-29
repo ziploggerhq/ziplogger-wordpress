@@ -61,8 +61,8 @@ final class Module {
 	}
 
 	/**
-	 * What this module has been doing: live panels where ZipLogger's read interface can answer, local facts
-	 * where it cannot, and links into ZipLogger for the rest.
+	 * What this module has been doing: live panels where Vanraso's read interface can answer, local facts
+	 * where it cannot, and links into Vanraso for the rest.
 	 *
 	 * @param string $module Module.
 	 * @param array  $s      Settings.
@@ -81,11 +81,11 @@ final class Module {
 				Panels::slot( 'traces', __( 'Traces', 'ziplogger-error-monitoring-session-replay' ) );
 				break;
 			case 'analytics':
-				self::local_note( __( 'ZipLogger\'s read interface exposes logs, request metrics and traces; it has no product-analytics query, so numbers for page views and events are not shown here. Open them in ZipLogger.', 'ziplogger-error-monitoring-session-replay' ) );
+				self::local_note( __( 'Vanraso\'s read interface exposes logs, request metrics and traces; it has no product-analytics query, so numbers for page views and events are not shown here. Open them in Vanraso.', 'ziplogger-error-monitoring-session-replay' ) );
 				self::links( array( array( '/events', __( 'Events', 'ziplogger-error-monitoring-session-replay' ) ), array( '/investigate', __( 'Investigate', 'ziplogger-error-monitoring-session-replay' ) ) ) );
 				break;
 			case 'replay':
-				self::local_note( __( 'Recordings are watched in ZipLogger. Open the list of recordings there; a single recording links from a session or an error that knows its session.', 'ziplogger-error-monitoring-session-replay' ) );
+				self::local_note( __( 'Recordings are watched in Vanraso. Open the list of recordings there; a single recording links from a session or an error that knows its session.', 'ziplogger-error-monitoring-session-replay' ) );
 				self::links( array( array( '/replays', __( 'Session replays', 'ziplogger-error-monitoring-session-replay' ) ) ) );
 				break;
 			case 'woocommerce':
@@ -114,7 +114,7 @@ final class Module {
 	}
 
 	/**
-	 * Links into the ZipLogger application.
+	 * Links into the Vanraso application.
 	 *
 	 * @param array $links Each: path, label.
 	 * @return void
@@ -128,7 +128,7 @@ final class Module {
 	}
 
 	/**
-	 * What the shop side has queued for ZipLogger since the plugin started counting: local numbers, so
+	 * What the shop side has queued for Vanraso since the plugin started counting: local numbers, so
 	 * they need no permission to query anything.
 	 *
 	 * @return void
@@ -142,13 +142,13 @@ final class Module {
 			'order_status_changed' => __( 'Status changes', 'ziplogger-error-monitoring-session-replay' ),
 			'order_refunded'       => __( 'Refunds', 'ziplogger-error-monitoring-session-replay' ),
 		);
-		echo '<table class="widefat striped ziplogger-live-table"><caption class="screen-reader-text">' . esc_html__( 'Order events handed to the delivery queue', 'ziplogger-error-monitoring-session-replay' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Event', 'ziplogger-error-monitoring-session-replay' ) . '</th><th scope="col">' . esc_html__( 'Queued for ZipLogger', 'ziplogger-error-monitoring-session-replay' ) . '</th></tr></thead><tbody>';
+		echo '<table class="widefat striped ziplogger-live-table"><caption class="screen-reader-text">' . esc_html__( 'Order events handed to the delivery queue', 'ziplogger-error-monitoring-session-replay' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Event', 'ziplogger-error-monitoring-session-replay' ) . '</th><th scope="col">' . esc_html__( 'Queued for Vanraso', 'ziplogger-error-monitoring-session-replay' ) . '</th></tr></thead><tbody>';
 		foreach ( $labels as $name => $label ) {
 			echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( number_format_i18n( $meta->get_num( 'ev:' . $name ) ) ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 		$last = $meta->get_num( 'ev_last' );
-		echo '<p class="description">' . esc_html( $last ? sprintf( /* translators: %s: how long ago. */ __( 'Last order event queued %s.', 'ziplogger-error-monitoring-session-replay' ), \ZipLogger\WordPress\Admin\Settings_Page::ago( $last, \ZipLogger\WordPress\Clock::time() ) ) : __( 'No order event has been queued yet.', 'ziplogger-error-monitoring-session-replay' ) ) . ' ' . esc_html__( 'These are counts of events handed to the local delivery queue on this site; whether ZipLogger has received them is shown under Server delivery on the Overview tab.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
+		echo '<p class="description">' . esc_html( $last ? sprintf( /* translators: %s: how long ago. */ __( 'Last order event queued %s.', 'ziplogger-error-monitoring-session-replay' ), \ZipLogger\WordPress\Admin\Settings_Page::ago( $last, \ZipLogger\WordPress\Clock::time() ) ) : __( 'No order event has been queued yet.', 'ziplogger-error-monitoring-session-replay' ) ) . ' ' . esc_html__( 'These are counts of events handed to the local delivery queue on this site; whether Vanraso has received them is shown under Server delivery on the Overview tab.', 'ziplogger-error-monitoring-session-replay' ) . '</p>';
 	}
 
 	/**

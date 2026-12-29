@@ -19,10 +19,11 @@ class Test_Endpoint_Settings extends ZL_TestCase {
 
 	public function valid_endpoint_provider() {
 		return array(
-			'default'            => array( 'https://app.ziplogger.ai', 'https://app.ziplogger.ai' ),
-			'trailing slash'     => array( 'https://app.ziplogger.ai/', 'https://app.ziplogger.ai' ),
-			'upper case host'    => array( 'HTTPS://App.ZipLogger.AI', 'https://app.ziplogger.ai' ),
-			'pasted ingest url'  => array( 'https://app.ziplogger.ai/ingest/v1/logs', 'https://app.ziplogger.ai' ),
+			'default'            => array( 'https://app.vanraso.com', 'https://app.vanraso.com' ),
+			'trailing slash'     => array( 'https://app.vanraso.com/', 'https://app.vanraso.com' ),
+			'upper case host'    => array( 'HTTPS://App.Vanraso.COM', 'https://app.vanraso.com' ),
+			'former address'     => array( 'https://app.ziplogger.ai', 'https://app.ziplogger.ai' ),
+			'pasted ingest url'  => array( 'https://app.vanraso.com/ingest/v1/logs', 'https://app.vanraso.com' ),
 			'self hosted'        => array( 'https://logs.example.org', 'https://logs.example.org' ),
 			'self hosted subpath' => array( 'https://example.org/zl/', 'https://example.org/zl' ),
 			'explicit 443'       => array( 'https://logs.example.org:443', 'https://logs.example.org' ),
@@ -41,13 +42,13 @@ class Test_Endpoint_Settings extends ZL_TestCase {
 
 	public function invalid_endpoint_provider() {
 		return array(
-			'plain http'        => array( 'http://app.ziplogger.ai', 'scheme' ),
-			'ftp'               => array( 'ftp://app.ziplogger.ai', 'scheme' ),
-			'no scheme'         => array( 'app.ziplogger.ai', 'malformed' ),
-			'credentials'       => array( 'https://user:pass@app.ziplogger.ai', 'credentials' ),
-			'user only'         => array( 'https://user@app.ziplogger.ai', 'credentials' ),
-			'query'             => array( 'https://app.ziplogger.ai/?x=1', 'query' ),
-			'fragment'          => array( 'https://app.ziplogger.ai/#x', 'query' ),
+			'plain http'        => array( 'http://app.vanraso.com', 'scheme' ),
+			'ftp'               => array( 'ftp://app.vanraso.com', 'scheme' ),
+			'no scheme'         => array( 'app.vanraso.com', 'malformed' ),
+			'credentials'       => array( 'https://user:pass@app.vanraso.com', 'credentials' ),
+			'user only'         => array( 'https://user@app.vanraso.com', 'credentials' ),
+			'query'             => array( 'https://app.vanraso.com/?x=1', 'query' ),
+			'fragment'          => array( 'https://app.vanraso.com/#x', 'query' ),
 			'ip literal'        => array( 'https://93.184.216.34', 'host' ),
 			'loopback ip'       => array( 'https://127.0.0.1', 'host' ),
 			'metadata ip'       => array( 'https://169.254.169.254/latest', 'host' ),
@@ -56,10 +57,10 @@ class Test_Endpoint_Settings extends ZL_TestCase {
 			'dot local'         => array( 'https://printer.local', 'host' ),
 			'dot internal'      => array( 'https://svc.internal', 'host' ),
 			'single label'      => array( 'https://intranet', 'host' ),
-			'odd port'          => array( 'https://app.ziplogger.ai:8443', 'port' ),
-			'inner space'       => array( 'https://app.ziplogger.ai /x', 'malformed' ),
-			'inner newline'     => array( "https://app.ziplogger.ai/\nX-Injected: 1", 'malformed' ),
-			'backslash'         => array( 'https://app.ziplogger.ai\\@evil.com', 'malformed' ),
+			'odd port'          => array( 'https://app.vanraso.com:8443', 'port' ),
+			'inner space'       => array( 'https://app.vanraso.com /x', 'malformed' ),
+			'inner newline'     => array( "https://app.vanraso.com/\nX-Injected: 1", 'malformed' ),
+			'backslash'         => array( 'https://app.vanraso.com\\@evil.com', 'malformed' ),
 			'weird path'        => array( 'https://logs.example.org/a%2f..%2fb', 'path' ),
 			'empty'             => array( '', 'malformed' ),
 		);
@@ -138,7 +139,7 @@ class Test_Endpoint_Settings extends ZL_TestCase {
 			++$calls;
 			return array();
 		};
-		$this->assertTrue( Endpoint::validate( 'https://app.ziplogger.ai' )['ok'] );
+		$this->assertTrue( Endpoint::validate( 'https://app.vanraso.com' )['ok'] );
 		$this->assertSame( 0, $calls );
 	}
 
@@ -169,15 +170,15 @@ class Test_Endpoint_Settings extends ZL_TestCase {
 	}
 
 	public function test_surrounding_whitespace_from_pasting_is_trimmed() {
-		$r = Endpoint::validate( "  https://app.ziplogger.ai/\n" );
+		$r = Endpoint::validate( "  https://app.vanraso.com/\n" );
 		$this->assertTrue( $r['ok'] );
-		$this->assertSame( 'https://app.ziplogger.ai', $r['base'] );
+		$this->assertSame( 'https://app.vanraso.com', $r['base'] );
 	}
 
 	public function test_ingest_and_app_urls() {
-		$this->assertSame( 'https://app.ziplogger.ai/ingest/v1/logs', Endpoint::ingest_url( 'https://app.ziplogger.ai' ) );
-		$this->assertSame( 'https://app.ziplogger.ai/ingest/v1/logs', Endpoint::ingest_url( 'https://app.ziplogger.ai/' ) );
-		$this->assertSame( 'https://app.ziplogger.ai/', Endpoint::app_url( '' ) );
+		$this->assertSame( 'https://app.vanraso.com/ingest/v1/logs', Endpoint::ingest_url( 'https://app.vanraso.com' ) );
+		$this->assertSame( 'https://app.vanraso.com/ingest/v1/logs', Endpoint::ingest_url( 'https://app.vanraso.com/' ) );
+		$this->assertSame( 'https://app.vanraso.com/', Endpoint::app_url( '' ) );
 		$this->assertSame( 'https://logs.example.org/', Endpoint::app_url( 'https://logs.example.org' ) );
 		$this->assertSame( 'https://example.org/zl/', Endpoint::app_url( 'https://example.org/zl' ) );
 	}
@@ -236,7 +237,7 @@ class Test_Endpoint_Settings extends ZL_TestCase {
 	}
 
 	public function test_submission_stores_the_default_endpoint_as_empty() {
-		$r = Settings::validate_submission( array( 'endpoint' => 'https://app.ziplogger.ai/' ), Settings::get() );
+		$r = Settings::validate_submission( array( 'endpoint' => 'https://app.vanraso.com/' ), Settings::get() );
 		$this->assertSame( '', $r['settings']['endpoint'] );
 		$r = Settings::validate_submission( array( 'endpoint' => 'https://logs.example.org' ), Settings::get() );
 		$this->assertSame( 'https://logs.example.org', $r['settings']['endpoint'] );

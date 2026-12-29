@@ -1,18 +1,18 @@
 <?php
 /**
- * Plugin Name: ZipLogger demo shop: "sent from this page" strip
- * Description: For the ziplogger.dev demo only. A small card in the corner of the demo shop pages that lists what this page has just sent to ZipLogger and where it shows up in the ZipLogger app.
+ * Plugin Name: Vanraso demo shop: "sent from this page" strip
+ * Description: For the ziplogger.dev demo only. A small card in the corner of the demo shop pages that lists what this page has just sent to Vanraso and where it shows up in the Vanraso app.
  * Version: 1.0.0
  *
  * Install as a Code Snippets snippet ("Only run on site front-end") or as a must-use plugin.
  *
  * How it knows what was sent: it reads the plugin's own page config (#ziplogger-config: page type, product,
  * endpoint) and ZipLoggerWP.status() (modules and consent), and it watches the browser's resource timing for
- * requests to the ZipLogger endpoint (/ingest/v1/logs, /ingest/v1/events, /ingest/v1/replay, /v1/traces).
- * A line turns to "sent" only after a matching request has left the browser. Nothing is read from ZipLogger,
+ * requests to the Vanraso endpoint (/ingest/v1/logs, /ingest/v1/events, /ingest/v1/replay, /v1/traces).
+ * A line turns to "sent" only after a matching request has left the browser. Nothing is read from Vanraso,
  * no key is used and nothing is sent anywhere by this snippet.
  *
- * Screenshots: fill $shots below with media-library URLs to add a "See it in ZipLogger" link per line.
+ * Screenshots: fill $shots below with media-library URLs to add a "See it in Vanraso" link per line.
  * Empty URLs are simply left out.
  */
 
@@ -29,7 +29,7 @@ function ziplogger_demo_strip() {
 		return;
 	}
 
-	// Screens in the ZipLogger app, one per line of the strip. Media-library URLs; '' = no link.
+	// Screens in the Vanraso app, one per line of the strip. Media-library URLs; '' = no link.
 	$shots = array(
 		'vitals'   => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-browser-rum.jpg',
 		'pageview' => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-traffic.jpg',
@@ -48,16 +48,16 @@ function ziplogger_demo_strip() {
 <div id="zl-strip" class="zl-strip" hidden>
 	<button type="button" class="zl-strip__head" aria-expanded="true" aria-controls="zl-strip-body">
 		<span class="zl-strip__dot" aria-hidden="true"></span>
-		<span class="zl-strip__title">ZipLogger: sent from this page</span>
+		<span class="zl-strip__title">Vanraso: sent from this page</span>
 		<span class="zl-strip__count" aria-hidden="true"></span>
 		<span class="zl-strip__chev" aria-hidden="true">&#9662;</span>
 	</button>
 	<div id="zl-strip-body" class="zl-strip__body">
 		<ul class="zl-strip__list"></ul>
-		<p class="zl-strip__foot">Shown only on this demo. The shop owner sees these in their ZipLogger workspace. <a href="<?php echo esc_url( $data['tour'] ); ?>">How it works</a></p>
+		<p class="zl-strip__foot">Shown only on this demo. The shop owner sees these in their Vanraso workspace. <a href="<?php echo esc_url( $data['tour'] ); ?>">How it works</a></p>
 	</div>
 </div>
-<dialog id="zl-strip-shot" class="zl-strip-shot" aria-label="Screenshot of the ZipLogger app">
+<dialog id="zl-strip-shot" class="zl-strip-shot" aria-label="Screenshot of the Vanraso app">
 	<form method="dialog"><button class="zl-strip-shot__close" aria-label="Close">&times;</button></form>
 	<p class="zl-strip-shot__cap"></p>
 	<img alt="" loading="lazy">
@@ -102,7 +102,7 @@ function ziplogger_demo_strip() {
 
 	var cfg = {};
 	try { cfg = JSON.parse((document.getElementById('ziplogger-config') || {}).textContent || '{}'); } catch (e) { cfg = {}; }
-	if (!cfg.endpoint) return; // the ZipLogger plugin is not on this page
+	if (!cfg.endpoint) return; // the Vanraso plugin is not on this page
 	var origin = String(cfg.endpoint).replace(/\/+$/, '');
 	var page = cfg.page || {};
 	var product = page.commerce && page.commerce.product;
@@ -213,8 +213,8 @@ function ziplogger_demo_strip() {
 		if (!b || !dlg || !dlg.showModal) return;
 		var l = lines.filter(function (x) { return x.id === b.getAttribute('data-shot'); })[0];
 		dlg.querySelector('img').src = DATA.shots[l.id];
-		dlg.querySelector('img').alt = 'ZipLogger app: ' + l.title;
-		dlg.querySelector('.zl-strip-shot__cap').textContent = 'In the shop owner\u2019s ZipLogger: ' + l.title;
+		dlg.querySelector('img').alt = 'Vanraso app: ' + l.title;
+		dlg.querySelector('.zl-strip-shot__cap').textContent = 'In the shop owner\u2019s Vanraso: ' + l.title;
 		dlg.showModal();
 	});
 

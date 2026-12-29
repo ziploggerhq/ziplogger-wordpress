@@ -59,7 +59,7 @@ test('the stack is up, the ZIP is installed and WooCommerce is set up', async ()
   await waitFor(async () => (await fetch('http://localhost:5081/__stats')).ok, { what: 'receiver' });
   await waitFor(async () => (await fetch('http://localhost:8088/')).status < 500, { what: 'WordPress', timeout: 120000 });
   if (wp(['core', 'is-installed'], { allowFail: true }).status !== 0) {
-    wp(['core', 'install', '--url=http://wordpress', '--title=ZipLogger E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
+    wp(['core', 'install', '--url=http://wordpress', '--title=Vanraso E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
   }
   installZip();
   setKeys();
@@ -345,7 +345,7 @@ test('an order created by an administrator (no checkout, no visitor) is reported
   assertNoPersonalData(s, ['admin.made']);
 });
 
-test('the browser events reach ZipLogger with the browser key, the server events with the server key', async () => {
+test('the browser events reach Vanraso with the browser key, the server events with the server key', async () => {
   useCheckout('classic', ids);
   configure();
   await shop({ checkout: 'classic', gateway: 'zl_e2e', consent: ['analytics'], addVia: 'url' });

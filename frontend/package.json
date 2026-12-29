@@ -1,7 +1,7 @@
 {
 	"name": "ziplogger-wordpress-frontend",
 	"private": true,
-	"description": "Build tooling for the browser assets shipped inside the ZipLogger plugin. Not shipped: customers never run it.",
+	"description": "Build tooling for the browser assets shipped inside the Vanraso plugin. Not shipped: customers never run it.",
 	"type": "module",
 	"license": "GPL-2.0-or-later",
 	"scripts": {

@@ -1,6 +1,6 @@
-# Live check against a real ZipLogger service
+# Live check against a real Vanraso service
 
-`live-check.mjs` runs the **built plugin** (`dist/ziplogger.zip`, installed by WP-CLI into the end-to-end test site) against a real ZipLogger endpoint, and prints PASS or FAIL for each observation. It is the counterpart of the suites in `tests/e2e`, which talk to a local stand-in.
+`live-check.mjs` runs the **built plugin** (`dist/ziplogger.zip`, installed by WP-CLI into the end-to-end test site) against a real Vanraso endpoint, and prints PASS or FAIL for each observation. It is the counterpart of the suites in `tests/e2e`, which talk to a local stand-in.
 
 ```bash
 docker compose -f docker-compose.e2e.yml up -d
@@ -13,7 +13,7 @@ docker compose -f docker-compose.e2e.yml down          # removes the keys: the t
 The env file (never inside the repository):
 
 ```
-ZL_ENDPOINT=https://app.ziplogger.ai
+ZL_ENDPOINT=https://app.vanraso.com
 ZL_SERVER_KEY=...     # ingestion
 ZL_BROWSER_KEY=...    # ingestion only
 ZL_READ_KEY=...       # optional: enables the read-interface and dashboard checks
@@ -23,4 +23,4 @@ With only one key, use `ZL_KEY=...`: it plays the server role in phases A to C a
 
 **Use a test workspace.** The script writes a few dozen small records tagged `source: wp-plugin-live-test` (logs, events, spans, one replay chunk). Every output line is scrubbed of the keys, and nothing about the keys is written to the repository. Revoke the keys afterwards.
 
-What each phase checks is at the top of the script. What it cannot check: how the data looks in ZipLogger's own screens (look for the source `wp-plugin-live-test`), quota and overload responses (it does not provoke them), and behaviour over days.
+What each phase checks is at the top of the script. What it cannot check: how the data looks in Vanraso's own screens (look for the source `wp-plugin-live-test`), quota and overload responses (it does not provoke them), and behaviour over days.

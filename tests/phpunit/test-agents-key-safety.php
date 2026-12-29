@@ -69,7 +69,7 @@ class Test_Agents_Key_Safety extends ZL_TestCase {
 			'tenant'    => 'acme',
 			'site'      => 'zbs_wp',
 			'enabled'   => $enabled,
-			'verifyUrl' => 'https://app.ziplogger.ai/verify?site=zbs_wp',
+			'verifyUrl' => 'https://app.vanraso.com/verify?site=zbs_wp',
 			'keys'      => array(),
 			'rules'     => array(),
 		);
@@ -211,7 +211,7 @@ class Test_Agents_Key_Safety extends ZL_TestCase {
 		$this->submit_key( '  ' . self::NEW_KEY . "\n" );
 		$this->assertSame( self::NEW_KEY, $this->requests[0]['args']['headers']['X-Api-Key'] );
 		$this->assertSame( self::NEW_KEY, Settings::key( 'botprotect' ) );
-		$this->assertStringContainsString( 'ZipLogger accepted it', $this->notices( 'success' ) );
+		$this->assertStringContainsString( 'Vanraso accepted it', $this->notices( 'success' ) );
 		$this->assertSame( '', $this->notices( 'error' ) );
 		$this->assertSame( 'enforce', Agents::protection_state() );
 		$this->assertTrue( $this->login_is_stopped() );
@@ -474,7 +474,7 @@ class Test_Agents_Key_Safety extends ZL_TestCase {
 				},
 				'unconfirmed',
 			),
-			'off in ZipLogger'       => array(
+			'off in Vanraso'       => array(
 				static function () {
 					update_option( Agents::OPTION_POLICY, self::policy( 3, false ) );
 				},

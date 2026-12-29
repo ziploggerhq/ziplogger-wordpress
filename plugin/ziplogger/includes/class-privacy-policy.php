@@ -33,7 +33,7 @@ final class Privacy_Policy {
 	 */
 	public static function add() {
 		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
-			wp_add_privacy_policy_content( 'ZipLogger', wp_kses_post( self::content() ) );
+			wp_add_privacy_policy_content( 'Vanraso', wp_kses_post( self::content() ) );
 		}
 	}
 
@@ -49,14 +49,14 @@ final class Privacy_Policy {
 		$consent = false;
 		$parts[] = '<strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'ziplogger-error-monitoring-session-replay' ) . '</strong> ' . esc_html(
 			sprintf(
-				/* translators: %s: host name of the ZipLogger service. */
-				__( 'This site sends technical and usage information to ZipLogger (%s), a service that helps the site\'s owners find and fix problems and understand how the site is used. What is sent depends on the features the site\'s owners have switched on, which are described below.', 'ziplogger-error-monitoring-session-replay' ),
-				'' !== $host ? $host : 'app.ziplogger.ai'
+				/* translators: %s: host name of the Vanraso service. */
+				__( 'This site sends technical and usage information to Vanraso (%s), a service that helps the site\'s owners find and fix problems and understand how the site is used. What is sent depends on the features the site\'s owners have switched on, which are described below.', 'ziplogger-error-monitoring-session-replay' ),
+				'' !== $host ? $host : 'app.vanraso.com'
 			)
 		);
 
 		if ( ! empty( $s['browser']['enabled'] ) || ! empty( $s['analytics']['enabled'] ) || ! empty( $s['replay']['enabled'] ) || ( ! empty( $s['tracing']['enabled'] ) && ! empty( $s['tracing']['browser'] ) ) || ! empty( $s['agents']['enabled'] ) ) {
-			$parts[] = esc_html__( 'Information collected in your browser is sent directly from your browser to ZipLogger, so ZipLogger\'s servers receive your IP address and browser details (such as the user agent) with each request, as any website you connect to does. For usage events, ZipLogger uses the IP address only to work out an approximate location (country, region and city) and the browser details to record the browser, operating system and device type; the IP address is not stored with the event. How ZipLogger handles the connection itself is described in its privacy policy, linked below.', 'ziplogger-error-monitoring-session-replay' );
+			$parts[] = esc_html__( 'Information collected in your browser is sent directly from your browser to Vanraso, so Vanraso\'s servers receive your IP address and browser details (such as the user agent) with each request, as any website you connect to does. For usage events, Vanraso uses the IP address only to work out an approximate location (country, region and city) and the browser details to record the browser, operating system and device type; the IP address is not stored with the event. How Vanraso handles the connection itself is described in its privacy policy, linked below.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		if ( ! empty( $s['enabled'] ) ) {
 			$parts[] = esc_html__( 'Server errors and warnings: the message, the time, a file path inside the site, and technical details such as the WordPress and PHP versions. Passwords, keys, cookies and the contents of requests are removed before anything is sent.', 'ziplogger-error-monitoring-session-replay' );
@@ -79,11 +79,11 @@ final class Privacy_Policy {
 		if ( ! empty( $s['tracing']['enabled'] ) ) {
 			$parts[] = esc_html__( 'Requests to this site carry a random trace identifier, so that the site\'s owners can follow one request through the site. The identifier contains no personal information and is not stored on your device.', 'ziplogger-error-monitoring-session-replay' );
 			if ( ! empty( $s['tracing']['slow_queries'] ) ) {
-				$parts[] = esc_html__( 'When a page is slow because of the database, the timing of the slow queries and the part of the site that ran them are sent. The values in those queries (which can include what you entered, such as a search term or an email address) are replaced before they leave this site, unless the site\'s owners chose to keep complete queries in ZipLogger.', 'ziplogger-error-monitoring-session-replay' );
+				$parts[] = esc_html__( 'When a page is slow because of the database, the timing of the slow queries and the part of the site that ran them are sent. The values in those queries (which can include what you entered, such as a search term or an email address) are replaced before they leave this site, unless the site\'s owners chose to keep complete queries in Vanraso.', 'ziplogger-error-monitoring-session-replay' );
 			}
 		}
 		if ( ! empty( $s['agents']['enabled'] ) || ! empty( $s['agents']['protect'] ) ) {
-			$parts[] = esc_html__( 'To tell people apart from bots and automated agents, this site measures, in your browser, the timing of pointer movement, scrolling and key presses (intervals and their spread), and sends these statistics with your browser\'s user agent to ZipLogger. Pointer positions, what you type, passwords, payment details and form values are never measured or sent. When you are recognised as a person, a short-lived signed token is stored in a cookie named __zl_bv; this site checks it when you submit forms such as sign-in, comments or checkout. The token contains no name and no IP address. Without it, you may be asked to confirm that you are a person.', 'ziplogger-error-monitoring-session-replay' );
+			$parts[] = esc_html__( 'To tell people apart from bots and automated agents, this site measures, in your browser, the timing of pointer movement, scrolling and key presses (intervals and their spread), and sends these statistics with your browser\'s user agent to Vanraso. Pointer positions, what you type, passwords, payment details and form values are never measured or sent. When you are recognised as a person, a short-lived signed token is stored in a cookie named __zl_bv; this site checks it when you submit forms such as sign-in, comments or checkout. The token contains no name and no IP address. Without it, you may be asked to confirm that you are a person.', 'ziplogger-error-monitoring-session-replay' );
 		}
 		if ( ! empty( $s['woocommerce']['enabled'] ) ) {
 			$parts[] = esc_html__( 'When an order is placed, changes status or is refunded, its amount, currency, number of items, payment method and status are sent under a reference that is not the order number. Names, addresses, email addresses, phone numbers, order keys and payment details are never sent. If you have consented to analytics, a cookie named ziplogger_v (seven days) lets the order be counted together with your visit.', 'ziplogger-error-monitoring-session-replay' );
@@ -93,9 +93,9 @@ final class Privacy_Policy {
 		}
 		$parts[] = wp_kses_post(
 			sprintf(
-				/* translators: %s: link to the ZipLogger privacy policy. */
-				__( 'How long ZipLogger keeps the information depends on the site\'s plan. ZipLogger\'s own privacy policy is at %s.', 'ziplogger-error-monitoring-session-replay' ),
-				'<a href="https://ziplogger.ai/privacy" target="_blank" rel="noopener">https://ziplogger.ai/privacy</a>'
+				/* translators: %s: link to the Vanraso privacy policy. */
+				__( 'How long Vanraso keeps the information depends on the site\'s plan. Vanraso\'s own privacy policy is at %s.', 'ziplogger-error-monitoring-session-replay' ),
+				'<a href="https://vanraso.com/privacy" target="_blank" rel="noopener">https://vanraso.com/privacy</a>'
 			)
 		);
 

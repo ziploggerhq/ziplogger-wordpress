@@ -186,7 +186,7 @@ export default {
   },
 
   /**
-   * Live check (tests/live/README.md): what a REAL ZipLogger endpoint answers to the browser script, cross-origin,
+   * Live check (tests/live/README.md): what a REAL Vanraso endpoint answers to the browser script, cross-origin,
    * from a real Chromium: errors, analytics, replay and browser traces. Records status codes and the CORS header
    * of every request to the endpoint's host, and nothing else (no bodies, no keys).
    */
@@ -257,7 +257,7 @@ export default {
     return { timeline, snap, chunks, pageErrors: log.pageErrors, requests: log.requests.filter((r) => r.url.startsWith(MOCK)).map((r) => `${r.method} ${new URL(r.url).pathname}`) };
   },
 
-  /** The plugin's own script or the ZipLogger service is unreachable. */
+  /** The plugin's own script or the Vanraso service is unreachable. */
   async blocked({ browser, site, args }) {
     const block = args.block === 'script' ? ['**/ziplogger.min.js*'] : args.block === 'ingest' ? [`${MOCK}/**`] : [];
     const { context, page, log } = await open(browser, { block });

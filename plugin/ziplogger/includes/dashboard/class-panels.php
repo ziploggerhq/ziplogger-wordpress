@@ -1,6 +1,6 @@
 <?php
 /**
- * Live panels for the dashboard: what ZipLogger's read interface says about this site.
+ * Live panels for the dashboard: what Vanraso's read interface says about this site.
  *
  * @package ZipLogger
  */
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * What exists here is what the read interface can answer: logs (Loki-style queries), request metrics
  * (Prometheus-style) and traces (Tempo-style). It has no product-analytics or replay query, so the
- * Analytics, Session replay and WooCommerce tabs show local facts and links into ZipLogger instead of
+ * Analytics, Session replay and WooCommerce tabs show local facts and links into Vanraso instead of
  * numbers this plugin could not verify.
  */
 final class Panels {
@@ -41,7 +41,7 @@ final class Panels {
 
 	/**
 	 * Print the container of a panel. The content is fetched by the admin script (with a nonce, as an
-	 * administrator) so the page itself loads instantly and never waits for ZipLogger.
+	 * administrator) so the page itself loads instantly and never waits for Vanraso.
 	 *
 	 * @param string $id    Panel id.
 	 * @param string $title Heading.
@@ -135,7 +135,7 @@ final class Panels {
 			$message = self::first_part( $line['line'] );
 			$html   .= '<tr><td><time datetime="' . esc_attr( gmdate( 'c', $line['time'] ) ) . '">' . esc_html( wp_date( 'M j, H:i', $line['time'] ) ) . '</time></td><td>' . esc_html( self::truncate( $message, 180 ) ) . '</td></tr>';
 		}
-		return self::ok( $html . '</tbody></table>' . self::app_link( '/', __( 'Search these in ZipLogger', 'ziplogger-error-monitoring-session-replay' ) ) );
+		return self::ok( $html . '</tbody></table>' . self::app_link( '/', __( 'Search these in Vanraso', 'ziplogger-error-monitoring-session-replay' ) ) );
 	}
 
 	/**
@@ -248,7 +248,7 @@ final class Panels {
 	}
 
 	/**
-	 * Recent traces, and recent failed ones, with links into ZipLogger.
+	 * Recent traces, and recent failed ones, with links into Vanraso.
 	 *
 	 * @param string $service Service name.
 	 * @param bool   $refresh Bypass the cache.
@@ -423,7 +423,7 @@ final class Panels {
 	/**
 	 * The message part of a logfmt line.
 	 *
-	 * ZipLogger writes the message as it is, then the structured fields as "key=value". A message may itself
+	 * Vanraso writes the message as it is, then the structured fields as "key=value". A message may itself
 	 * contain "token=[redacted]", so the line is cut at the first field this plugin always sends (every event has
 	 * an eventType); only a line without any of them is cut at its first "key=value".
 	 *
@@ -497,7 +497,7 @@ final class Panels {
 	}
 
 	/**
-	 * An "open in ZipLogger" link.
+	 * An "open in Vanraso" link.
 	 *
 	 * @param string $path  App path.
 	 * @param string $label Link text.
@@ -508,7 +508,7 @@ final class Panels {
 	}
 
 	/**
-	 * A URL in the ZipLogger application.
+	 * A URL in the Vanraso application.
 	 *
 	 * @param string $path Path starting with "/".
 	 * @return string

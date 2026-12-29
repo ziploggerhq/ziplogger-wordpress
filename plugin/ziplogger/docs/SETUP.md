@@ -1,11 +1,11 @@
-# Setting up ZipLogger
+# Setting up Vanraso
 
 **Nothing is collected or sent until you add a key and switch a module on.** Activating the plugin, or switching on one module, never turns another one on.
 
 ## What you need
 
 - WordPress 6.0 or later and PHP 7.4 or later.
-- A ZipLogger workspace, and up to three API keys from it (Settings, API keys in ZipLogger). Use a **separate key for each purpose**; the plugin refuses to save one key in two roles.
+- A Vanraso workspace, and up to three API keys from it (Settings, API keys in Vanraso). Use a **separate key for each purpose**; the plugin refuses to save one key in two roles.
 
 | Key | Used by | Where it lives | Scope to give it |
 | --- | --- | --- | --- |
@@ -13,12 +13,12 @@
 | **Browser key** | Browser errors, analytics, replay and browser traces, sent straight from visitors' browsers | Delivered to **every visitor's browser** in the page. Create it just for this, and never use a key that can read data | Ingestion only |
 | **Read key** (optional) | This dashboard reading recent errors and trends back | The server only; never sent to a browser | Read |
 
-The dashboard never asks for your ZipLogger login, a personal token or a password.
+The dashboard never asks for your Vanraso login, a personal token or a password.
 
 ## Quick start
 
 1. Install and activate the plugin.
-2. **Settings, ZipLogger, Connection.** Paste the server key. Add the browser key if you want any browser module. Add the read key if you want live panels in the dashboard.
+2. **Settings, Vanraso, Connection.** Paste the server key. Add the browser key if you want any browser module. Add the read key if you want live panels in the dashboard.
 3. Press **Send test event**. It works even while collection is off, and shows what the endpoint answered.
 4. Switch on what you need, each on its own tab:
    - **Server logs**: PHP errors (recommended), plugin/theme changes, update outcomes, and optional noisy collectors.
@@ -35,7 +35,7 @@ Define these in `wp-config.php` (or set the environment variable of the same nam
 define( 'ZIPLOGGER_API_KEY',     'zk_...' );   // server key
 define( 'ZIPLOGGER_BROWSER_KEY', 'zk_...' );   // browser key (public)
 define( 'ZIPLOGGER_READ_KEY',    'zk_...' );   // read key
-define( 'ZIPLOGGER_ENDPOINT',    'https://ziplogger.example.com' ); // self-hosted ZipLogger
+define( 'ZIPLOGGER_ENDPOINT',    'https://ziplogger.example.com' ); // self-hosted Vanraso
 define( 'ZIPLOGGER_RELEASE',     '2026.09.30' );   // shown on every event
 define( 'ZIPLOGGER_COMMIT_SHA',  'a1b2c3d' );      // enables regression attribution
 define( 'ZIPLOGGER_SECRET',      '...at least 16 characters...' ); // pseudonym secret, see below

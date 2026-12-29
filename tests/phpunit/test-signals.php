@@ -77,9 +77,9 @@ class Test_Signals extends ZL_TestCase {
 	// ---------------------------------------------------------------------------------------------
 
 	public function test_signal_paths_and_state_keys() {
-		$this->assertSame( 'https://app.ziplogger.ai/ingest/v1/logs', Signal::url( Signal::LOGS, 'https://app.ziplogger.ai' ) );
-		$this->assertSame( 'https://app.ziplogger.ai/ingest/v1/events', Signal::url( Signal::EVENTS, 'https://app.ziplogger.ai/' ) );
-		$this->assertSame( 'https://app.ziplogger.ai/v1/traces', Signal::url( Signal::TRACES, 'https://app.ziplogger.ai' ) );
+		$this->assertSame( 'https://app.vanraso.com/ingest/v1/logs', Signal::url( Signal::LOGS, 'https://app.vanraso.com' ) );
+		$this->assertSame( 'https://app.vanraso.com/ingest/v1/events', Signal::url( Signal::EVENTS, 'https://app.vanraso.com/' ) );
+		$this->assertSame( 'https://app.vanraso.com/v1/traces', Signal::url( Signal::TRACES, 'https://app.vanraso.com' ) );
 		$this->assertSame( '', Signal::suffix( Signal::LOGS ), 'Logs keep the original, unsuffixed state keys.' );
 		$this->assertSame( ':events', Signal::suffix( Signal::EVENTS ) );
 		$this->assertTrue( Signal::uses_idempotency_key( Signal::LOGS ) );
@@ -209,7 +209,7 @@ class Test_Signals extends ZL_TestCase {
 
 		$this->assertSame( 'sent', $report['status'] );
 		$req = $this->requests[0];
-		$this->assertSame( 'https://app.ziplogger.ai/ingest/v1/events', $req['url'] );
+		$this->assertSame( 'https://app.vanraso.com/ingest/v1/events', $req['url'] );
 		$this->assertSame( self::KEY, $req['args']['headers']['X-Api-Key'] );
 		$this->assertSame( 'application/json', $req['args']['headers']['Content-Type'] );
 		$this->assertMatchesRegularExpression( '/^zlwp-ev-[0-9a-f]{32}$/', $req['args']['headers']['Idempotency-Key'] );
@@ -260,7 +260,7 @@ class Test_Signals extends ZL_TestCase {
 		( new Worker() )->run();
 
 		$req = $this->requests[0];
-		$this->assertSame( 'https://app.ziplogger.ai/v1/traces', $req['url'] );
+		$this->assertSame( 'https://app.vanraso.com/v1/traces', $req['url'] );
 		$this->assertSame( 'application/json', $req['args']['headers']['Content-Type'] );
 		$this->assertSame( self::KEY, $req['args']['headers']['X-Api-Key'] );
 		$this->assertArrayNotHasKey( 'Idempotency-Key', $req['args']['headers'], 'The traces endpoint has no idempotency claim; span ids upsert instead.' );
@@ -352,7 +352,7 @@ class Test_Signals extends ZL_TestCase {
 		$before = count( $this->requests );
 		( new Worker() )->run();
 		$urls = array_map( static function ( $r ) { return $r['url']; }, array_slice( $this->requests, $before ) );
-		$this->assertSame( array( 'https://app.ziplogger.ai/ingest/v1/logs' ), $urls );
+		$this->assertSame( array( 'https://app.vanraso.com/ingest/v1/logs' ), $urls );
 	}
 
 	public function test_signals_are_served_round_robin_so_a_backlog_cannot_starve_another() {
@@ -362,7 +362,7 @@ class Test_Signals extends ZL_TestCase {
 		( new Worker() )->run();
 		$paths = array_map(
 			static function ( $r ) {
-				return substr( $r['url'], strlen( 'https://app.ziplogger.ai' ) );
+				return substr( $r['url'], strlen( 'https://app.vanraso.com' ) );
 			},
 			$this->requests
 		);

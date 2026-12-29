@@ -1,9 +1,9 @@
 /**
- * ZipLogger settings screen. Everything works without this script; it adds two things:
+ * Vanraso settings screen. Everything works without this script; it adds two things:
  *  - a confirmation before destructive actions;
  *  - the live panels of the dashboard. Each one asks WordPress (admin-ajax, as an administrator, with a
- *    nonce) for a finished, escaped fragment. The browser never holds a ZipLogger credential and never
- *    talks to ZipLogger.
+ *    nonce) for a finished, escaped fragment. The browser never holds a Vanraso credential and never
+ *    talks to Vanraso.
  */
 ( function () {
 	'use strict';

@@ -60,7 +60,7 @@ test('any other third party receives no trace headers at all', async () => {
   network.stop();
 });
 
-test('ZipLogger telemetry requests are never traced', async () => {
+test('Vanraso telemetry requests are never traced', async () => {
   const { network } = setup();
   await env.win.fetch('https://ingest.ziplogger.test/ingest/v1/logs', { method: 'POST', body: '{}' });
   assert.equal(env.calls[0].headers.get('traceparent'), null);

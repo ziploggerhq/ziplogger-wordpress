@@ -299,7 +299,7 @@ class Test_Slow_Queries extends ZL_TestCase {
 		);
 		$this->assertSame( array(), $spans );
 		$this->assertSame( array(), $this->queued_spans(), 'Sampling is 0%: nothing about this request is sent.' );
-		$this->assertSame( 20.0, Slow_Queries::REPEAT_FLOOR_MS, 'The same floor as the N+1 rule in ZipLogger (RepeatRule.FloorMs).' );
+		$this->assertSame( 20.0, Slow_Queries::REPEAT_FLOOR_MS, 'The same floor as the N+1 rule in Vanraso (RepeatRule.FloorMs).' );
 	}
 
 	public function test_a_query_run_while_one_is_being_recorded_is_not_observed() {
@@ -423,7 +423,7 @@ class Test_Slow_Queries extends ZL_TestCase {
 	}
 
 	public function test_the_normalizer_matches_the_server_on_shared_cases() {
-		// Expected values are what ZipLogger's PostgreSqlQueryNormalizer (doubleQuotedStrings: true) returns; the same
+		// Expected values are what Vanraso's PostgreSqlQueryNormalizer (doubleQuotedStrings: true) returns; the same
 		// pairs are asserted on the server side (SqlTextPolicyTests.WordPress_normalizer_cases_match).
 		$cases = array(
 			"SELECT * FROM wp_postmeta WHERE post_id = 42 AND meta_key = '_price'" => array( 'select * from wp_postmeta where post_id = ? and meta_key = ?', 'SELECT', 'c971fc47698c0fdc9862c69267fb4af7' ),
@@ -637,7 +637,7 @@ class Test_Slow_Queries extends ZL_TestCase {
 		foreach ( array( 'slow_queries', 'slow_query_ms', 'very_slow_query_ms', 'slow_query_max', 'repeat_min_calls', 'slow_query_sample' ) as $k ) {
 			$this->assertContains( $k, $fields );
 		}
-		$this->assertNotContains( 'sql_text_mode', $fields, 'The mode is set in ZipLogger, never here.' );
+		$this->assertNotContains( 'sql_text_mode', $fields, 'The mode is set in Vanraso, never here.' );
 		ob_start();
 		\ZipLogger\WordPress\Admin\Tabs\Module::render( 'tracing', Settings::get(), array() );
 		$html = ob_get_clean();
@@ -665,7 +665,7 @@ class Test_Slow_Queries extends ZL_TestCase {
 
 		$this->responses = array( new WP_Error( 'http_request_failed', 'cURL error 28: Operation timed out' ) );
 		$r = $t->send( '{"resourceSpans":[]}', 'k', 1, self::KEY, 'https://api.ziplogger.ai', Signal::TRACES );
-		$this->assertFalse( $r->is_success(), 'An unreachable ZipLogger is a retryable failure, not an exception.' );
+		$this->assertFalse( $r->is_success(), 'An unreachable Vanraso is a retryable failure, not an exception.' );
 	}
 
 	public function test_the_plugins_own_queries_and_delivery_traffic_are_not_observed() {

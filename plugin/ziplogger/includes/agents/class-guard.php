@@ -15,13 +15,13 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Runs the ported evaluator over two rule sources:
  *
- *  - the path rules from ZipLogger's Bot Protection screen (the policy), and
+ *  - the path rules from Vanraso's Bot Protection screen (the policy), and
  *  - one local rule built from this plugin's settings, which is context-based rather than path-based: it
  *    covers the WordPress surfaces automated agents abuse (logins, registrations, password resets, comments,
  *    WooCommerce checkout, add-to-cart and account forms, admin-ajax for visitors who are not signed in, and
  *    REST API writes). On ordinary pages it also covers an already verified bot.
  *
- * The local rule is appended with priority 10000, so a ZipLogger rule that covers the same request wins.
+ * The local rule is appended with priority 10000, so a Vanraso rule that covers the same request wins.
  * Anything unexpected lets the request through and records an error: this class must never take a site down.
  */
 final class Guard {
@@ -221,7 +221,7 @@ final class Guard {
 			if ( ! $surface ) {
 				return null;
 			}
-			// Never fetched (a new key, or ZipLogger unreachable since): the fail mode decides.
+			// Never fetched (a new key, or Vanraso unreachable since): the fail mode decides.
 			( new Policy_Client() )->maybe_lazy_refresh();
 			$policy = array(
 				'format'  => Evaluator::POLICY_FORMAT,

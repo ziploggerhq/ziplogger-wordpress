@@ -1,7 +1,7 @@
 // Small, dependency-free helpers: ids, sampling, URL and text sanitizing.
 //
-// The browser sends telemetry straight to ZipLogger, so anything sensitive must be removed HERE,
-// before the SDK sees it. ZipLogger's own server-side rules are a second line of defence, not the first.
+// The browser sends telemetry straight to Vanraso, so anything sensitive must be removed HERE,
+// before the SDK sees it. Vanraso's own server-side rules are a second line of defence, not the first.
 
 const HEX = '0123456789abcdef';
 

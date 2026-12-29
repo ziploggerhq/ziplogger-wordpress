@@ -1,6 +1,6 @@
 // Builds the two browser bundles the plugin ships:
 //
-//   assets/js/ziplogger.min.js           the plugin's script: official ZipLogger browser client + replay
+//   assets/js/ziplogger.min.js           the plugin's script: official Vanraso browser client + replay
 //                                        controller, glue, Core Web Vitals. Loaded on pages that need it.
 //   assets/js/ziplogger-recorder.min.js  rrweb's record(). Loaded lazily, only when a session is recorded.
 //   assets/js/ziplogger-agents.min.js    the SDK's actor detector. Loaded lazily, only with Agent Detection on.
@@ -89,7 +89,7 @@ for (const b of bundles) {
 }
 
 // Licences of everything that is inside a bundle.
-let licences = 'Third-party software included in the browser assets of the ZipLogger plugin.\n'
+let licences = 'Third-party software included in the browser assets of the Vanraso plugin.\n'
   + 'The plugin itself is GPL-2.0-or-later. Each package below is distributed under its own licence.\n\n';
 const list = [];
 for (const name of [...used.keys()].sort()) {
@@ -102,7 +102,8 @@ for (const name of [...used.keys()].sort()) {
   // A package that ships no licence file (@rrweb/record) has its licence text kept in frontend/licenses/, copied
   // from the project's own repository, so that the notice the licence requires travels with the bundle.
   const kept = join(here, 'licenses', name.replace('/', '__') + '.txt');
-  if (!text && existsSync(kept)) text = readFileSync(kept, 'utf8').replace(/\r\n/g, '\n').trim();
+  // Our own SDK too: the notice in the published package can be older than the one in its repository.
+  if ((!text || name.startsWith('@ziplogger/')) && existsSync(kept)) text = readFileSync(kept, 'utf8').replace(/\r\n/g, '\n').trim();
   list.push({ name, version: meta.version, license: typeof meta.license === 'string' ? meta.license : (meta.license && meta.license.type) || 'see package', bundles: [...used.get(name)].sort() });
   licences += '-'.repeat(78) + `\n${name} ${meta.version} (${list[list.length - 1].license})  [${list[list.length - 1].bundles.join(', ')}]\n` + '-'.repeat(78) + `\n${text || '(no licence file shipped in the package; see its package.json)'}\n\n`;
 }

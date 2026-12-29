@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name:       ZipLogger: Monitoring & Session Replay
+ * Plugin Name:       Vanraso: Monitoring & Session Replay
  * Plugin URI:        https://ziplogger.dev/plugin/
- * Description:       Server and browser error monitoring, analytics, masked session replay, tracing and WooCommerce events for ZipLogger. Nothing is sent until you add a key and switch a module on.
+ * Description:       Server and browser error monitoring, analytics, masked session replay, tracing and WooCommerce events for Vanraso. Nothing is sent until you add a key and switch a module on.
  * Version:           1.3.8
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            ZipLogger
- * Author URI:        https://ziplogger.ai/
+ * Author:            Vanraso
+ * Author URI:        https://vanraso.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       ziplogger-error-monitoring-session-replay
@@ -41,7 +41,7 @@ if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
 			echo esc_html(
 				sprintf(
 					/* translators: 1: required PHP version, 2: detected PHP version. */
-					'ZipLogger needs PHP %1$s or newer. This site runs PHP %2$s, so the plugin is inactive.',
+					'Vanraso needs PHP %1$s or newer. This site runs PHP %2$s, so the plugin is inactive.',
 					'7.4',
 					PHP_VERSION
 				)

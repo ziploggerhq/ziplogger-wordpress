@@ -93,7 +93,7 @@ class Test_Lifecycle extends ZL_TestCase {
 		$this->multisite_only();
 		$sites = array( self::factory()->blog->create(), self::factory()->blog->create() );
 		foreach ( $sites as $id ) {
-			$this->assertFalse( $this->site_state( $id )['tables'], 'A new site has no ZipLogger tables yet.' );
+			$this->assertFalse( $this->site_state( $id )['tables'], 'A new site has no Vanraso tables yet.' );
 		}
 
 		ob_start();
@@ -405,7 +405,7 @@ class Test_Lifecycle extends ZL_TestCase {
 		$this->assertSame( 3, $h['drops']['overflow'] );
 		$this->assertSame( 7, $h['suppressed'] );
 		$this->assertSame( 'saved', $h['key_source'] );
-		$this->assertSame( 'https://app.ziplogger.ai', $h['endpoint'] );
+		$this->assertSame( 'https://app.vanraso.com', $h['endpoint'] );
 	}
 
 	public function test_meta_counters_are_atomic_upserts() {

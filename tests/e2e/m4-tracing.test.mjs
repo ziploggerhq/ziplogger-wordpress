@@ -48,7 +48,7 @@ test('the stack is up and the built ZIP is active', async () => {
   await waitFor(async () => (await fetch('http://localhost:5081/__stats')).ok, { what: 'receiver' });
   await waitFor(async () => (await fetch('http://localhost:8088/')).status < 500, { what: 'WordPress', timeout: 120000 });
   if (wp(['core', 'is-installed'], { allowFail: true }).status !== 0) {
-    wp(['core', 'install', '--url=http://wordpress', '--title=ZipLogger E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
+    wp(['core', 'install', '--url=http://wordpress', '--title=Vanraso E2E', '--admin_user=admin', '--admin_password=e2e-admin-pass-1', '--admin_email=admin@example.org', '--skip-email']);
   }
   installZip();
   setKeys();

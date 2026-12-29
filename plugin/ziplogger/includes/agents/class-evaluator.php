@@ -10,14 +10,14 @@ namespace ZipLogger\WordPress\Agents;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A port of ZipLogger's Node.js middleware (bot-protection.js) and its ASP.NET Core twin. The three
+ * A port of Vanraso's Node.js middleware (bot-protection.js) and its ASP.NET Core twin. The three
  * implementations pass the same conformance vectors (tests/fixtures/bot-protection-conformance.json), so a
- * rule written in ZipLogger's Bot Protection screen decides a request the same way on every stack.
+ * rule written in Vanraso's Bot Protection screen decides a request the same way on every stack.
  *
  * Everything here is pure: the same policy, request, clock and availability always give the same answer.
  * Nothing in this class touches WordPress, the network or the database.
  *
- * Arrays mirror the policy JSON (camelCase keys, as ZipLogger serves it). A decision is an array:
+ * Arrays mirror the policy JSON (camelCase keys, as Vanraso serves it). A decision is an array:
  * action (allow, challenge, block, unavailable), intended, rule (array or null), outcome (allowed, blocked,
  * challenged, unavailable, would_block, would_challenge), reason, tokenStatus, claims, normalizedPath.
  */
@@ -794,7 +794,7 @@ final class Evaluator {
 	 * @param array       $policy                    Policy.
 	 * @param array       $request                   method, path, userAgent, clientIp, token, sessionId, automationSecret, otherPaths, otherMethods.
 	 * @param int         $now                       Unix time (seconds).
-	 * @param bool        $verification_available    Whether ZipLogger was reached recently.
+	 * @param bool        $verification_available    Whether Vanraso was reached recently.
 	 * @param string|null $verified_crawler_category Category of a crawler verified by DNS, or null.
 	 * @return array Decision.
 	 */
@@ -825,7 +825,7 @@ final class Evaluator {
 	 * @param array       $rule                      Rule.
 	 * @param string      $path                      Canonical reading of the path.
 	 * @param int         $now                       Unix time (seconds).
-	 * @param bool        $verification_available    Whether ZipLogger was reached recently.
+	 * @param bool        $verification_available    Whether Vanraso was reached recently.
 	 * @param string|null $verified_crawler_category Category of a crawler verified by DNS, or null.
 	 * @return array Decision.
 	 */
