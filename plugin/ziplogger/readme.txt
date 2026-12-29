@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.8
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,10 @@ If you created a drop rule in Vanraso (Log processing), logs that match it are r
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.4.0 =
+* ZipLogger is now Vanraso. The plugin has the new name, colours, pictures and links, in all 12 bundled languages. Your settings, keys, hooks and saved data stay as they are, and nothing has to be set up again.
+* The default endpoint is now `https://app.vanraso.com`. It is the same service as `https://app.ziplogger.ai`, which keeps working. Data that was waiting to be sent when you update is still delivered. If your firewall allows only listed addresses, allow the new one too, or enter the former address under Connection.
 
 = 1.3.8 =
 * Analytics: the page view of the page a visitor lands on now carries the link's five campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`), so Vanraso's Traffic page shows which newsletter, post or ad brought the visit. Nothing else from the query string is sent, and the tags are scrubbed like every other value.

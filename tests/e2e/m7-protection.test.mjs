@@ -100,7 +100,7 @@ test('wrong keys are refused one by one, each with its reason', async () => {
 
 test('the right key switches protection on for real', async () => {
   const [s] = form([{ key: GOOD, shot: 'working' }]);
-  assert.match(s.saved.notices, /ZipLogger accepted it/);
+  assert.match(s.saved.notices, /Vanraso accepted it/);
   assert.equal(s.again.state, 'enforce');
   assert.equal(s.overview.state, null, 'no banner elsewhere when all is well');
   await assertProtected('after saving the key');
