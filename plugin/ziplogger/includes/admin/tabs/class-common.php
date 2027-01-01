@@ -196,9 +196,9 @@ final class Common {
 	/**
 	 * Where the plugin's documentation lives.
 	 */
-	const DOCS_URL = 'https://ziplogger.dev/docs/';
-	const SITE_URL = 'https://ziplogger.dev/';
-	const DEMO_URL = 'https://ziplogger.dev/demo/';
+	const DOCS_URL = 'https://wordpress.vanraso.com/docs/';
+	const SITE_URL = 'https://wordpress.vanraso.com/';
+	const DEMO_URL = 'https://wordpress.vanraso.com/demo/';
 
 	/**
 	 * One line pointing at the documentation site, shown under the tabs.
@@ -210,7 +210,7 @@ final class Common {
 		printf(
 			/* translators: 1: link to the documentation, 2: link to the demo shop. */
 			esc_html__( 'Setup guide, troubleshooting and answers to common questions: %1$s. To see what each module records in a shop: %2$s.', 'ziplogger-error-monitoring-session-replay' ),
-			'<a href="' . esc_url( self::DOCS_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'ziplogger.dev documentation', 'ziplogger-error-monitoring-session-replay' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'ziplogger-error-monitoring-session-replay' ) . '</span></a>',
+			'<a href="' . esc_url( self::DOCS_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'wordpress.vanraso.com documentation', 'ziplogger-error-monitoring-session-replay' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'ziplogger-error-monitoring-session-replay' ) . '</span></a>', // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText -- a web address.
 			'<a href="' . esc_url( self::DEMO_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'the demo shop', 'ziplogger-error-monitoring-session-replay' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'ziplogger-error-monitoring-session-replay' ) . '</span></a>'
 		);
 		echo '</p>';

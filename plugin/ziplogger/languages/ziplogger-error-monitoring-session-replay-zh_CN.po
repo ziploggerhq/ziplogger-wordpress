@@ -20,8 +20,8 @@ msgstr "Vanraso: 监控与会话回放"
 
 #. Plugin URI of the plugin
 #: ziplogger.php:4
-msgid "https://ziplogger.dev/plugin/"
-msgstr "https://ziplogger.dev/plugin/"
+msgid "https://wordpress.vanraso.com/plugin/"
+msgstr "https://wordpress.vanraso.com/plugin/"
 
 #. Description of the plugin
 #: ziplogger.php:5
@@ -1634,8 +1634,8 @@ msgid "Setup guide, troubleshooting and answers to common questions: %1$s. To se
 msgstr "设置指南、故障排除和常见问题解答：%1$s。要查看每个模块在商店中记录的内容：%2$s。"
 
 #: includes/admin/tabs/class-common.php:213
-msgid "ziplogger.dev documentation"
-msgstr "ziplogger.dev 文档"
+msgid "wordpress.vanraso.com documentation"
+msgstr "wordpress.vanraso.com 文档"
 
 #: includes/admin/tabs/class-common.php:214
 msgid "the demo shop"

@@ -435,15 +435,15 @@ class Test_Admin extends ZL_TestCase {
 		$this->login();
 		foreach ( array( 'overview', 'connection', 'diagnostics' ) as $tab ) {
 			$html = $this->render_tab( $tab );
-			$this->assertStringContainsString( 'href="https://ziplogger.dev/docs/"', $html, $tab );
-			$this->assertStringContainsString( 'href="https://ziplogger.dev/demo/"', $html, $tab );
+			$this->assertStringContainsString( 'href="https://wordpress.vanraso.com/docs/"', $html, $tab );
+			$this->assertStringContainsString( 'href="https://wordpress.vanraso.com/demo/"', $html, $tab );
 		}
 
 		$own   = $this->page->row_meta( array( 'Version 1' ), plugin_basename( ZIPLOGGER_FILE ) );
 		$other = $this->page->row_meta( array( 'Version 1' ), 'akismet/akismet.php' );
 		$this->assertCount( 3, $own );
-		$this->assertStringContainsString( 'https://ziplogger.dev/docs/', $own[1] );
-		$this->assertStringContainsString( 'https://ziplogger.dev/demo/', $own[2] );
+		$this->assertStringContainsString( 'https://wordpress.vanraso.com/docs/', $own[1] );
+		$this->assertStringContainsString( 'https://wordpress.vanraso.com/demo/', $own[2] );
 		$this->assertSame( array( 'Version 1' ), $other, 'Other plugins keep their own row.' );
 	}
 

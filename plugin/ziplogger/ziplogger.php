@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       Vanraso: Monitoring & Session Replay
- * Plugin URI:        https://ziplogger.dev/plugin/
+ * Plugin URI:        https://wordpress.vanraso.com/plugin/
  * Description:       Server and browser error monitoring, analytics, masked session replay, tracing and WooCommerce events for Vanraso. Nothing is sent until you add a key and switch a module on.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Vanraso
@@ -27,7 +27,7 @@ if ( defined( 'ZIPLOGGER_VERSION' ) ) {
 	return;
 }
 
-define( 'ZIPLOGGER_VERSION', '1.4.0' );
+define( 'ZIPLOGGER_VERSION', '1.4.1' );
 define( 'ZIPLOGGER_DB_VERSION', 2 );
 define( 'ZIPLOGGER_FILE', __FILE__ );
 define( 'ZIPLOGGER_DIR', plugin_dir_path( __FILE__ ) );

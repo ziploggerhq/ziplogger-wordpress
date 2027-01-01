@@ -4,7 +4,7 @@ Tags: error monitoring, logging, analytics, session replay, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,7 +127,7 @@ The settings screen, notices and WP-CLI messages are translated into Chinese (Ch
 
 = Where is the documentation? =
 
-At https://ziplogger.dev/docs/ : the setup guide, what to do when the key or endpoint changes, reliable delivery on low-traffic sites and answers to common questions. https://ziplogger.dev/demo/ is a demo shop that shows what each module records at every step of a visit.
+At https://wordpress.vanraso.com/docs/ : the setup guide, what to do when the key or endpoint changes, reliable delivery on low-traffic sites and answers to common questions. https://wordpress.vanraso.com/demo/ is a demo shop that shows what each module records at every step of a visit.
 
 = A log was delivered but I cannot find it in Vanraso. Why? =
 
@@ -144,6 +144,9 @@ If you created a drop rule in Vanraso (Log processing), logs that match it are r
 7. Connection: three separate keys (server, browser and an optional read key), each of which can also be set in wp-config.php.
 
 == Changelog ==
+
+= 1.4.1 =
+* The plugin's site is now https://wordpress.vanraso.com/. Links to ziplogger.dev lead to the same pages there.
 
 = 1.4.0 =
 * ZipLogger is now Vanraso. The plugin has the new name, colours, pictures and links, in all 12 bundled languages. Your settings, keys, hooks and saved data stay as they are, and nothing has to be set up again.

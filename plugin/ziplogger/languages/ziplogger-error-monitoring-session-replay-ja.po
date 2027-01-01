@@ -20,8 +20,8 @@ msgstr "Vanraso: 監視とセッションリプレイ"
 
 #. Plugin URI of the plugin
 #: ziplogger.php:4
-msgid "https://ziplogger.dev/plugin/"
-msgstr "https://ziplogger.dev/plugin/"
+msgid "https://wordpress.vanraso.com/plugin/"
+msgstr "https://wordpress.vanraso.com/plugin/"
 
 #. Description of the plugin
 #: ziplogger.php:5
@@ -1634,8 +1634,8 @@ msgid "Setup guide, troubleshooting and answers to common questions: %1$s. To se
 msgstr "セットアップガイド、トラブルシューティング、よくある質問への回答: %1$s。各モジュールがショップで何を記録するかを確認するには: %2$s。"
 
 #: includes/admin/tabs/class-common.php:213
-msgid "ziplogger.dev documentation"
-msgstr "ziplogger.dev のドキュメント"
+msgid "wordpress.vanraso.com documentation"
+msgstr "wordpress.vanraso.com のドキュメント"
 
 #: includes/admin/tabs/class-common.php:214
 msgid "the demo shop"

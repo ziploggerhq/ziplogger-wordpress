@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-16T12:12:05+00:00\n"
-"Project-Id-Version: Vanraso: Monitoring & Session Replay 1.4.0\n"
+"Project-Id-Version: Vanraso: Monitoring & Session Replay 1.4.1\n"
 "Report-Msgid-Bugs-To: https://vanraso.com/\n"
 "X-Domain: ziplogger-error-monitoring-session-replay\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: ziplogger.php:4
-msgid "https://ziplogger.dev/plugin/"
+msgid "https://wordpress.vanraso.com/plugin/"
 msgstr ""
 
 #. Description of the plugin
@@ -1644,7 +1644,7 @@ msgid "Setup guide, troubleshooting and answers to common questions: %1$s. To se
 msgstr ""
 
 #: includes/admin/tabs/class-common.php:213
-msgid "ziplogger.dev documentation"
+msgid "wordpress.vanraso.com documentation"
 msgstr ""
 
 #: includes/admin/tabs/class-common.php:214
