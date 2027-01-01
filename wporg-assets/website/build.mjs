@@ -60,7 +60,7 @@ const section = (inner, { alt, center, tight } = {}) => group(cls('zl-section', 
 const hero = inner => group('zl-hero zl-center', inner, { full: true })
 
 // Is 1.4.0, the first version called Vanraso, on WordPress.org? Until then the directory finds the plugin by its old name.
-const RELEASED = false
+const RELEASED = true
 const FIND = RELEASED ? 'search for “Vanraso”' : 'search for “ZipLogger”, the plugin’s name until version 1.4.0'
 
 const LINKS = {

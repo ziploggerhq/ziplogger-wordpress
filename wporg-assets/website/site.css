@@ -187,7 +187,8 @@ body.woocommerce-demo-store .zl-consent{bottom:4.5rem}
 .zl-live-card h3{margin:0 0 10px!important;font-size:1rem!important}
 .zl-live-card h4{margin:10px 0 4px!important;font-size:.9rem}
 .zl-live-card table{width:100%;border-collapse:collapse}
-.zl-live-card td{overflow-wrap:anywhere}
+.zl-live-card td:last-child:nth-child(2){overflow-wrap:anywhere}
+@media (max-width:600px){.zl-live-card{padding:14px 12px}.zl-live-card table{font-size:.82rem}}
 .zl-live-card th,.zl-live-card td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--zl-soft);vertical-align:top}
 .zl-live-card thead th,.zl-live-card .description{color:var(--zl-text2);font-weight:600}
 .zl-live-card .screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
