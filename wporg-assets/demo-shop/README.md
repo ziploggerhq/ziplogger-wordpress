@@ -1,6 +1,6 @@
-# ziplogger.dev demo shop
+# wordpress.vanraso.com demo shop
 
-A pretend WooCommerce shop ("Northwind Coffee") on ziplogger.dev that shows visitors what the Vanraso plugin
+A pretend WooCommerce shop ("Northwind Coffee") on wordpress.vanraso.com that shows visitors what the Vanraso plugin
 records. Nothing is for sale. This folder holds the sources of the parts that are not plain WordPress settings.
 
 ## What is on the site

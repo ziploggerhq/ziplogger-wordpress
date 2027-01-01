@@ -2,7 +2,7 @@
 /**
  * Vanraso demo shop: Engage.
  *
- * Code Snippets entry "Vanraso demo shop: Engage" on ziplogger.dev (scope: front-end). Shows the messages, tours and
+ * Code Snippets entry "Vanraso demo shop: Engage" on wordpress.vanraso.com (scope: front-end). Shows the messages, tours and
  * surveys of Vanraso > Engage (workspace Vanraso WP). Uses the Vanraso plugin's own page configuration, so there
  * is no key in here. Deactivate the snippet to take it off the site.
  *
@@ -70,7 +70,7 @@ add_action( 'wp_footer', function () {
 .zl-push button:disabled{opacity:.6;cursor:default}
 </style>
 <script>
-/* Vanraso Engage on ziplogger.dev: starts with the visitor's analytics consent, stops when it is withdrawn. */
+/* Vanraso Engage on wordpress.vanraso.com: starts with the visitor's analytics consent, stops when it is withdrawn. */
 (function () {
   var sdk = 'https://cdn.jsdelivr.net/npm/@ziplogger/browser@0.17.0/', running = null, loading = false, bar = null, on = false;
   function allowed() { var z = window.ZipLoggerWP; return !!(z && z.booted && z.consent.allows('analytics')); }

@@ -1,0 +1,42 @@
+{
+  "logo-light": {
+    "id": 101,
+    "url": "/wp-content/uploads/2027/01/vanraso-wp-logo-light.png"
+  },
+  "logo-dark": {
+    "id": 100,
+    "url": "/wp-content/uploads/2027/01/vanraso-wp-logo-dark.png"
+  },
+  "trace": {
+    "id": 116,
+    "url": "/wp-content/uploads/2027/01/vanraso-app-trace.jpg"
+  },
+  "issue": {
+    "id": 115,
+    "url": "/wp-content/uploads/2027/01/vanraso-app-issue.jpg"
+  },
+  "traffic": {
+    "id": 113,
+    "url": "/wp-content/uploads/2027/01/vanraso-app-traffic.jpg"
+  },
+  "session-replay": {
+    "id": 92,
+    "url": "/wp-content/uploads/2026/12/ziplogger-app-session-replay.jpg"
+  },
+  "browser-rum": {
+    "id": 114,
+    "url": "/wp-content/uploads/2027/01/vanraso-app-browser-rum.jpg"
+  },
+  "checkout-started": {
+    "id": 117,
+    "url": "/wp-content/uploads/2027/01/vanraso-app-checkout-started.jpg"
+  },
+  "added-to-cart": {
+    "id": 88,
+    "url": "/wp-content/uploads/2026/12/ziplogger-app-added-to-cart.jpg"
+  },
+  "product-viewed": {
+    "id": 87,
+    "url": "/wp-content/uploads/2026/12/ziplogger-app-product-viewed.jpg"
+  }
+}

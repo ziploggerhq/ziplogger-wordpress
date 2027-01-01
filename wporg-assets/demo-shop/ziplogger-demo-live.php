@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Vanraso demo shop: live panels
- * Description: For the ziplogger.dev demo only. A public, read-only REST route that shows visitors what the demo site has sent to Vanraso (Web Vitals, JavaScript and server errors, request statistics, recent traces), built by the Vanraso plugin's own dashboard panels with the read key on the server.
+ * Description: For the wordpress.vanraso.com demo only. A public, read-only REST route that shows visitors what the demo site has sent to Vanraso (Web Vitals, JavaScript and server errors, request statistics, recent traces), built by the Vanraso plugin's own dashboard panels with the read key on the server.
  * Version: 1.0.0
  *
  * GET /wp-json/ziplogger-demo/v1/live

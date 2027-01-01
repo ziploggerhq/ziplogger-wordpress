@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Vanraso demo shop: "sent from this page" strip
- * Description: For the ziplogger.dev demo only. A small card in the corner of the demo shop pages that lists what this page has just sent to Vanraso and where it shows up in the Vanraso app.
+ * Description: For the wordpress.vanraso.com demo only. A small card in the corner of the demo shop pages that lists what this page has just sent to Vanraso and where it shows up in the Vanraso app.
  * Version: 1.0.0
  *
  * Install as a Code Snippets snippet ("Only run on site front-end") or as a must-use plugin.
@@ -31,14 +31,14 @@ function ziplogger_demo_strip() {
 
 	// Screens in the Vanraso app, one per line of the strip. Media-library URLs; '' = no link.
 	$shots = array(
-		'vitals'   => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-browser-rum.jpg',
-		'pageview' => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-traffic.jpg',
-		'product'  => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-product-viewed.jpg',
-		'cart'     => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-added-to-cart.jpg',
-		'checkout' => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-checkout-started.jpg',
-		'replay'   => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-session-replay.jpg',
-		'error'    => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-issue.jpg',
-		'trace'    => 'https://ziplogger.dev/wp-content/uploads/2026/12/ziplogger-app-trace.jpg',
+		'vitals'   => '%%URL:browser-rum%%',
+		'pageview' => '%%URL:traffic%%',
+		'product'  => '%%URL:product-viewed%%',
+		'cart'     => '%%URL:added-to-cart%%',
+		'checkout' => '%%URL:checkout-started%%',
+		'replay'   => '%%URL:session-replay%%',
+		'error'    => '%%URL:issue%%',
+		'trace'    => '%%URL:trace%%',
 	);
 	$data = array(
 		'shots' => array_map( 'esc_url_raw', $shots ),
@@ -65,9 +65,9 @@ function ziplogger_demo_strip() {
 <style>
 .zl-strip{position:fixed;left:16px;bottom:16px;z-index:9990;width:300px;max-width:calc(100vw - 32px);background:#16181d;color:#e8e8ea;border:1px solid #2c2f36;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 .zl-strip__head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;cursor:pointer;font-weight:600}
-.zl-strip__head:focus-visible{outline:2px solid #ff6a2b;border-radius:12px}
-.zl-strip__dot{width:8px;height:8px;border-radius:50%;background:#ff6a2b;box-shadow:0 0 0 0 rgba(255,106,43,.6);animation:zlPulse 2s infinite}
-@keyframes zlPulse{70%{box-shadow:0 0 0 8px rgba(255,106,43,0)}100%{box-shadow:0 0 0 0 rgba(255,106,43,0)}}
+.zl-strip__head:focus-visible{outline:2px solid #8163ff;border-radius:12px}
+.zl-strip__dot{width:8px;height:8px;border-radius:50%;background:#8163ff;box-shadow:0 0 0 0 rgba(129,99,255,.6);animation:zlPulse 2s infinite}
+@keyframes zlPulse{70%{box-shadow:0 0 0 8px rgba(129,99,255,0)}100%{box-shadow:0 0 0 0 rgba(129,99,255,0)}}
 .zl-strip__title{flex:1}
 .zl-strip__count{font-weight:500;color:#a7a9b0;font-size:12px}
 .zl-strip__chev{transition:transform .2s;color:#a7a9b0}
@@ -81,11 +81,11 @@ function ziplogger_demo_strip() {
 .zl-strip__st.is-sent{color:#3ecf8e}.zl-strip__st.is-wait{color:#a7a9b0}.zl-strip__st.is-off{color:#6b6e76}
 .zl-strip__what b{font-weight:600;color:#fff}
 .zl-strip__what small{display:block;color:#a7a9b0;font-size:12px}
-.zl-strip__what code{font:12px ui-monospace,Consolas,monospace;color:#ffb38f}
-.zl-strip__see{all:unset;cursor:pointer;color:#ff8a57;font-size:12px;white-space:nowrap;line-height:19px}
+.zl-strip__what code{font:12px ui-monospace,Consolas,monospace;color:#c9beff;background:none;border:0;padding:0}
+.zl-strip__see{all:unset;cursor:pointer;color:#a695ff;font-size:12px;white-space:nowrap;line-height:19px}
 .zl-strip__see:hover,.zl-strip__see:focus-visible{text-decoration:underline}
 .zl-strip__foot{margin:8px 0 0;color:#a7a9b0;font-size:12px}
-.zl-strip__foot a{color:#ff8a57}
+.zl-strip__foot a{color:#a695ff}
 .zl-strip-shot{max-width:min(1200px,94vw);max-height:92vh;overflow:hidden;padding:12px;border:0;border-radius:12px;background:#16181d;color:#e8e8ea}
 .zl-strip-shot::backdrop{background:rgba(0,0,0,.6)}
 .zl-strip-shot img{display:block;max-width:100%;max-height:calc(92vh - 72px);width:auto;height:auto;margin:0 auto;border-radius:6px}

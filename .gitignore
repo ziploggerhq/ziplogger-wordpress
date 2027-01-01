@@ -12,3 +12,6 @@ tests/perf/*.tmp
 # WordPress.org screenshot run output (regenerate with wporg-assets/screenshots/make-screenshots.mjs; the published copies live in SVN assets/).
 wporg-assets/screenshots/out/
 wporg-assets/demo-shop/out/
+
+# Website pages built from wporg-assets/website/pages (see build.mjs there).
+wporg-assets/website/out/
